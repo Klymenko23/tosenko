@@ -9,143 +9,192 @@
 <meta property="og:description" content="Особистий кабінет учениці.">
 <meta property="og:image" content="img/krislo.jpg">
 <meta name="theme-color" content="#FBF7F4">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23D62F73%22/%3E%3Cpath d=%22M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2z%22 fill=%22%23F2B92A%22/%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 body{margin:0;background:#FBF7F4}
-a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6A3FD0;outline-offset:2px}
-@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.3)}}
+a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid #6A3FD0;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.nav{display:flex;gap:30px}
+.btn{transition:translate .25s ease,box-shadow .25s ease}.btn:hover{translate:0 -3px;box-shadow:0 12px 24px rgba(42,22,38,.18)}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes tw{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
 @keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 @keyframes spin{to{rotate:360deg}}
-.wing{transform-box:view-box;transform-origin:50px 46px;animation:flap .32s ease-in-out infinite}
+.wing{transform-box:view-box;transform-origin:60px 52px;animation:flap .5s ease-in-out infinite}
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
 .bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.cab{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-.menu{display:flex;flex-direction:column;gap:4px}
-.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
-.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.mi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;font-weight:600;min-height:44px;box-sizing:border-box}
-@media (max-width:960px){.cab{grid-template-columns:minmax(0,1fr)}.txt{max-width:100%!important}.cab aside{min-height:0!important;padding:16px 20px!important}.menu{flex-direction:row;overflow-x:auto}.mi{white-space:nowrap}.top,.courses{grid-template-columns:1fr}.main{padding:24px 20px 56px!important}.hidem{display:none!important}}
+.apphead{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,22,38,.08)}
+.tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
+.tab2{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;min-height:44px;box-sizing:border-box;color:#5A4756}.tab2:hover{background:#F3EEFC;color:#2A1626}.tab2[aria-current=page]{background:#2A1626;color:#FFFFFF}
+.card2{background:#FFFFFF;border-radius:24px;border:1px solid rgba(42,22,38,.07);box-shadow:0 1px 2px rgba(42,22,38,.04)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c5{grid-column:span 5}
+.cg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pb{height:8px;border-radius:8px;background:rgba(42,22,38,.08);overflow:hidden}.pb i{display:block;height:100%;border-radius:8px}
+.lrow{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(42,22,38,.07)}.lrow:last-child{border-bottom:none}
+@media (max-width:960px){.c8,.c4,.c7,.c5{grid-column:span 12}.cg3{grid-template-columns:1fr}.hideM{display:none!important}.cont{flex-direction:column;align-items:flex-start!important}.cont img{width:100%!important;height:180px!important}}
+@media (max-width:960px){.nav,.login,.spk{display:none}.two{grid-template-columns:1fr;gap:32px}.w{padding:0 20px}.ord{order:-1}}
 </style>
 <style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
 </head>
 <body>
-<div class="cab" style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 16px; line-height: 1.55">
-<aside style="background: #FFFFFF; border-right: 1px solid rgba(42,22,38,0.08); padding: 28px 18px; display: flex; flex-direction: column; gap: 24px; min-height: 100vh; box-sizing: border-box">
-<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; padding: 0 14px">Тетяна Тосенко</a>
-<nav class="menu" aria-label="Кабінет">
-<a class="mi" href="#" aria-current="page" style="background: #F3EEFC; color: #6A3FD0">Мої курси</a>
-<a class="mi" href="#">Медитації</a>
-<a class="mi" href="#">Розклад ефірів</a>
-<a class="mi" href="skarbnytsia.html">Магазин курсів</a>
-<a class="mi" href="#">Профіль</a>
-</nav>
-<div class="hidem" style="margin-top: auto; background: #FFF6DC; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 700">Відкрийте «Розкриття дару»</span>
-<span style="font-size: 14px; color: #5A4756">Входить у пакет VIP разом з усіма практиками.</span>
-<a href="skarbnytsia.html" style="font-weight: 700; color: #8A5A00">Дивитися VIP</a>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 17px; line-height: 1.6; overflow: hidden">
+
+<div class="apphead">
+<div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Тетяна Тосенко</a>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="hideM" style="display: inline-flex; align-items: center; gap: 8px; background: #FFF6DC; color: #8A5A00; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill="#F2B92A"></path></svg>7 днів поспіль</span>
+<span aria-label="Профіль: Анна" style="width: 40px; height: 40px; border-radius: 50%; background: #F6D3E3; color: #A82D63; display: flex; align-items: center; justify-content: center; font-weight: 700">А</span>
 </div>
-</aside>
-<main class="main" style="padding: 36px 48px 64px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.03em"><span id="greet">Добрий день</span>, Анна</h1><p style="margin: 4px 0 0; color: #5A4756">Приклад кабінету: ім’я та прогрес умовні</p></div>
-<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px 8px 8px; font-weight: 600"><span style="width: 36px; height: 36px; border-radius: 50%; background: #F2B92A; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill="#2A1626"></path></svg></span>7 днів поспіль</div>
+</div>
+<nav class="w tabs2" aria-label="Кабінет" style="padding-bottom: 10px"><a class="tab2" href="kabinet.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"></path><path d="M18 8h2v11"></path></svg>Мої курси</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>Медитації</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Розклад</a><a class="tab2" href="skarbnytsia.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Магазин курсів</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Профіль</a></nav>
+</div>
+<main class="w" style="padding-top: 32px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.03em"><span id="greet">Добрий день</span>, Анна</h1><p id="today" style="margin: 4px 0 0; color: #6E5A69"></p></div>
+<span style="font-size: 13px; color: #6E5A69; background: #FFFFFF; border: 1px dashed rgba(42,22,38,.2); border-radius: 999px; padding: 6px 12px">Приклад кабінету: ім’я та прогрес умовні</span>
 </div>
 
-<div class="top">
-<section style="position: relative; overflow: hidden; background: #F7941D; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; box-sizing: border-box">
-<img src="img/selfie.jpg" alt="" class="hidem" style="position: absolute; right: 0; top: 0; width: 42%; height: 100%; object-fit: cover; object-position: 55% 35%">
-<div class="txt" style="position: relative; max-width: 54%; display: flex; flex-direction: column; gap: 10px; flex: 1">
-<span style="font-weight: 600">Продовжити навчання</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1">Жіноча магія достатку</span>
-<span>День 8 з 21 — [назва уроку]</span>
-<a href="#" style="margin-top: auto; align-self: flex-start; background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 15px 24px; font-weight: 700; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Продовжити урок</a>
+<div class="g12">
+<section class="card2 c8 cont" style="padding: 22px; display: flex; align-items: center; gap: 22px">
+<img src="img/selfie.jpg" alt="" style="width: 150px; height: 150px; object-fit: cover; object-position: 55% 35%; border-radius: 18px; flex-shrink: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; width: 100%">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #B35A00"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F7941D"></span>Продовжити навчання</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2">Жіноча магія достатку</span>
+<span style="color: #5A4756">День 8 · [назва уроку]</span>
+<span class="pb"><i style="width: 38%; background: #F7941D"></i></span>
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 14px; color: #6E5A69">8 з 21 днів</span><a class="btn" href="#"  style="background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Продовжити урок</a></span>
 </div>
 </section>
-<section style="position: relative; overflow: hidden; background: #2A1626; color: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-weight: 600; color: #CDBFCA">Сьогодні на небі</span>
-<div style="display: flex; align-items: center; gap: 16px">
-<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #F6D3E3; box-shadow: inset 0px 0 0 0 #2A1626, 0 0 30px rgba(246,211,227,0.35); flex-shrink: 0" id="moon"></span>
-<span id="phase" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.15"></span>
-</div>
-<span id="tip" style="color: #E7DEFF"></span>
-<span class="bob" style="position: absolute; right: 10px; bottom: 4px"><svg class="" viewBox="0 0 100 100" width="70" height="70" aria-hidden="true" style="overflow: visible">
-<g class="wing"><ellipse cx="36" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(-25 36 40)"></ellipse><ellipse cx="39" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(22 39 56)"></ellipse></g>
-<g class="wing"><ellipse cx="64" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(25 64 40)"></ellipse><ellipse cx="61" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(-22 61 56)"></ellipse></g>
-<path d="M41 33 Q39 47 43 54 L47 38 Z" fill="#2A1626"></path><path d="M59 33 Q61 47 57 54 L53 38 Z" fill="#2A1626"></path>
-<path d="M50 43 L39 75 Q50 80 61 75 Z" fill="#D62F73"></path>
-<circle cx="50" cy="35" r="8" fill="#F5D0B5"></circle>
-<path d="M42 36 Q41 25 50 25 Q59 25 58 36 Q56 30 50 29.5 Q44 30 42 36 Z" fill="#2A1626"></path>
-<line x1="46" y1="75" x2="45" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line><line x1="54" y1="75" x2="55" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<line x1="57" y1="51" x2="73" y2="38" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<path class="tw" d="M74 29 L76 34 L81 36 L76 38 L74 43 L72 38 L67 36 L72 34 Z" fill="#F2B92A"></path>
+<section class="c4" style="position: relative; overflow: hidden; background: #2A1626; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 600; color: #CDBFCA">Сьогодні на небі</span>
+<div style="display: flex; align-items: center; gap: 14px"><span id="moon" aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #F6D3E3; flex-shrink: 0"></span><span id="phase" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.15"></span></div>
+<span id="tip" style="color: #E7DEFF; font-size: 15px; max-width: 16em"></span>
+<span class="bob" style="position: absolute; right: 4px; bottom: 0"><svg class="" viewBox="0 0 120 120" width="78" height="78" aria-hidden="true" style="overflow: visible">
+<circle cx="60" cy="58" r="44" fill="#FFD6E8" fill-opacity="0.35"></circle>
+<circle cx="60" cy="58" r="30" fill="#FFE9F2" fill-opacity="0.45"></circle>
+<g class="wing">
+<path d="M56 50 C40 22, 14 22, 16 40 C18 54, 40 56, 56 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 51 C38 44, 26 38, 22 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M56 56 C42 60, 26 72, 32 80 C38 86, 50 72, 56 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 58 C46 66, 38 74, 35 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<g class="wing">
+<path d="M64 50 C80 22, 106 22, 104 40 C102 54, 80 56, 64 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 51 C82 44, 94 38, 98 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M64 56 C78 60, 94 72, 88 80 C82 86, 70 72, 64 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 58 C74 66, 82 74, 85 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<path d="M51 30 C46 40, 47 58, 52 68 L57 46 Z" fill="#2A1626"></path>
+<path d="M69 30 C74 40, 73 58, 68 68 L63 46 Z" fill="#2A1626"></path>
+<path d="M57 44 L63 44 L64 52 L56 52 Z" fill="#F5D0B5"></path>
+<path d="M54 50 Q60 47 66 50 L68 62 Q60 64 52 62 Z" fill="#B8235F"></path>
+<path d="M52 61 Q60 64 68 61 C74 72, 80 84, 82 92 Q71 98 60 96 Q49 98 38 92 C40 84, 46 72, 52 61 Z" fill="#D62F73"></path>
+<path d="M52 66 Q60 69 68 66 C72 74, 75 82, 76 88 Q68 92 60 91 Q52 92 44 88 C45 82, 48 74, 52 66 Z" fill="#F28AB3" fill-opacity="0.55"></path>
+<path d="M38 92 Q44 95 49 92 Q54 96 60 93 Q66 96 71 92 Q76 95 82 92" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"></path>
+<path d="M54 54 C49 58, 46 63, 45 68" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M66 54 C72 50, 76 44, 79 38" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M56 95 L54 104 Q53 106 51 106" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M64 95 L66 103 Q67 105 69 105" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<circle cx="60" cy="34" r="10" fill="#F5D0B5"></circle>
+<path d="M49.5 35 C49 23, 56 20, 61 20.5 C67 21, 71.5 25, 70.5 35 C68 29, 64 26.5, 58 27 C54 27.5, 51 30, 49.5 35 Z" fill="#2A1626"></path>
+<path d="M55 34.5 Q56.3 33.3 57.6 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M62.4 34.5 Q63.7 33.3 65 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<circle cx="54.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<circle cx="65.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<path d="M58 39.5 Q60 41.2 62 39.5" fill="none" stroke="#B8235F" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M54 21.5 L56 17 L58.5 20.5 L60 15.5 L61.5 20.5 L64 17 L66 21.5" fill="none" stroke="#F2B92A" stroke-width="1.4" stroke-linejoin="round"></path>
+<line x1="79" y1="38" x2="88" y2="24" stroke="#C99A2E" stroke-width="1.6" stroke-linecap="round"></line>
+<circle cx="89" cy="22" r="7" fill="#F2B92A" fill-opacity="0.25"></circle>
+<path class="tw" d="M89 14 L91 20 L97 22 L91 24 L89 30 L87 24 L81 22 L87 20 Z" fill="#F2B92A"></path>
+<circle class="tw" cx="98" cy="12" r="1.6" fill="#F2B92A"></circle>
+<circle class="tw" cx="80" cy="12" r="1.2" fill="#F49AC1"></circle>
+<circle class="tw" cx="99" cy="31" r="1.2" fill="#B9A2FF"></circle>
 </svg></span>
 </section>
 </div>
 
-<section style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">Мої курси</h2>
-<div class="courses">
-<a href="dostatok.html" style="text-decoration: none; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid #F7941D">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Жіноча магія достатку</span>
-<span style="color: #5A4756; font-size: 15px">День 8 з 21</span>
-<span style="height: 8px; border-radius: 8px; background: #FFE6C9"><span style="display: block; width: 38%; height: 100%; border-radius: 8px; background: #F7941D"></span></span>
-<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>38%</span><span>Продовжити</span></span>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px">Мої курси</h2><span style="color: #6E5A69; font-size: 15px">2 активні</span></div>
+<div class="cg3">
+<a href="dostatok.html" class="card2" style="text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #F7941D"></span><span style="font-size: 14px; color: #6E5A69; font-weight: 600">Експрес-курс · 21 день</span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25">Жіноча магія достатку</span>
+<span class="pb" style="background: #FFE6C9"><i style="width: 38%; background: #F7941D"></i></span>
+<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>38%</span><span style="color: #B35A00">Продовжити</span></span>
 </a>
-<a href="tayemnytsia.html" style="text-decoration: none; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid #D62F73">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Таємниця щасливої жінки</span>
-<span style="color: #5A4756; font-size: 15px">Урок 3 з 5</span>
-<span style="height: 8px; border-radius: 8px; background: #FBD5E4"><span style="display: block; width: 60%; height: 100%; border-radius: 8px; background: #D62F73"></span></span>
-<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>60%</span><span>Продовжити</span></span>
+<a href="tayemnytsia.html" class="card2" style="text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #D62F73"></span><span style="font-size: 14px; color: #6E5A69; font-weight: 600">Експрес-курс · урок 3 з 5</span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25">Таємниця щасливої жінки</span>
+<span class="pb" style="background: #FBD5E4"><i style="width: 60%; background: #D62F73"></i></span>
+<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>60%</span><span style="color: #D62F73">Продовжити</span></span>
 </a>
-<a href="rozkryttia-daru.html" style="text-decoration: none; background: #6A3FD0; color: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
-<span aria-hidden="true" class="bob" style="position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: #8B67E6"></span>
-<span style="position: relative; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Розкриття дару</span>
-<span style="position: relative; color: #E7DEFF; font-size: 15px">Курс закритий: 13 занять про призначення</span>
-<span style="position: relative; margin-top: auto; align-self: flex-start; background: #FFFFFF; color: #2A1626; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px">Відкрити у VIP</span>
+<a href="skarbnytsia.html" class="card2" style="text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: #F3EEFC; border-style: dashed; border-color: rgba(106,63,208,.35)">
+<span style="display: flex; align-items: center; gap: 10px; color: #6A3FD0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span style="font-size: 14px; font-weight: 600">Доступно у VIP</span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25">Розкриття дару</span>
+<span style="color: #5A4756; font-size: 15px">13 занять про призначення, ≈26 годин</span>
+<span style="margin-top: auto; font-weight: 700; color: #6A3FD0">Відкрити у VIP</span>
 </a>
 </div>
 </section>
 
-<section style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 6px; max-width: 34em"><span style="font-weight: 600; color: #6A3FD0">Медитація дня</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px">Квантова медитація на жіночність</span><span style="color: #5A4756">[Тривалість] · з курсу «Таємниця щасливої жінки»</span></div>
-<button type="button" id="play" aria-pressed="false" style="font: inherit; font-weight: 700; min-height: 56px; padding: 0 26px; border-radius: 999px; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer">Слухати</button>
+<div class="g12">
+<section class="card2 c7" style="padding: 22px 24px">
+<h2 style="margin: 0 0 6px; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Найближчі уроки</h2>
+<ul style="margin: 0; padding: 0; list-style: none"><li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #E6F4EA; color: #2F7A4B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">День 7 · [назва уроку]</strong><span style="font-size: 14px; color: #6E5A69">Жіноча магія достатку</span></span><span style="font-size: 14px; font-weight: 600; color: #2F7A4B">Пройдено</span></li><li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #FFF1E2; color: #B35A00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">День 8 · [назва уроку]</strong><span style="font-size: 14px; color: #6E5A69">Жіноча магія достатку</span></span><span style="font-size: 14px; font-weight: 600; color: #B35A00">Зараз</span></li><li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #F3EEFC; color: #6A3FD0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">День 9 · [назва уроку]</strong><span style="font-size: 14px; color: #6E5A69">Відкриється завтра</span></span><span style="font-size: 14px; font-weight: 600; color: #6A3FD0">Завтра</span></li></ul>
 </section>
+<section class="card2 c5" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 700; color: #6A3FD0">Медитація дня</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Квантова медитація на жіночність</span>
+<span style="color: #6E5A69; font-size: 15px">[Тривалість] · з курсу «Таємниця щасливої жінки»</span>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 4px">
+<button id="play" type="button" aria-pressed="false" aria-label="Слухати" style="width: 56px; height: 56px; border-radius: 50%; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></button>
+<span class="pb" style="flex: 1"><i id="pbar" style="width: 0%; background: #6A3FD0; transition: width .5s linear"></i></span>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(42,22,38,.07)">
+<span style="font-weight: 600">Потрібна допомога з доступом чи уроком?</span>
+<a href="https://t.me/" style="font-weight: 700; color: #6A3FD0">Написати в Telegram</a>
+</div>
 </main>
+<footer style="border-top: 1px solid rgba(42,22,38,0.1)">
+<div class="w" style="padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6E5A69">
+<span>[ФОП, реквізити]</span>
+<nav style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#" style="color: #6E5A69">Оферта</a><a href="#" style="color: #6E5A69">Повернення</a><a href="#" style="color: #6E5A69">Конфіденційність</a><a href="https://t.me/" style="color: #6E5A69">Допомога в Telegram</a></nav>
+<span style="flex-basis: 100%">Матеріали не є медичною допомогою. Конкретні результати не гарантуються.</span>
+</div>
+</footer>
 </div>
 <script>
 var now = new Date(), h = now.getHours();
 document.getElementById('greet').textContent = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
+document.getElementById('today').textContent = now.toLocaleDateString('uk-UA', {weekday: 'long', day: 'numeric', month: 'long'});
 var syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
-var age = (((now.getTime() - ref) / 86400000) % syn + syn) % syn, f = age / syn;
-var P = [
-[0.03, 'Молодик', 'Час загадувати бажання та ставити наміри.'],
-[0.22, 'Молодий серп', 'Добре починати нове: курс, звичку, практику.'],
-[0.28, 'Перша чверть', 'Час діяти й не відкладати.'],
-[0.47, 'Зростаючий місяць', 'Енергія прибуває: підтримайте її медитацією.'],
-[0.53, 'Повня', 'Пік енергії: вдячність і розкриття.'],
-[0.72, 'Спадний місяць', 'Відпускайте зайве й наводьте лад.'],
-[0.78, 'Остання чверть', 'Підбийте підсумки й звільніть місце новому.'],
-[0.97, 'Старий серп', 'Час відпочинку й тиші перед новим циклом.'],
-[1.01, 'Молодик', 'Час загадувати бажання та ставити наміри.']
-];
+var f = ((((now.getTime() - ref) / 86400000) % syn + syn) % syn) / syn;
+var P = [[0.03, 'Молодик', 'Час загадувати бажання та ставити наміри.'], [0.22, 'Молодий серп', 'Добре починати нове: курс, звичку, практику.'], [0.28, 'Перша чверть', 'Час діяти й не відкладати.'], [0.47, 'Зростаючий місяць', 'Енергія прибуває: підтримайте її медитацією.'], [0.53, 'Повня', 'Пік енергії: вдячність і розкриття.'], [0.72, 'Спадний місяць', 'Відпускайте зайве й наводьте лад.'], [0.78, 'Остання чверть', 'Підбийте підсумки й звільніть місце новому.'], [0.97, 'Старий серп', 'Час відпочинку й тиші перед новим циклом.'], [1.01, 'Молодик', 'Час загадувати бажання та ставити наміри.']];
 var p = P.find(function (x) { return f < x[0]; });
 document.getElementById('phase').textContent = p[1];
 document.getElementById('tip').textContent = p[2];
-var lit = f <= 0.5 ? f * 2 : (1 - f) * 2;
-var sh = Math.round((1 - lit) * 64) * (f <= 0.5 ? 1 : -1);
-document.getElementById('moon').style.boxShadow = 'inset ' + sh + 'px 0 0 0 #2A1626, 0 0 30px rgba(246,211,227,0.35)';
-var pl = document.getElementById('play');
+var lit = f <= 0.5 ? f * 2 : (1 - f) * 2, sh = Math.round((1 - lit) * 56) * (f <= 0.5 ? 1 : -1);
+document.getElementById('moon').style.boxShadow = 'inset ' + sh + 'px 0 0 0 #2A1626, 0 0 26px rgba(246,211,227,0.35)';
+var pl = document.getElementById('play'), bar = document.getElementById('pbar'), t = null, pos = 0;
+var PLAY = pl.innerHTML, PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>';
 pl.addEventListener('click', function () {
 var on = pl.getAttribute('aria-pressed') !== 'true';
 pl.setAttribute('aria-pressed', on ? 'true' : 'false');
-pl.textContent = on ? 'Пауза' : 'Слухати';
+pl.setAttribute('aria-label', on ? 'Пауза' : 'Слухати');
+pl.innerHTML = on ? PAUSE : PLAY;
+if (on) { t = setInterval(function () { pos = Math.min(100, pos + 1); bar.style.width = pos + '%'; }, 500); } else { clearInterval(t); }
 });
 </script>
 <button type="button" class="totop" aria-label="Нагору"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>

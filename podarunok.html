@@ -20,12 +20,12 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 .nav{display:flex;gap:30px}
 .btn{transition:translate .25s ease,box-shadow .25s ease}.btn:hover{translate:0 -3px;box-shadow:0 12px 24px rgba(42,22,38,.18)}
 .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
-@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.3)}}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes tw{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
 @keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 @keyframes spin{to{rotate:360deg}}
-.wing{transform-box:view-box;transform-origin:50px 46px;animation:flap .32s ease-in-out infinite}
+.wing{transform-box:view-box;transform-origin:60px 52px;animation:flap .5s ease-in-out infinite}
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
 .bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
@@ -56,16 +56,46 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 </ul>
 </div>
 <div style="position: relative; color: #2A1626">
-<span class="bob" style="position: absolute; right: -10px; top: -70px; z-index: 2"><svg class="" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true" style="overflow: visible">
-<g class="wing"><ellipse cx="36" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(-25 36 40)"></ellipse><ellipse cx="39" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(22 39 56)"></ellipse></g>
-<g class="wing"><ellipse cx="64" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(25 64 40)"></ellipse><ellipse cx="61" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(-22 61 56)"></ellipse></g>
-<path d="M41 33 Q39 47 43 54 L47 38 Z" fill="#2A1626"></path><path d="M59 33 Q61 47 57 54 L53 38 Z" fill="#2A1626"></path>
-<path d="M50 43 L39 75 Q50 80 61 75 Z" fill="#D62F73"></path>
-<circle cx="50" cy="35" r="8" fill="#F5D0B5"></circle>
-<path d="M42 36 Q41 25 50 25 Q59 25 58 36 Q56 30 50 29.5 Q44 30 42 36 Z" fill="#2A1626"></path>
-<line x1="46" y1="75" x2="45" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line><line x1="54" y1="75" x2="55" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<line x1="57" y1="51" x2="73" y2="38" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<path class="tw" d="M74 29 L76 34 L81 36 L76 38 L74 43 L72 38 L67 36 L72 34 Z" fill="#F2B92A"></path>
+<span class="bob" style="position: absolute; right: -10px; top: -70px; z-index: 2"><svg class="" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true" style="overflow: visible">
+<circle cx="60" cy="58" r="44" fill="#FFD6E8" fill-opacity="0.35"></circle>
+<circle cx="60" cy="58" r="30" fill="#FFE9F2" fill-opacity="0.45"></circle>
+<g class="wing">
+<path d="M56 50 C40 22, 14 22, 16 40 C18 54, 40 56, 56 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 51 C38 44, 26 38, 22 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M56 56 C42 60, 26 72, 32 80 C38 86, 50 72, 56 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 58 C46 66, 38 74, 35 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<g class="wing">
+<path d="M64 50 C80 22, 106 22, 104 40 C102 54, 80 56, 64 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 51 C82 44, 94 38, 98 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M64 56 C78 60, 94 72, 88 80 C82 86, 70 72, 64 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 58 C74 66, 82 74, 85 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<path d="M51 30 C46 40, 47 58, 52 68 L57 46 Z" fill="#2A1626"></path>
+<path d="M69 30 C74 40, 73 58, 68 68 L63 46 Z" fill="#2A1626"></path>
+<path d="M57 44 L63 44 L64 52 L56 52 Z" fill="#F5D0B5"></path>
+<path d="M54 50 Q60 47 66 50 L68 62 Q60 64 52 62 Z" fill="#B8235F"></path>
+<path d="M52 61 Q60 64 68 61 C74 72, 80 84, 82 92 Q71 98 60 96 Q49 98 38 92 C40 84, 46 72, 52 61 Z" fill="#D62F73"></path>
+<path d="M52 66 Q60 69 68 66 C72 74, 75 82, 76 88 Q68 92 60 91 Q52 92 44 88 C45 82, 48 74, 52 66 Z" fill="#F28AB3" fill-opacity="0.55"></path>
+<path d="M38 92 Q44 95 49 92 Q54 96 60 93 Q66 96 71 92 Q76 95 82 92" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"></path>
+<path d="M54 54 C49 58, 46 63, 45 68" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M66 54 C72 50, 76 44, 79 38" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M56 95 L54 104 Q53 106 51 106" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M64 95 L66 103 Q67 105 69 105" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<circle cx="60" cy="34" r="10" fill="#F5D0B5"></circle>
+<path d="M49.5 35 C49 23, 56 20, 61 20.5 C67 21, 71.5 25, 70.5 35 C68 29, 64 26.5, 58 27 C54 27.5, 51 30, 49.5 35 Z" fill="#2A1626"></path>
+<path d="M55 34.5 Q56.3 33.3 57.6 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M62.4 34.5 Q63.7 33.3 65 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<circle cx="54.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<circle cx="65.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<path d="M58 39.5 Q60 41.2 62 39.5" fill="none" stroke="#B8235F" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M54 21.5 L56 17 L58.5 20.5 L60 15.5 L61.5 20.5 L64 17 L66 21.5" fill="none" stroke="#F2B92A" stroke-width="1.4" stroke-linejoin="round"></path>
+<line x1="79" y1="38" x2="88" y2="24" stroke="#C99A2E" stroke-width="1.6" stroke-linecap="round"></line>
+<circle cx="89" cy="22" r="7" fill="#F2B92A" fill-opacity="0.25"></circle>
+<path class="tw" d="M89 14 L91 20 L97 22 L91 24 L89 30 L87 24 L81 22 L87 20 Z" fill="#F2B92A"></path>
+<circle class="tw" cx="98" cy="12" r="1.6" fill="#F2B92A"></circle>
+<circle class="tw" cx="80" cy="12" r="1.2" fill="#F49AC1"></circle>
+<circle class="tw" cx="99" cy="31" r="1.2" fill="#B9A2FF"></circle>
 </svg></span>
 <form id="leadform" novalidate style="display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; border-radius: 28px; padding: 28px; box-shadow: 0 24px 50px rgba(42,22,38,0.12)">
 <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2">Куди надіслати медитацію?</div>
@@ -77,16 +107,46 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 <button type="submit" style="font: inherit; font-weight: 700; min-height: 56px; border-radius: 999px; border: none; background: #D62F73; color: #FFFFFF; cursor: pointer">Надіслати медитацію</button>
 </form>
 <div id="leaddone" hidden class="rise" role="status" style="background: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 50px rgba(42,22,38,0.12)">
-<span class="bob" style="align-self: flex-start"><svg class="" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" style="overflow: visible">
-<g class="wing"><ellipse cx="36" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(-25 36 40)"></ellipse><ellipse cx="39" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(22 39 56)"></ellipse></g>
-<g class="wing"><ellipse cx="64" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(25 64 40)"></ellipse><ellipse cx="61" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(-22 61 56)"></ellipse></g>
-<path d="M41 33 Q39 47 43 54 L47 38 Z" fill="#2A1626"></path><path d="M59 33 Q61 47 57 54 L53 38 Z" fill="#2A1626"></path>
-<path d="M50 43 L39 75 Q50 80 61 75 Z" fill="#D62F73"></path>
-<circle cx="50" cy="35" r="8" fill="#F5D0B5"></circle>
-<path d="M42 36 Q41 25 50 25 Q59 25 58 36 Q56 30 50 29.5 Q44 30 42 36 Z" fill="#2A1626"></path>
-<line x1="46" y1="75" x2="45" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line><line x1="54" y1="75" x2="55" y2="84" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<line x1="57" y1="51" x2="73" y2="38" stroke="#2A1626" stroke-width="1.6" stroke-linecap="round"></line>
-<path class="tw" d="M74 29 L76 34 L81 36 L76 38 L74 43 L72 38 L67 36 L72 34 Z" fill="#F2B92A"></path>
+<span class="bob" style="align-self: flex-start"><svg class="" viewBox="0 0 120 120" width="100" height="100" aria-hidden="true" style="overflow: visible">
+<circle cx="60" cy="58" r="44" fill="#FFD6E8" fill-opacity="0.35"></circle>
+<circle cx="60" cy="58" r="30" fill="#FFE9F2" fill-opacity="0.45"></circle>
+<g class="wing">
+<path d="M56 50 C40 22, 14 22, 16 40 C18 54, 40 56, 56 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 51 C38 44, 26 38, 22 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M56 56 C42 60, 26 72, 32 80 C38 86, 50 72, 56 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 58 C46 66, 38 74, 35 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<g class="wing">
+<path d="M64 50 C80 22, 106 22, 104 40 C102 54, 80 56, 64 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 51 C82 44, 94 38, 98 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M64 56 C78 60, 94 72, 88 80 C82 86, 70 72, 64 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 58 C74 66, 82 74, 85 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<path d="M51 30 C46 40, 47 58, 52 68 L57 46 Z" fill="#2A1626"></path>
+<path d="M69 30 C74 40, 73 58, 68 68 L63 46 Z" fill="#2A1626"></path>
+<path d="M57 44 L63 44 L64 52 L56 52 Z" fill="#F5D0B5"></path>
+<path d="M54 50 Q60 47 66 50 L68 62 Q60 64 52 62 Z" fill="#B8235F"></path>
+<path d="M52 61 Q60 64 68 61 C74 72, 80 84, 82 92 Q71 98 60 96 Q49 98 38 92 C40 84, 46 72, 52 61 Z" fill="#D62F73"></path>
+<path d="M52 66 Q60 69 68 66 C72 74, 75 82, 76 88 Q68 92 60 91 Q52 92 44 88 C45 82, 48 74, 52 66 Z" fill="#F28AB3" fill-opacity="0.55"></path>
+<path d="M38 92 Q44 95 49 92 Q54 96 60 93 Q66 96 71 92 Q76 95 82 92" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"></path>
+<path d="M54 54 C49 58, 46 63, 45 68" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M66 54 C72 50, 76 44, 79 38" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M56 95 L54 104 Q53 106 51 106" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M64 95 L66 103 Q67 105 69 105" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<circle cx="60" cy="34" r="10" fill="#F5D0B5"></circle>
+<path d="M49.5 35 C49 23, 56 20, 61 20.5 C67 21, 71.5 25, 70.5 35 C68 29, 64 26.5, 58 27 C54 27.5, 51 30, 49.5 35 Z" fill="#2A1626"></path>
+<path d="M55 34.5 Q56.3 33.3 57.6 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M62.4 34.5 Q63.7 33.3 65 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<circle cx="54.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<circle cx="65.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<path d="M58 39.5 Q60 41.2 62 39.5" fill="none" stroke="#B8235F" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M54 21.5 L56 17 L58.5 20.5 L60 15.5 L61.5 20.5 L64 17 L66 21.5" fill="none" stroke="#F2B92A" stroke-width="1.4" stroke-linejoin="round"></path>
+<line x1="79" y1="38" x2="88" y2="24" stroke="#C99A2E" stroke-width="1.6" stroke-linecap="round"></line>
+<circle cx="89" cy="22" r="7" fill="#F2B92A" fill-opacity="0.25"></circle>
+<path class="tw" d="M89 14 L91 20 L97 22 L91 24 L89 30 L87 24 L81 22 L87 20 Z" fill="#F2B92A"></path>
+<circle class="tw" cx="98" cy="12" r="1.6" fill="#F2B92A"></circle>
+<circle class="tw" cx="80" cy="12" r="1.2" fill="#F49AC1"></circle>
+<circle class="tw" cx="99" cy="31" r="1.2" fill="#B9A2FF"></circle>
 </svg></span>
 <div style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2">Медитація вже летить до вас</div>
 <p style="margin: 0; color: #5A4756">Перевірте пошту за кілька хвилин. Якщо листа немає — зазирніть у «Промоакції» чи «Спам».</p>
