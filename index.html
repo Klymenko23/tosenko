@@ -44,6 +44,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:960px){.nav,.flyer,.trail,.login{display:none}.hero,.about,.quiz,.plat{grid-template-columns:1fr}.s7,.s5{grid-column:span 12}.card{min-height:0;flex-direction:column}.w{padding:0 20px}.planet{font-size:12px!important}}
 </style>
+<style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 17px; line-height: 1.6; overflow: hidden">
@@ -232,9 +233,9 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 
 <section id="about" style="background: #FFFFFF">
 <div class="w about" style="padding-top: 104px; padding-bottom: 104px">
-<div style="position: relative; max-width: 480px; width: 100%; justify-self: center">
+<div style="position: relative">
 <span aria-hidden="true" class="bob" style="position: absolute; left: -28px; bottom: -28px; width: 140px; height: 140px; border-radius: 50%; background: #F7941D"></span>
-<img src="img/pro-mene.jpg" alt="Тетяна Тосенко" style="position: relative; display: block; width: 100%; max-width: 480px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 30%; border-radius: 32px">
+<img src="img/noutbuk.jpg" alt="Тетяна працює за ноутбуком" style="position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 55% 40%; border-radius: 32px">
 <span class="bob" style="position: absolute; right: 36px; top: -66px; animation-duration: 3s"><svg class="" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true" style="overflow: visible">
 <g class="wing"><ellipse cx="36" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(-25 36 40)"></ellipse><ellipse cx="39" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(22 39 56)"></ellipse></g>
 <g class="wing"><ellipse cx="64" cy="40" rx="20" ry="11" fill="#EDE6FF" fill-opacity="0.9" stroke="#6A3FD0" stroke-width="1.2" transform="rotate(25 64 40)"></ellipse><ellipse cx="61" cy="56" rx="13" ry="7" fill="#FFE3EE" fill-opacity="0.9" stroke="#D62F73" stroke-width="1.2" transform="rotate(-22 61 56)"></ellipse></g>
@@ -300,5 +301,7 @@ box.classList.remove('rise'); void box.offsetWidth; box.classList.add('rise');
 });
 });
 </script>
+<button type="button" class="totop" aria-label="Нагору"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<script>(function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('on',window.scrollY>600);}window.addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script>
 </body>
 </html>

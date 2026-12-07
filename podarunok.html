@@ -33,6 +33,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 
 @media (max-width:960px){.nav,.login,.spk{display:none}.two{grid-template-columns:1fr;gap:32px}.w{padding:0 20px}.ord{order:-1}}
 </style>
+<style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 17px; line-height: 1.6; overflow: hidden">
@@ -96,7 +97,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 </div>
 </section>
 <section class="w two" style="padding-top: 88px; padding-bottom: 88px">
-<img src="img/pro-mene.jpg" alt="Тетяна Тосенко" style="display: block; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; justify-self: center">
+<img src="img/mrii.jpg" alt="Тетяна Тосенко" style="display: block; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; border-radius: 32px; justify-self: center">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.03em">Хто веде практику</h2>
 <p style="margin: 0; color: #5A4756">Тетяна Тосенко — 20 років практики й 2 роки авторських програм. Її курси допомагають жінкам працювати з енергією, грошима та призначенням.</p>
@@ -123,5 +124,7 @@ f.hidden = true;
 document.getElementById('leaddone').hidden = false;
 });
 </script>
+<button type="button" class="totop" aria-label="Нагору"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<script>(function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('on',window.scrollY>600);}window.addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script>
 </body>
 </html>

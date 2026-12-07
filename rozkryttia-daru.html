@@ -42,6 +42,7 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 .btn{transition:translate .25s ease,box-shadow .25s ease}.btn:hover{translate:0 -3px;box-shadow:0 12px 24px rgba(42,22,38,.18)}
 @media (max-width:960px){.login{display:none}.hero,.three,.two,.pk{grid-template-columns:1fr}.hero{gap:32px}.ph{aspect-ratio:4/3}.facts,.steps{grid-template-columns:1fr 1fr;gap:16px 24px}.w{padding:0 20px}.ord{order:-1}}
 </style>
+<style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 17px; line-height: 1.6; overflow: hidden">
@@ -100,5 +101,7 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 </footer>
 </div>
 
+<button type="button" class="totop" aria-label="Нагору"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<script>(function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('on',window.scrollY>600);}window.addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script>
 </body>
 </html>
