@@ -28,6 +28,20 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 .marq{display:flex;width:max-content;animation:marq 32s linear infinite}@keyframes marq{to{transform:translateX(-50%)}}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.s7{grid-column:span 7}.s5{grid-column:span 5}
 .card{border-radius:32px;overflow:hidden;text-decoration:none;display:flex;min-height:420px;transition:translate .35s ease,box-shadow .35s ease}.card:hover{translate:0 -8px;box-shadow:0 26px 50px rgba(42,22,38,.18)}
+.gl{position:relative;min-height:520px;color:#FFFFFF;flex-direction:column;justify-content:flex-end;isolation:isolate;box-shadow:0 30px 60px -36px rgba(42,22,38,.45)}
+.glimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.gl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,10,20,.45),rgba(20,10,20,0) 55%);pointer-events:none}
+.glchip{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#FFFFFF;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.glchip i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px var(--c)}
+.glbadge{position:absolute;right:16px;top:16px;padding:10px 16px;border-radius:999px;font-family:Unbounded,sans-serif;font-weight:500;font-size:18px;color:#FFFFFF;background:linear-gradient(135deg,rgba(214,47,115,.75),rgba(214,47,115,.45));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -10px rgba(214,47,115,.7)}
+.glass{position:relative;margin:12px;padding:22px 22px 20px;border-radius:24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(40,18,36,.34)),rgba(30,14,28,.2);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 40px -24px rgba(20,10,20,.6);transition:translate .4s ease}
+.glass::before{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.9}
+.gl:hover .glass{translate:0 -4px}
+.glt{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1.1;letter-spacing:-.02em;text-shadow:0 1px 18px rgba(20,10,20,.25)}
+.gld{font-size:15px;line-height:1.5;color:rgba(255,255,255,.86)}
+.glp{font-family:Unbounded,sans-serif;font-size:24px;font-weight:500}.glp s{font-family:Manrope,sans-serif;font-size:15px;opacity:.6;margin-left:6px}
+.glpk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.glpk>span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.85)}.glpk b{font-size:15px;color:#FFFFFF;white-space:nowrap}
+.glrow{display:flex;justify-content:flex-end;margin-top:4px}.glcta{border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -12px var(--c)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(40,18,36,.72)}}
 .card img{transition:scale .6s ease}.card:hover img{scale:1.06}
 .quiz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
 .plat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
@@ -52,7 +66,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 .bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:960px){.nav,.flyer,.trail,.login{display:none}.mfairy{display:block}.arch{order:-1}.qres{min-height:0!important}.qwait{min-height:0!important;flex-direction:row!important;padding:12px 18px!important;border-radius:20px!important;justify-content:flex-start!important;text-align:left!important}.qwait svg{width:56px;height:56px}.dk{display:none!important}.arch{max-width:none!important;width:calc(100% + 16px);margin:4px -8px 20px!important;aspect-ratio:auto;height:min(66vh,560px)}.arch>.ring,.arch>a{display:none!important}.hcta>a:first-child{display:none!important}.arch>div{border-radius:28px!important}.arch img{object-position:62% 30%!important}.arch .bob{left:auto!important;right:6px;top:10px!important}.mover{display:flex;flex-direction:column;gap:10px;position:absolute;left:0;right:0;bottom:0;padding:90px 20px 22px;color:#FFFFFF;background:linear-gradient(to top,rgba(42,22,38,.88) 0%,rgba(42,22,38,.55) 55%,rgba(42,22,38,0) 100%)}.hero{gap:16px}.hero,.about,.quiz,.plat,.cgrid{grid-template-columns:1fr}.sess{grid-template-columns:1fr 1fr;gap:12px}.sess article{padding:18px!important;min-height:0!important}.revs{grid-template-columns:1fr}.osys{max-width:300px;margin:20px auto}.oplan{scale:.74}.s7,.s5{grid-column:span 12}.card{min-height:0;flex-direction:column}.card>div{flex:none!important}.card>div>img{height:280px!important}.card>div[style*='min-height: 260px']{order:-1;height:280px;min-height:0!important}.w{padding:0 20px}.planet{font-size:12px!important}}
+@media (max-width:960px){.nav,.flyer,.trail,.login{display:none}.mfairy{display:block}.arch{order:-1}.qres{min-height:0!important}.qwait{min-height:0!important;flex-direction:row!important;padding:12px 18px!important;border-radius:20px!important;justify-content:flex-start!important;text-align:left!important}.qwait svg{width:56px;height:56px}.dk{display:none!important}.arch{max-width:none!important;width:calc(100% + 16px);margin:4px -8px 20px!important;aspect-ratio:auto;height:min(66vh,560px)}.arch>.ring,.arch>a{display:none!important}.hcta>a:first-child{display:none!important}.arch>div{border-radius:28px!important}.arch img{object-position:62% 30%!important}.arch .bob{left:auto!important;right:6px;top:10px!important}.mover{display:flex;flex-direction:column;gap:10px;position:absolute;left:0;right:0;bottom:0;padding:90px 20px 22px;color:#FFFFFF;background:linear-gradient(to top,rgba(42,22,38,.88) 0%,rgba(42,22,38,.55) 55%,rgba(42,22,38,0) 100%)}.hero{gap:16px}.hero,.about,.quiz,.plat,.cgrid{grid-template-columns:1fr}.sess{grid-template-columns:1fr 1fr;gap:12px}.sess article{padding:18px!important;min-height:0!important}.revs{grid-template-columns:1fr}.osys{max-width:300px;margin:20px auto}.oplan{scale:.74}.s7,.s5{grid-column:span 12}.card{min-height:0;flex-direction:column}.gl{min-height:470px}.glass{margin:10px;padding:18px}.w{padding:0 20px}.planet{font-size:12px!important}}
 </style>
 <style>body>div>section[style*='background'],body>div>a[style*='display: block; background'],body>div>div[style*='white-space: nowrap'],body>div>div[style*='text-align: center; font-size: 15px']{margin:14px 20px;border-radius:36px;overflow:hidden}body>div>div[style*='text-align: center; font-size: 15px']{border-radius:999px;margin-top:12px}section h1[style*='clamp']{font-size:clamp(32px,4.4vw,60px)!important}section h2[style*='clamp']{font-size:clamp(24px,2.9vw,38px)!important}@media (max-width:960px){body>div>section[style*='background'],body>div>a[style*='display: block; background'],body>div>div[style*='white-space: nowrap']{margin:10px 10px;border-radius:26px}body>div[style*='font-size: 17px']{font-size:16px!important}section h1[style*='clamp']{font-size:31px!important}section h2[style*='clamp']{font-size:24px!important}.w{padding-left:18px!important;padding-right:18px!important}}</style><style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
 <style>.promo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#2A1626;color:#FFFFFF;font-size:14px;padding:9px 16px;text-align:center;text-decoration:none}.promo b{color:#F2B92A;font-variant-numeric:tabular-nums}.promo u{text-underline-offset:3px}.topbar{position:sticky;top:0;z-index:50;background:rgba(251,247,244,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .25s ease}.topbar.sc{box-shadow:0 10px 30px -18px rgba(42,22,38,.35)}.topbar>header{padding-top:12px!important;padding-bottom:12px!important}.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF;align-items:center;justify-content:center;cursor:pointer;color:#2A1626}.mmenu{display:none}.ps{display:none}body>div{overflow:clip!important}@media (max-width:960px){.burger{display:inline-flex}.pl{display:none}.ps{display:inline}.promo u{display:none}.promo{font-size:13px;gap:8px;padding:8px 12px}.topbar>header a[href*='Register'],.topbar>header a[href*='reyestratsiia']{padding:10px 16px!important;min-height:44px!important;font-size:14px!important}.topbar>header>a:first-child{font-size:16px!important}.mmenu.on{display:flex;flex-direction:column;padding:6px 20px 18px;gap:2px}.mmenu a{font-weight:600;font-size:17px;padding:13px 4px;border-bottom:1px solid rgba(42,22,38,.08);text-decoration:none}.mmenu a:last-child{border:0;color:#6A3FD0}}</style></head>
@@ -240,48 +254,43 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 </div>
 <div class="bento">
 
-<a href="dostatok.html" class="card s7" style="background: #F7941D; color: #2A1626">
-<div style="flex: 1 1 55%; padding: 36px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-weight: 600">Експрес-курс на 21 день</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -0.02em">Жіноча магія достатку</span>
-<span style="font-size: 16px">Новий рівень мислення та гармонійне життя в достатку. Доступ одразу, оплата частинами.</span>
-<span style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-family: Unbounded, sans-serif; font-size: 28px; font-weight: 500">11 $ <s style="font-family: Manrope, sans-serif; font-size: 17px; font-weight: 500; opacity: 0.65">99 $</s></span><span style="background: #2A1626; color: #FFFFFF; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15px">Відкрити курс</span></span>
-</div>
-<div style="flex: 1 1 45%; min-width: 0; overflow: hidden; min-height: 260px"><img src="img/selfie.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%"></div>
-</a>
-
-<a href="tayemnytsia.html" class="card s5" style="background: #D62F73; color: #FFFFFF; flex-direction: column; position: relative">
-<div style="height: 200px; overflow: hidden"><img src="img/mrii.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"></div>
-<span aria-hidden="true" style="position: absolute; right: 22px; top: 150px; width: 92px; height: 92px; border-radius: 50%; background: #F2B92A; color: #2A1626; display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 20px"><span class="spin" style="position: absolute; inset: 6px; border-radius: 50%; border: 2px dashed #2A1626"></span>−90%</span>
-<div style="padding: 30px 32px 34px; display: flex; flex-direction: column; gap: 12px; flex: 1">
-<span style="font-weight: 600">Експрес-курс</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -0.02em">Таємниця щасливої жінки</span>
-<span style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600">Бонуси до кінця доби</span><span style="background: #FFFFFF; color: #2A1626; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15px">Відкрити курс</span></span>
+<a href="dostatok.html" class="card gl s7" style="--c: #F7941D">
+<img src="img/selfie.jpg" alt="" class="glimg" style="object-position: 55% 12%">
+<span class="glchip"><i style="background: #F7941D"></i>Експрес-курс · 21 день</span>
+<div class="glass">
+<span class="glt">Жіноча магія достатку</span>
+<span class="gld">Новий рівень мислення та гармонійне життя в достатку.</span><span class="glp">11 $ <s>99 $</s></span>
+<span class="glrow"><span class="glcta" style="background: #F7941D; color: #2A1626">Відкрити курс</span></span>
 </div>
 </a>
 
-<a href="rozkryttia-daru.html" class="card s5" style="background: #6A3FD0; color: #FFFFFF; flex-direction: column; position: relative">
-<span aria-hidden="true" class="bob" style="position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: #8B67E6"></span>
-<span aria-hidden="true" class="tw2" style="position: absolute; right: 120px; top: 40px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill="#F2B92A"></path></svg></span>
-<div style="position: relative; padding: 36px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<span style="font-weight: 600">Флагманський курс у записі</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -0.02em">Розкриття дару</span>
-<span style="font-size: 16px; color: #E7DEFF">Рід, карма, матриця долі, інтуїція, зцілення — 13 занять, близько 26 годин.</span>
-<span style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600">Входить у пакет VIP</span><span style="background: #FFFFFF; color: #2A1626; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15px">Відкрити курс</span></span>
+<a href="tayemnytsia.html" class="card gl s5" style="--c: #D62F73">
+<img src="img/mrii.jpg" alt="" class="glimg" style="object-position: 50% 40%">
+<span class="glchip"><i style="background: #D62F73"></i>Експрес-курс</span><span class="glbadge">−90%</span>
+<div class="glass">
+<span class="glt">Таємниця щасливої жінки</span>
+<span class="gld">Бонуси діють до кінця доби.</span>
+<span class="glrow"><span class="glcta" style="background: #D62F73; color: #FFFFFF">Відкрити курс</span></span>
 </div>
 </a>
 
-<a href="skarbnytsia.html" class="card s7" style="background: #F2B92A; color: #2A1626">
-<div style="flex: 1 1 42%; min-width: 0; overflow: hidden; min-height: 260px"><img src="img/noutbuk.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%"></div>
-<div style="flex: 1 1 58%; padding: 36px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-weight: 600">Усі практики на 5 років</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -0.02em">Скарбниця жіночої сили</span>
-<dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 4px 20px; font-size: 16px; justify-content: start">
-<dt>Базовий</dt><dd style="margin: 0; font-weight: 700">666 ₴</dd>
-<dt>Розширений</dt><dd style="margin: 0; font-weight: 700">998 ₴</dd>
-<dt>VIP</dt><dd style="margin: 0; font-weight: 700">3 740 ₴</dd>
-</dl>
-<span style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600">Знижки до 88%</span><span style="background: #2A1626; color: #FFFFFF; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15px">Порівняти пакети</span></span>
+<a href="rozkryttia-daru.html" class="card gl s5" style="--c: #8B67E6">
+<img src="img/namaste.jpg" alt="" class="glimg" style="object-position: 50% 25%">
+<span class="glchip"><i style="background: #8B67E6"></i>Флагманський курс</span>
+<div class="glass">
+<span class="glt">Розкриття дару</span>
+<span class="gld">Рід, карма, матриця долі, інтуїція. 13 занять, близько 26 годин.</span><span class="glp" style="font-size: 15px; font-family: Manrope, sans-serif; font-weight: 600">Входить у пакет VIP</span>
+<span class="glrow"><span class="glcta" style="background: #8B67E6; color: #FFFFFF">Відкрити курс</span></span>
+</div>
+</a>
+
+<a href="skarbnytsia.html" class="card gl s7" style="--c: #F2B92A">
+<img src="img/noutbuk.jpg" alt="" class="glimg" style="object-position: 62% 45%">
+<span class="glchip"><i style="background: #F2B92A"></i>Усі практики на 5 років</span>
+<div class="glass">
+<span class="glt">Скарбниця жіночої сили</span>
+<span class="glpk"><span>Базовий<b>666 ₴</b></span><span>Розширений<b>998 ₴</b></span><span>VIP<b>3 740 ₴</b></span></span>
+<span class="glrow"><span class="glcta" style="background: #F2B92A; color: #2A1626">Порівняти пакети</span></span>
 </div>
 </a>
 </div>
