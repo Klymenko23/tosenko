@@ -1,77 +1,134 @@
 import { json, esc, db, ensureUser, loginLink, tg, notifyAdmin, siteUrl } from '../../lib/core.js';
 
-// Telegram bot: gives the free meditation, logs people into the cabinet.
+// Telegram bot: menu with screens, free meditation, login to the cabinet.
+
+const TANYA = 'https://t.me/Tatyanatosenko';
+
+function screens(env, site, name) {
+  const back = [{ text: '⬅️ Назад', callback_data: 'menu' }];
+  return {
+    menu: {
+      text: `✨ ${name ? `${esc(name)}, з` : 'З'}дравствуйте!\n\nЯ помощник <b>Татьяны Тосенко</b>, мастера-практика ThetaHealing®.\n\nЗдесь можно забрать медитацию в подарок, выбрать курс, записаться на тета-сессию и войти в личный кабинет 👇`,
+      kb: [
+        [{ text: '🎁 Медитация в подарок', callback_data: 'gift' }],
+        [{ text: '📚 Курсы', callback_data: 'courses' }, { text: '🔮 Тета-сессии', callback_data: 'sessions' }],
+        [{ text: '👤 Личный кабинет', callback_data: 'login' }, { text: '🌸 О Татьяне', callback_data: 'about' }],
+        [{ text: '💬 Написать Татьяне', url: TANYA }],
+        [{ text: '🌐 Открыть сайт', url: site }],
+      ],
+    },
+    courses: {
+      text: `📚 <b>Курсы Татьяны</b>\n\n🟠 <b>Женская магия изобилия</b>\nЭкспресс-курс на 21 день. Новый уровень мышления и жизнь в изобилии.\n💰 11 $ вместо 99 $\n\n🌸 <b>Тайна счастливой женщины</b>\nЭкспресс-курс о женской силе и кармических задачах.\n🔥 −90% до конца суток\n\n🔮 <b>Раскрытие дара</b>\n13 занятий: род, карма, матрица судьбы, интуиция, исцеление.\n💎 Входит в пакет VIP\n\n👑 <b>Сокровищница женской силы</b>\nВсе практики на 5 лет в закрытом канале.\n💰 от 666 ₴, скидки до 88%`,
+      kb: [
+        [{ text: '🟠 Изобилие', url: `${site}/dostatok` }, { text: '🌸 Тайна', url: `${site}/tayemnytsia` }],
+        [{ text: '🔮 Раскрытие дара', url: `${site}/rozkryttia-daru` }, { text: '👑 Сокровищница', url: `${site}/skarbnytsia` }],
+        [{ text: '🧭 Подобрать курс за 1 минуту', url: `${site}/test` }],
+        back,
+      ],
+    },
+    sessions: {
+      text: `🔮 <b>Тета-сессии лично с Татьяной</b>\n\nОнлайн в Zoom или Telegram. Находим убеждения, которые мешают, и меняем их на новые.\n\n🔍 Диагностика · 18 €\n✨ Тета-сессия · 50 €\n💫 3 тета-сессии · 100 €\n🌟 5 тета-сессий · 150 €\n\nВыберите удобный день и время на сайте, Татьяна подтвердит запись лично 💌`,
+      kb: [
+        [{ text: '📅 Записаться на сессию', url: `${site}/zapys` }],
+        [{ text: '💬 Задать вопрос Татьяне', url: TANYA }],
+        back,
+      ],
+    },
+    about: {
+      text: `🌸 <b>Татьяна Тосенко</b>\n\nМастер-практик методики ThetaHealing®, твой духовный наставник.\n\nПомогает находить и менять убеждения, которые мешают в отношениях, деньгах, здоровье и предназначении. Проводит тета-сессии, марафоны, вебинары, медитации и авторские курсы.\n\n🎓 Сертификат ThetaHealing® «You and the Creator»`,
+      kb: [
+        [{ text: '⭐ Отзывы учениц', url: `${site}/vidguky` }],
+        [{ text: '📖 Подробнее о Татьяне', url: `${site}/pro-mene` }],
+        back,
+      ],
+    },
+  };
+}
+
+async function show(env, chat_id, screen, messageId) {
+  const payload = { chat_id, text: screen.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: { inline_keyboard: screen.kb } };
+  if (messageId) {
+    const r = await tg(env, 'editMessageText', { ...payload, message_id: messageId });
+    if (r && r.ok) return;
+  }
+  await tg(env, 'sendMessage', payload);
+}
+
+async function giveGift(env, site, chat_id, from, source) {
+  const d = db(env);
+  const known = await d.select('leads', `select=id&telegram_id=eq.${from.id}&kind=eq.gift&limit=1`);
+  if (!known.length) {
+    await d.insert('leads', [{
+      kind: 'gift', name: [from.first_name, from.last_name].filter(Boolean).join(' '),
+      telegram_id: from.id, telegram_username: from.username || null, source,
+    }]);
+    await notifyAdmin(env, `🎁 <b>Медитация в Telegram</b>\n${esc(from.first_name || '')}${from.username ? ` @${esc(from.username)}` : ''}\nИсточник: ${esc(source)}`);
+  }
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: `💜 ${from.first_name ? esc(from.first_name) + ', с' : 'С'}пасибо, что вы здесь!\n\nВаш подарок: <b>квантовая медитация на активацию женственности</b> 🎧\n\nСлушайте в тишине, когда никто не отвлекает. Лучше в наушниках ✨`,
+  });
+  if (env.MEDITATION_FILE_ID || env.MEDITATION_URL) {
+    await tg(env, 'sendAudio', { chat_id, audio: env.MEDITATION_FILE_ID || env.MEDITATION_URL, title: 'Медитация на активацию женственности', performer: 'Татьяна Тосенко' });
+  } else {
+    await tg(env, 'sendMessage', { chat_id, text: '🎧 Аудио медитации скоро появится здесь, мы уже его готовим.' });
+  }
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: '🌱 Когда захотите идти глубже, загляните в курсы Татьяны или запишитесь на личную тета-сессию.',
+    reply_markup: { inline_keyboard: [
+      [{ text: '📚 Курсы', callback_data: 'courses' }, { text: '🔮 Тета-сессии', callback_data: 'sessions' }],
+      [{ text: '🏠 Главное меню', callback_data: 'menu' }],
+    ] },
+  });
+}
+
+async function giveLogin(env, request, chat_id, from) {
+  const userId = await ensureUser(env, { telegram: from, name: from.first_name });
+  const link = await loginLink(env, request, userId);
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: '🔐 <b>Вход в личный кабинет</b>\n\nНажмите кнопку ниже, и вы сразу окажетесь в кабинете. Ссылка одноразовая и действует час.',
+    reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
+  });
+}
+
 export async function onRequestPost({ request, env }) {
   if (env.TG_WEBHOOK_SECRET && request.headers.get('x-telegram-bot-api-secret-token') !== env.TG_WEBHOOK_SECRET) {
     return new Response('forbidden', { status: 403 });
   }
   const update = await request.json().catch(() => ({}));
-  const msg = update.message;
-  if (!msg || !msg.from || !msg.text) return json({ ok: true });
-
-  const from = msg.from;
-  const chat_id = msg.chat.id;
   const site = siteUrl(env, request);
-  const [cmd, arg = ''] = msg.text.trim().split(/\s+/);
-  const payload = cmd === '/start' ? arg : '';
+  const cb = update.callback_query;
+  const msg = update.message;
+  const from = cb ? cb.from : msg && msg.from;
+  const chat_id = cb ? cb.message && cb.message.chat.id : msg && msg.chat.id;
+  if (!from || !chat_id) return json({ ok: true });
+  const S = screens(env, site, from.first_name);
 
   try {
-    if (payload.startsWith('login')) {
-      const userId = await ensureUser(env, { telegram: from, name: from.first_name });
-      const link = await loginLink(env, request, userId);
-      await tg(env, 'sendMessage', {
-        chat_id,
-        text: 'Нажмите кнопку, чтобы войти в личный кабинет. Ссылка одноразовая и действует час.',
-        reply_markup: { inline_keyboard: [[{ text: 'Войти в кабинет', url: link }]] },
-      });
+    if (cb) {
+      await tg(env, 'answerCallbackQuery', { callback_query_id: cb.id });
+      const action = cb.data || 'menu';
+      if (S[action]) await show(env, chat_id, S[action], cb.message.message_id);
+      else if (action === 'gift') await giveGift(env, site, chat_id, from, 'bot');
+      else if (action === 'login') await giveLogin(env, request, chat_id, from);
       return json({ ok: true });
     }
 
-    if (payload.startsWith('gift') || cmd === '/gift') {
-      const source = payload.split('_')[1] || 'site';
-      const d = db(env);
-      const known = await d.select('leads', `select=id&telegram_id=eq.${from.id}&kind=eq.gift&limit=1`);
-      if (!known.length) {
-        await d.insert('leads', [{
-          kind: 'gift', name: [from.first_name, from.last_name].filter(Boolean).join(' '),
-          telegram_id: from.id, telegram_username: from.username || null, source,
-        }]);
-        await notifyAdmin(env, `🎁 <b>Медитация в Telegram</b>\n${esc(from.first_name || '')}${from.username ? ` @${esc(from.username)}` : ''}\nИсточник: ${esc(source)}`);
-      }
-      await tg(env, 'sendMessage', {
-        chat_id,
-        text: `${from.first_name ? from.first_name + ', с' : 'С'}пасибо, что вы здесь! Вот ваш подарок: квантовая медитация на активацию женственности. Слушайте в тишине, когда никто не отвлекает.`,
-      });
-      if (env.MEDITATION_FILE_ID || env.MEDITATION_URL) {
-        await tg(env, 'sendAudio', { chat_id, audio: env.MEDITATION_FILE_ID || env.MEDITATION_URL, title: 'Медитация на активацию женственности' });
-      }
-      await tg(env, 'sendMessage', {
-        chat_id,
-        text: 'Когда захотите идти глубже, загляните в курсы Татьяны.',
-        reply_markup: { inline_keyboard: [[{ text: 'Курсы Татьяны', url: `${site}/#branches` }], [{ text: 'Записаться на сессию', url: `${site}/zapys` }]] },
-      });
-      return json({ ok: true });
-    }
+    const text = (msg.text || '').trim();
+    const [cmd, arg = ''] = text.split(/\s+/);
+    const payload = cmd === '/start' ? arg : '';
 
-    if (cmd === '/id') {
-      await tg(env, 'sendMessage', { chat_id, text: `Ваш id: ${chat_id}` });
-      return json({ ok: true });
-    }
-
-    await tg(env, 'sendMessage', {
-      chat_id,
-      text: 'Здравствуйте! Я помощник Татьяны Тосенко. Что сделаем?',
-      reply_markup: {
-        inline_keyboard: [
-          [{ text: 'Получить медитацию в подарок', url: `https://t.me/${env.TG_BOT_NAME}?start=gift` }],
-          [{ text: 'Войти в кабинет', url: `https://t.me/${env.TG_BOT_NAME}?start=login` }],
-          [{ text: 'Открыть сайт', url: site }],
-        ],
-      },
-    });
+    if (payload.startsWith('login') || cmd === '/login') await giveLogin(env, request, chat_id, from);
+    else if (payload.startsWith('gift') || cmd === '/gift') await giveGift(env, site, chat_id, from, payload.split('_')[1] || 'site');
+    else if (cmd === '/courses') await show(env, chat_id, S.courses);
+    else if (cmd === '/sessions') await show(env, chat_id, S.sessions);
+    else if (cmd === '/id') await tg(env, 'sendMessage', { chat_id, text: `🆔 Ваш id: ${chat_id}` });
+    else await show(env, chat_id, S.menu);
   } catch (e) {
     await notifyAdmin(env, `⚠️ Ошибка бота: ${esc(e.message).slice(0, 500)}`);
-    await tg(env, 'sendMessage', { chat_id, text: 'Что-то пошло не так. Попробуйте ещё раз через минуту.' });
+    await tg(env, 'sendMessage', { chat_id, text: '😔 Что-то пошло не так. Попробуйте ещё раз через минуту.' });
   }
   return json({ ok: true });
 }
