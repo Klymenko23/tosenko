@@ -34,6 +34,11 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 .bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ptab{font:inherit;text-align:left;cursor:pointer;border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;transition:background .25s ease,color .25s ease,box-shadow .25s ease}.ptab:hover{box-shadow:0 10px 24px rgba(42,22,38,.12)}
+.stair{display:flex;align-items:flex-end;gap:4px;height:26px}.stair i{display:block;width:12px;border-radius:3px}
+.panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:20px;align-items:start}
+@media (max-width:960px){.tabs,.panel{grid-template-columns:1fr}}
 .btn{transition:translate .25s ease,box-shadow .25s ease}.btn:hover{translate:0 -3px;box-shadow:0 12px 24px rgba(42,22,38,.18)}
 @media (max-width:960px){.login{display:none}.hero,.three,.two,.pk{grid-template-columns:1fr}.hero{gap:32px}.ph{aspect-ratio:4/3}.facts,.steps{grid-template-columns:1fr 1fr;gap:16px 24px}.w{padding:0 20px}.ord{order:-1}}
 </style>
@@ -51,26 +56,36 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 <h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 70px); line-height: 1.03; letter-spacing: -0.035em" >Скарбниця жіночої сили</h1>
 <p style="margin: 0; font-size: 19px; color: #5A4756; max-width: 32em">Медитації, курси та практики в закритому Telegram-каналі. Три пакети: кожен наступний містить усе з попереднього. Один платіж.</p>
 </section>
-<section class="w" style="padding-bottom: 96px">
-<div class="pk">
-<article style="position: relative; background: #FFFFFF; color: #2A1626; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px">
-<div><div style="font-size: 15px; color: #6E5A69; font-weight: 600">Базовий</div><h3 style="margin: 4px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Жінка-магніт</h3></div>
-<div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.03em">666 ₴</span> <s style="color: #6E5A69">3 500 ₴</s></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1"><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>12-денний курс</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>Щоденник бажань</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>Курс про жіночу енергію</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>10 квантових медитацій</span></li></ul>
-<a class="btn" href="#" style="background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Купити</a>
-</article>
-<article style="position: relative; background: #FFFFFF; color: #2A1626; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px">
-<div><div style="font-size: 15px; color: #6E5A69; font-weight: 600">Розширений</div><h3 style="margin: 4px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Нова гілка ймовірності 2027</h3></div>
-<div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.03em">998 ₴</span> <s style="color: #6E5A69">8 500 ₴</s></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1"><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>Усе з Базового</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>3 вебінари про рід і чакри</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>Модуль маніфестації</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #B35A00; font-weight: 700">✓</span><span>Кундаліні-йога та грошове мислення</span></li></ul>
-<a class="btn" href="#" style="background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Купити</a>
-</article>
-<article style="position: relative; background: #2A1626; color: #FFFFFF; border-radius: 28px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px"><span style="position: absolute; top: -14px; left: 28px; background: #F2B92A; color: #2A1626; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700">Найповніший</span>
-<div><div style="font-size: 15px; color: #CDBFCA; font-weight: 600">VIP</div><h3 style="margin: 4px 0 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em">Я — Творець</h3></div>
-<div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500; letter-spacing: -0.03em">3 740 ₴</span> <s style="color: #CDBFCA">24 000 ₴</s></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; flex-grow: 1"><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #F2B92A; font-weight: 700">✓</span><span>Усе з Розширеного</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #F2B92A; font-weight: 700">✓</span><span>Курс «Розкриття дару», 13 занять</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #F2B92A; font-weight: 700">✓</span><span>Матриця долі та призначення</span></li><li style="display: grid; grid-template-columns: 22px 1fr; gap: 6px"><span aria-hidden="true" style="color: #F2B92A; font-weight: 700">✓</span><span>Інтуїція, підсвідомість, зцілення</span></li></ul>
-<a class="btn" href="#" style="background: #F2B92A; color: #2A1626; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Купити VIP</a>
-</article>
+<section id="packs" class="w" style="padding-bottom: 96px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 18px; max-width: 40em"><strong>Три пакети — як три сходинки.</strong> Кожен наступний містить усе з попереднього й додає нове. Натисніть на пакет, щоб побачити, що в нього входить.</p>
+<div class="tabs">
+<button type="button" class="ptab" data-id="a" aria-pressed="false" style="border: 2px solid rgba(42,22,38,0.12); background: #FFFFFF; color: #2A1626"><span class="stair" aria-hidden="true"><i style="height: 8px; background: #F2B92A"></i><i style="height: 17px; background: rgba(127,127,127,0.3)"></i><i style="height: 26px; background: rgba(127,127,127,0.3)"></i></span><span style="font-size: 15px; font-weight: 600; opacity: .8">Базовий · 4 матеріали</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Жінка-магніт</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 26px">666 ₴</span></button>
+<button type="button" class="ptab" data-id="b" aria-pressed="true" style="border: 2px solid #F2B92A; background: #2A1626; color: #FFFFFF"><span class="stair" aria-hidden="true"><i style="height: 8px; background: #F2B92A"></i><i style="height: 17px; background: #F2B92A"></i><i style="height: 26px; background: rgba(127,127,127,0.3)"></i></span><span style="font-size: 15px; font-weight: 600; opacity: .8">Розширений · 7 матеріалів</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Нова гілка ймовірності 2027</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 26px">998 ₴</span></button>
+<button type="button" class="ptab" data-id="c" aria-pressed="false" style="border: 2px solid rgba(42,22,38,0.12); background: #FFFFFF; color: #2A1626"><span class="stair" aria-hidden="true"><i style="height: 8px; background: #F2B92A"></i><i style="height: 17px; background: #F2B92A"></i><i style="height: 26px; background: #F2B92A"></i></span><span style="font-size: 15px; font-weight: 600; opacity: .8">VIP · 10 матеріалів</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Я — Творець</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 26px">3 740 ₴</span></button>
+</div>
+<div class="panel">
+<div style="background: #2A1626; color: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<span id="pk-tier" style="font-weight: 600; color: #F2B92A">Розширений</span>
+<span id="pk-name" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 28px; line-height: 1.15">Нова гілка ймовірності 2027</span>
+<span style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap"><span id="pk-price" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 48px; letter-spacing: -0.03em">998 ₴</span><s id="pk-old" style="color: #CDBFCA">8 500 ₴</s><span id="pk-disc" style="background: #F2B92A; color: #2A1626; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 15px">−88%</span></span>
+<span id="pk-note" style="color: #E9DDE6">Для тих, хто хоче працювати з родом, грошима та маніфестацією.</span>
+<span id="pk-count" style="font-weight: 600">7 з 10 матеріалів Скарбниці</span>
+<a id="pk-cta" class="btn" href="#" style="background: #F2B92A; color: #2A1626; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">Купити Розширений</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 28px; padding: 20px 28px">
+<ul id="pk-list" style="margin: 0; padding: 0; list-style: none; font-size: 16px">
+<li data-lvl="1" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="0" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">12-денний курс</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Базовий</span></li>
+<li data-lvl="1" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="1" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">Щоденник бажань</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Базовий</span></li>
+<li data-lvl="1" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="2" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">Курс про жіночу енергію</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Базовий</span></li>
+<li data-lvl="1" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="3" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">10 квантових медитацій</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Базовий</span></li>
+<li data-lvl="2" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="4" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">3 вебінари про рід і чакри</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Розширений</span></li>
+<li data-lvl="2" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="5" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">Модуль маніфестації</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Розширений</span></li>
+<li data-lvl="2" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="6" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: #F2B92A; color: #2A1626">✓</span><span style="font-weight: 600; color: #2A1626">Кундаліні-йога та грошове мислення</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">Розширений</span></li>
+<li data-lvl="3" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="7" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: rgba(42,22,38,0.08); color: #9A8794">—</span><span style="font-weight: 400; color: #9A8794">Курс «Розкриття дару», 13 занять</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">VIP</span></li>
+<li data-lvl="3" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="8" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: rgba(42,22,38,0.08); color: #9A8794">—</span><span style="font-weight: 400; color: #9A8794">Матриця долі та призначення</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">VIP</span></li>
+<li data-lvl="3" style="display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(42,22,38,0.08)"><span class="ic" data-i="9" aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: rgba(42,22,38,0.08); color: #9A8794">—</span><span style="font-weight: 400; color: #9A8794">Інтуїція, підсвідомість, зцілення</span><span style="font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF6DC; border-radius: 999px; padding: 3px 10px">VIP</span></li>
+</ul>
+</div>
 </div>
 </section>
 <section style="background: #FFF6DC; padding-top: 88px; padding-bottom: 88px">
@@ -98,6 +113,32 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 </div>
 </footer>
 </div>
-
+<script>
+var PK = { a: {tier: "Базовий", name: "Жінка-магніт", price: "666 ₴", old: "3 500 ₴", disc: "−81%", note: "Щоб спробувати практики й відчути свою жіночу енергію.", cta: "Купити Базовий", lvl: 1, count: 4}, b: {tier: "Розширений", name: "Нова гілка ймовірності 2027", price: "998 ₴", old: "8 500 ₴", disc: "−88%", note: "Для тих, хто хоче працювати з родом, грошима та маніфестацією.", cta: "Купити Розширений", lvl: 2, count: 7}, c: {tier: "VIP", name: "Я — Творець", price: "3 740 ₴", old: "24 000 ₴", disc: "−84%", note: "Усе, що є в Скарбниці, разом із курсом «Розкриття дару».", cta: "Купити VIP", lvl: 3, count: 10} };
+var IT = [];
+document.querySelectorAll('.ptab').forEach(function (b) {
+b.addEventListener('click', function () {
+var p = PK[b.dataset.id];
+document.querySelectorAll('.ptab').forEach(function (o) {
+var on = o === b;
+o.setAttribute('aria-pressed', on ? 'true' : 'false');
+o.style.background = on ? '#2A1626' : '#FFFFFF';
+o.style.color = on ? '#FFFFFF' : '#2A1626';
+o.style.borderColor = on ? '#F2B92A' : 'rgba(42,22,38,0.12)';
+});
+['tier', 'name', 'price', 'old', 'disc', 'note', 'cta'].forEach(function (k) { document.getElementById('pk-' + k).textContent = p[k]; });
+document.getElementById('pk-count').textContent = p.count + ' з 10 матеріалів Скарбниці';
+document.querySelectorAll('#pk-list li').forEach(function (li) {
+var inc = Number(li.dataset.lvl) <= p.lvl;
+var ic = li.querySelector('.ic'), tx = li.children[1];
+ic.textContent = inc ? '✓' : '—';
+ic.style.background = inc ? '#F2B92A' : 'rgba(42,22,38,0.08)';
+ic.style.color = inc ? '#2A1626' : '#9A8794';
+tx.style.fontWeight = inc ? '600' : '400';
+tx.style.color = inc ? '#2A1626' : '#9A8794';
+});
+});
+});
+</script>
 </body>
 </html>
