@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
 
   await d.insert('orders', [{
     id: orderReference, product_id: ids[0], email, name, phone, amount, currency, status: 'pending',
-    raw: { products: list.map((i) => i.id) },
+    source: clean(b.source, 20) || 'direct', raw: { products: list.map((i) => i.id) },
   }]);
 
   return json({ ok: true, action: 'https://secure.wayforpay.com/pay', fields });

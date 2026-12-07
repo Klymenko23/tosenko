@@ -38,10 +38,20 @@
   try {
     var q = new URLSearchParams(location.search);
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) utm[k] = q.get(k); });
-    if (Object.keys(utm).length) localStorage.setItem('tt_utm', JSON.stringify(utm));
-    else utm = JSON.parse(localStorage.getItem('tt_utm') || '{}');
+    if (!q.get('utm_source')) {
+      var ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      var ua = navigator.userAgent || '';
+      var known = [['tiktok', /tiktok|musical_ly|BytedanceWebview/i], ['instagram', /instagram/i], ['facebook', /facebook|fb\.|FBAN|FBAV/i],
+        ['telegram', /t\.me|telegram/i], ['youtube', /youtube|youtu\.be/i], ['google', /google\./i]];
+      for (var i = 0; i < known.length; i++) if (known[i][1].test(ref) || (i < 3 && known[i][1].test(ua))) { utm.utm_source = known[i][0]; break; }
+      if (!utm.utm_source && ref && ref !== location.hostname) utm.utm_source = 'other';
+    }
+    var saved = JSON.parse(localStorage.getItem('tt_utm') || '{}');
+    if (q.get('utm_source') || (!saved.utm_source && utm.utm_source)) localStorage.setItem('tt_utm', JSON.stringify(utm));
+    else utm = saved;
   } catch (e) {}
-  var source = (utm.utm_source || 'site').replace(/[^a-z0-9]/gi, '').slice(0, 20) || 'site';
+  var source = (utm.utm_source || 'direct').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'direct';
 
   function api(path, body, token) {
     var h = { 'content-type': 'application/json' };
@@ -63,10 +73,12 @@
     lead: function (d) { return api('/api/lead', { name: d.name, email: d.email, source: source, utm: utm }); },
     booking: function (d) {
       return (on ? session().catch(function () { return null; }) : Promise.resolve(null)).then(function (s) {
+        d.source = source;
         return api('/api/booking', d, s && s.access_token);
       });
     },
     pay: function (d) {
+      d.source = source;
       return api('/api/pay', d).then(function (r) {
         var f = document.createElement('form');
         f.method = 'POST'; f.action = r.action; f.acceptCharset = 'utf-8'; f.style.display = 'none';
@@ -97,6 +109,14 @@
   window.TT = TT;
 
   // Links and header -------------------------------------------------------
+  try {
+    if (cfg.supabaseUrl && !sessionStorage.getItem('tt_v') && !/^(kabinet|admin|urok)/.test(location.pathname.replace(/^\//, ''))) {
+      sessionStorage.setItem('tt_v', '1');
+      fetch('/api/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ source: source, page: location.pathname, utm: utm }) }).catch(function () {});
+    }
+  } catch (e) {}
+
   document.addEventListener('DOMContentLoaded', function () {
     var gift = TT.giftUrl();
     if (gift) document.querySelectorAll('[data-tg-gift]').forEach(function (a) { a.href = gift; a.target = '_blank'; a.rel = 'noopener'; });
@@ -322,12 +342,49 @@
           function show(name) {
             tabs.forEach(function (t) { t.setAttribute('aria-current', t.getAttribute('data-atab') === name ? 'page' : 'false'); });
             box.innerHTML = '<p style="color:#6E5A69">Загружаем…</p>';
-            ({ leads: leads, bookings: bookings, orders: orders, students: students, lessons: lessonsAdmin })[name](c, s, box);
+            ({ stats: stats, leads: leads, bookings: bookings, orders: orders, students: students, lessons: lessonsAdmin })[name](c, s, box);
           }
           tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-atab')); }); });
-          show('leads');
+          show('stats');
         });
       });
+    }).catch(function (e) { box.textContent = e.message; });
+  }
+
+  var SRC = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', telegram: 'Telegram', youtube: 'YouTube', google: 'Google', bot: 'Бот', site: 'Сайт', direct: 'Напрямую', other: 'Другие сайты' };
+  function srcName(x) { return SRC[x] || x || 'Напрямую'; }
+
+  function stats(c, s, box, days) {
+    days = days || 30;
+    var since = days === 'all' ? '2000-01-01' : new Date(Date.now() - days * 864e5).toISOString();
+    Promise.all([
+      c.from('visits').select('source').gte('created_at', since).limit(20000),
+      c.from('leads').select('source').gte('created_at', since).limit(20000),
+      c.from('bookings').select('source').gte('created_at', since).limit(20000),
+      c.from('orders').select('source,amount,currency').eq('status', 'paid').gte('created_at', since).limit(20000),
+    ]).then(function (r) {
+      var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} };
+      function row(k) { k = k || 'direct'; if (k === 'site') k = 'direct'; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
+      (r[0].data || []).forEach(function (x) { row(x.source).v++; tot.v++; });
+      (r[1].data || []).forEach(function (x) { row(x.source).l++; tot.l++; });
+      (r[2].data || []).forEach(function (x) { row(x.source).b++; tot.b++; });
+      (r[3].data || []).forEach(function (x) { var o = row(x.source); o.o++; tot.o++; [o.m, tot.m].forEach(function (m) { m[x.currency] = (m[x.currency] || 0) + Number(x.amount || 0); }); });
+      function money(m) { var k = Object.keys(m); return k.length ? k.map(function (c) { return Math.round(m[c]).toLocaleString('ru-RU') + ' ' + c; }).join(' + ') : '—'; }
+      function pct(a, b) { return b ? Math.round(a * 100 / b) + '%' : '—'; }
+      var list = Object.keys(rows).map(function (k) { return { k: k, d: rows[k] }; }).sort(function (a, b) { return (b.d.v + b.d.l * 5) - (a.d.v + a.d.l * 5); });
+      var per = [[7, '7 дней'], [30, '30 дней'], ['all', 'Всё время']].map(function (p) {
+        return '<button type="button" data-per="' + p[0] + '" style="font:inherit;font-weight:600;border:1px solid rgba(42,22,38,.15);border-radius:999px;padding:8px 14px;cursor:pointer;background:' + (p[0] === days ? '#2A1626;color:#FFFFFF' : '#FFFFFF;color:#2A1626') + '">' + p[1] + '</button>';
+      }).join(' ');
+      var card = function (n, t, sub) { return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:16px 18px"><div style="font-size:26px;font-weight:800">' + n + '</div><div style="color:#6E5A69;font-size:14px">' + t + (sub ? '<br><b style="color:#2A1626">' + sub + '</b>' : '') + '</div></div>'; };
+      box.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' + per + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px">' +
+        card(tot.v, 'Посетителей') + card(tot.l, 'Забрали подарок', pct(tot.l, tot.v) + ' от посетителей') + card(tot.b, 'Записались на сессию') + card(tot.o, 'Оплат', money(tot.m)) + '</div>' +
+        '<strong style="display:block;margin-bottom:10px">Откуда пришли</strong>' +
+        table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Посетители', function (x) { return x.d.v; }],
+          ['Подарок', function (x) { return x.d.l + (x.d.v ? ' <small style="color:#6E5A69">' + pct(x.d.l, x.d.v) + '</small>' : ''); }],
+          ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]) +
+        '<p style="color:#6E5A69;font-size:14px;margin-top:14px">Чтобы точно видеть TikTok и Instagram, ставьте в шапку профиля ссылку с меткой: <b>' + location.origin + '/?utm_source=tiktok</b> или <b>?utm_source=instagram</b>.</p>';
+      box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-per'); box.innerHTML = '<p style="color:#6E5A69">Загружаем…</p>'; stats(c, s, box, v === 'all' ? 'all' : Number(v)); }); });
     }).catch(function (e) { box.textContent = e.message; });
   }
 
@@ -340,7 +397,7 @@
       box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px"><strong>Контакты: ' + rows.length + '</strong><a href="' + csv + '" download="kontakty.csv" style="font-weight:700;color:#6A3FD0">Скачать таблицу</a></div>' +
         table(rows, [['Когда', function (x) { return when(x.created_at); }], ['Имя', function (x) { return esc(x.name); }],
           ['Контакт', function (x) { return x.telegram_username ? '<a href="https://t.me/' + esc(x.telegram_username) + '" target="_blank">@' + esc(x.telegram_username) + '</a>' : esc(x.email || x.telegram_id || ''); }],
-          ['Откуда', function (x) { return esc(x.source); }]]);
+          ['Откуда', function (x) { return esc(srcName(x.source)); }]]);
     });
   }
 

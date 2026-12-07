@@ -665,7 +665,7 @@ ADM_CSS = CAB_CSS + """.atbl{width:100%;border-collapse:collapse;background:#FFF
 .abtn{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;justify-self:start}
 [data-atab]{font:inherit;border:none;background:none;cursor:pointer}
 [data-atab][aria-current=page]{background:#2A1626;color:#FFFFFF}"""
-tabs_a = "".join(f'<button type="button" class="tab2" data-atab="{k}">{t}</button>' for k, t in [("leads", "Контакты"), ("bookings", "Записи"), ("orders", "Оплаты"), ("students", "Ученицы"), ("lessons", "Уроки")])
+tabs_a = "".join(f'<button type="button" class="tab2" data-atab="{k}">{t}</button>' for k, t in [("stats", "Статистика"), ("leads", "Подарок"), ("bookings", "Записи"), ("orders", "Оплаты"), ("students", "Ученицы"), ("lessons", "Уроки")])
 body = f"""<div class="apphead">
 <div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
 <a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Админка</a>

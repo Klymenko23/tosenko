@@ -12,6 +12,7 @@ export async function onRequestPost({ request, env }) {
     name: clean(b.name, 80),
     contact: clean(b.contact, 120),
     note: clean(b.note, 1000),
+    source: clean(b.source, 20) || 'direct',
   };
   if (!row.service || !row.day_label || !row.time_label || !row.name || row.contact.length < 4) return bad('Заполните запись полностью.');
   const who = await caller(env, request).catch(() => null);
