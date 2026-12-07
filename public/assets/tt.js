@@ -327,7 +327,7 @@
   function table(rows, cols) {
     if (!rows.length) return '<p style="color:#5A4756">Пока пусто.</p>';
     return '<div style="overflow-x:auto"><table class="atbl"><thead><tr>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td>' + c[1](r) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td data-l="' + c[0] + '"><span>' + c[1](r) + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
 
   function admin() {
@@ -338,6 +338,8 @@
         if (!s) { location.replace('/reyestratsiia?next=admin'); return; }
         return c.from('profiles').select('is_admin').eq('id', s.user.id).maybeSingle().then(function (p) {
           if (!p.data || !p.data.is_admin) { box.innerHTML = '<p>У этого аккаунта нет доступа к админке.</p>'; return; }
+          var out = document.getElementById('aout');
+          if (out) out.addEventListener('click', function () { TT.signOut(); });
           var tabs = document.querySelectorAll('[data-atab]');
           function show(name) {
             tabs.forEach(function (t) { t.setAttribute('aria-current', t.getAttribute('data-atab') === name ? 'page' : 'false'); });
@@ -394,10 +396,14 @@
       var csv = 'data:text/csv;charset=utf-8,' + encodeURIComponent('date,name,email,telegram,source\n' + rows.map(function (x) {
         return [x.created_at, x.name, x.email, x.telegram_username, x.source].map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
       }).join('\n'));
-      box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px"><strong>Контакты: ' + rows.length + '</strong><a href="' + csv + '" download="kontakty.csv" style="font-weight:700;color:#6A3FD0">Скачать таблицу</a></div>' +
-        table(rows, [['Когда', function (x) { return when(x.created_at); }], ['Имя', function (x) { return esc(x.name); }],
+      var cols = [['Когда', function (x) { return when(x.created_at); }], ['Имя', function (x) { return esc(x.name); }],
           ['Контакт', function (x) { return x.telegram_username ? '<a href="https://t.me/' + esc(x.telegram_username) + '" target="_blank">@' + esc(x.telegram_username) + '</a>' : esc(x.email || x.telegram_id || ''); }],
-          ['Откуда', function (x) { return esc(srcName(x.source)); }]]);
+          ['Откуда', function (x) { return esc(srcName(x.source)); }]];
+      box.innerHTML = '<div class="ahead"><strong>Забрали подарок: ' + rows.length + '</strong><input class="ainp" id="lq" type="search" placeholder="Поиск по имени или контакту"><a href="' + csv + '" download="podarok.csv" style="font-weight:700;color:#6A3FD0">Скачать таблицу</a></div><div id="lt">' + table(rows, cols) + '</div>';
+      document.getElementById('lq').addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        document.getElementById('lt').innerHTML = table(rows.filter(function (x) { return !q || [x.name, x.email, x.telegram_username, srcName(x.source)].join(' ').toLowerCase().indexOf(q) > -1; }), cols);
+      });
     });
   }
 

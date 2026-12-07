@@ -664,12 +664,33 @@ ADM_CSS = CAB_CSS + """.atbl{width:100%;border-collapse:collapse;background:#FFF
 .ainp{font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF;width:100%;box-sizing:border-box}
 .abtn{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;justify-self:start}
 [data-atab]{font:inherit;border:none;background:none;cursor:pointer}
-[data-atab][aria-current=page]{background:#2A1626;color:#FFFFFF}"""
+[data-atab][aria-current=page]{background:#2A1626;color:#FFFFFF}
+body[data-page=admin] footer{display:none}
+body[data-page=admin] .tabs2{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}
+body[data-page=admin] .tabs2::-webkit-scrollbar{display:none}
+body[data-page=admin] .tabs2 button{flex:none;white-space:nowrap}
+.abrand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Unbounded,sans-serif;font-weight:500;font-size:17px;white-space:nowrap}
+.abrand i{font-style:normal;font-family:Manrope,sans-serif;font-weight:700;font-size:12px;background:#F3EEFC;color:#6A3FD0;border-radius:999px;padding:4px 10px}
+.alinks{display:flex;gap:18px;align-items:center;font-weight:600;font-size:15px}
+.alinks button{font:inherit;background:none;border:none;padding:0;cursor:pointer;color:#6E5A69;text-decoration:underline;text-underline-offset:3px}
+.atbl select{font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF;color:#2A1626}
+.atbl tbody tr:hover{background:#FCFAFE}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ahead .ainp{max-width:280px}
+@media (max-width:640px){
+.atbl,.atbl tbody,.atbl tr,.atbl td{display:block;width:100%;box-sizing:border-box}
+.atbl thead{display:none}
+.atbl{background:none;border-radius:0}
+.atbl tr{background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:16px;margin-bottom:10px;padding:6px 0}
+.atbl td{display:flex;justify-content:space-between;gap:14px;border:none;padding:7px 14px;text-align:right}
+.atbl td::before{content:attr(data-l);color:#6E5A69;font-weight:600;text-align:left;flex:none}
+.ahead .ainp{max-width:none}
+}"""
 tabs_a = "".join(f'<button type="button" class="tab2" data-atab="{k}">{t}</button>' for k, t in [("stats", "Статистика"), ("leads", "Подарок"), ("bookings", "Записи"), ("orders", "Оплаты"), ("students", "Ученицы"), ("lessons", "Уроки")])
 body = f"""<div class="apphead">
 <div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
-<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Админка</a>
-<a href="kabinet.html" style="font-weight: 600; font-size: 15px">Кабинет</a>
+<a href="index.html" class="abrand">Тосенко <i>админка</i></a>
+<div class="alinks"><a href="index.html">На сайт</a><button type="button" id="aout">Выйти</button></div>
 </div>
 <nav class="w tabs2" aria-label="Разделы" style="padding-bottom: 10px">{tabs_a}</nav>
 </div>
