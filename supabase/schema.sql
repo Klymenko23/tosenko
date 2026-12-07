@@ -187,6 +187,15 @@ create policy "bookings admin" on public.bookings for update using (public.is_ad
 drop policy if exists "own orders" on public.orders;
 create policy "own orders" on public.orders for select using (user_id = auth.uid() or public.is_admin());
 
+-- Table privileges (new projects do not grant them automatically; access is still limited by the rules above)
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+grant execute on all functions in schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+
 -- Starter data ----------------------------------------------------------
 insert into public.courses (id, title, subtitle, color, page, position) values
   ('dostatok', 'Женская магия изобилия', 'Экспресс-курс на 21 день', '#F7941D', '/dostatok', 1),
