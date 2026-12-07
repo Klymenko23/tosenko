@@ -1,0 +1,16 @@
+SITE_URL=https://tosenkotheta.com
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_KEY=
+TG_BOT_TOKEN=
+TG_BOT_NAME=
+TG_ADMIN_CHAT_ID=
+TG_WEBHOOK_SECRET=
+SETUP_KEY=
+MEDITATION_URL=
+MEDITATION_FILE_ID=
+RESEND_API_KEY=
+MAIL_FROM=Татьяна Тосенко <hello@tosenkotheta.com>
+WFP_MERCHANT=
+WFP_SECRET=
+WFP_DOMAIN=tosenkotheta.com

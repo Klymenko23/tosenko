@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка — Татьяна Тосенко</title>
+<meta name="description" content="Управление школой.">
+<meta property="og:title" content="Админка — Татьяна Тосенко">
+<meta property="og:description" content="Управление школой.">
+<meta property="og:image" content="img/krislo.jpg">
+<meta name="theme-color" content="#FBF7F4">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23D62F73%22/%3E%3Cpath d=%22M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2z%22 fill=%22%23F2B92A%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#FBF7F4}
+a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid #6A3FD0;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.nav{display:flex;gap:30px}
+.btn{transition:translate .25s ease,box-shadow .25s ease}.btn:hover{translate:0 -3px;box-shadow:0 12px 24px rgba(42,22,38,.18)}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes tw{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
+@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes spin{to{rotate:360deg}}
+.wing{transform-box:view-box;transform-origin:57px 50px;animation:flap 2.6s ease-in-out infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
+.bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.apphead{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,22,38,.08)}
+.tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
+.tab2{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;min-height:44px;box-sizing:border-box;color:#5A4756}.tab2:hover{background:#F3EEFC;color:#2A1626}.tab2[aria-current=page]{background:#2A1626;color:#FFFFFF}
+.card2{background:#FFFFFF;border-radius:24px;border:1px solid rgba(42,22,38,.07);box-shadow:0 1px 2px rgba(42,22,38,.04)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.c8{grid-column:span 8}.c4{grid-column:span 4}.c7{grid-column:span 7}.c5{grid-column:span 5}
+.cg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pb{height:8px;border-radius:8px;background:rgba(42,22,38,.08);overflow:hidden}.pb i{display:block;height:100%;border-radius:8px}
+.lrow{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(42,22,38,.07)}.lrow:last-child{border-bottom:none}
+@media (max-width:960px){.c8,.c4,.c7,.c5{grid-column:span 12}.cg3{grid-template-columns:1fr}.hideM{display:none!important}.cont{flex-direction:column;align-items:flex-start!important}.cont img{width:100%!important;height:180px!important}}.atbl{width:100%;border-collapse:collapse;background:#FFFFFF;border-radius:18px;overflow:hidden;font-size:14px}
+.atbl th,.atbl td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(42,22,38,.07);vertical-align:top}
+.atbl th{background:#F3EEFC;font-weight:700}
+.ainp{font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF;width:100%;box-sizing:border-box}
+.abtn{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;justify-self:start}
+[data-atab]{font:inherit;border:none;background:none;cursor:pointer}
+[data-atab][aria-current=page]{background:#2A1626;color:#FFFFFF}
+@media (max-width:960px){.nav,.login,.spk{display:none}.two{grid-template-columns:1fr;gap:32px}.w{padding:0 20px}.ord{order:-1}}
+</style>
+<style>body>div>section[style*='background'],body>div>a[style*='display: block; background'],body>div>div[style*='white-space: nowrap'],body>div>div[style*='text-align: center; font-size: 15px']{margin:14px 20px;border-radius:36px;overflow:hidden}body>div>div[style*='text-align: center; font-size: 15px']{border-radius:999px;margin-top:12px}section h1[style*='clamp']{font-size:clamp(32px,4.4vw,60px)!important}section h2[style*='clamp']{font-size:clamp(24px,2.9vw,38px)!important}@media (max-width:960px){body>div>section[style*='background'],body>div>a[style*='display: block; background'],body>div>div[style*='white-space: nowrap']{margin:10px 10px;border-radius:26px}body>div[style*='font-size: 17px']{font-size:16px!important}section h1[style*='clamp']{font-size:31px!important}section h2[style*='clamp']{font-size:24px!important}.w{padding-left:18px!important;padding-right:18px!important}}</style><style>.totop{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;background:#2A1626;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(42,22,38,.28);opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .3s ease,background .2s ease}.totop.on{opacity:1;translate:0 0;pointer-events:auto}.totop:hover{background:#D62F73}.totop:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}@media (prefers-reduced-motion:reduce){.totop{transition:none}}</style>
+<script src="/api/config"></script><script src="assets/tt.js"></script></head>
+<body data-page="admin">
+<div style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 17px; line-height: 1.6; overflow: hidden">
+
+<div class="apphead">
+<div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Админка</a>
+<a href="kabinet.html" style="font-weight: 600; font-size: 15px">Кабинет</a>
+</div>
+<nav class="w tabs2" aria-label="Разделы" style="padding-bottom: 10px"><button type="button" class="tab2" data-atab="leads">Контакты</button><button type="button" class="tab2" data-atab="bookings">Записи</button><button type="button" class="tab2" data-atab="orders">Оплаты</button><button type="button" class="tab2" data-atab="students">Ученицы</button><button type="button" class="tab2" data-atab="lessons">Уроки</button></nav>
+</div>
+<main id="abox" class="w" style="padding-top: 24px; padding-bottom: 72px"><p style="color: #6E5A69">Проверяем доступ…</p></main>
+<footer style="border-top: 1px solid rgba(42,22,38,0.1)">
+<div class="w" style="padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6E5A69">
+<span>[ФЛП, реквизиты]</span>
+<nav style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#" style="color: #6E5A69">Оферта</a><a href="#" style="color: #6E5A69">Возврат</a><a href="#" style="color: #6E5A69">Конфиденциальность</a><a href="https://t.me/Tatyanatosenko" style="color: #6E5A69">Помощь в Telegram</a></nav>
+<span style="flex-basis: 100%">Материалы не являются медицинской помощью. Конкретные результаты не гарантируются.</span>
+</div>
+</footer>
+</div>
+
+<button type="button" class="totop" aria-label="Наверх"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<script>(function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('on',window.scrollY>600);}window.addEventListener('scroll',u,{passive:true});u();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});})();</script>
+</body>
+</html>

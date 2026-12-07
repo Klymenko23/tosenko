@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Особистий кабінет — Тетяна Тосенко</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF7F4}
+a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6A3FD0;outline-offset:2px}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes tw{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
+@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes spin{to{rotate:360deg}}
+.wing{transform-box:view-box;transform-origin:60px 52px;animation:flap .5s ease-in-out infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
+.bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cab{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.menu{display:flex;flex-direction:column;gap:4px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;font-weight:600;min-height:44px;box-sizing:border-box}
+@media (max-width:960px){.cab{grid-template-columns:minmax(0,1fr)}.txt{max-width:100%!important}.cab aside{min-height:0!important;padding:16px 20px!important}.menu{flex-direction:row;overflow-x:auto}.mi{white-space:nowrap}.top,.courses{grid-template-columns:1fr}.main{padding:24px 20px 56px!important}.hidem{display:none!important}}
+</style>
+</helmet>
+<div class="cab" style="font-family: Manrope, system-ui, sans-serif; color: #2A1626; background: #FBF7F4; font-size: 16px; line-height: 1.55">
+<aside style="background: #FFFFFF; border-right: 1px solid rgba(42,22,38,0.08); padding: 28px 18px; display: flex; flex-direction: column; gap: 24px; min-height: 100vh; box-sizing: border-box">
+<a href="EcoHub.dc.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; padding: 0 14px">Тетяна Тосенко</a>
+<nav class="menu" aria-label="Кабінет">
+<a class="mi" href="#" aria-current="page" style="background: #F3EEFC; color: #6A3FD0">Мої курси</a>
+<a class="mi" href="#">Медитації</a>
+<a class="mi" href="#">Розклад ефірів</a>
+<a class="mi" href="EcoTreasury.dc.html">Магазин курсів</a>
+<a class="mi" href="#">Профіль</a>
+</nav>
+<div class="hidem" style="margin-top: auto; background: #FFF6DC; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 700">Відкрийте «Розкриття дару»</span>
+<span style="font-size: 14px; color: #5A4756">Входить у пакет VIP разом з усіма практиками.</span>
+<a href="EcoTreasury.dc.html" style="font-weight: 700; color: #8A5A00">Дивитися VIP</a>
+</div>
+</aside>
+<main class="main" style="padding: 36px 48px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.03em">{{greeting}}, Анна</h1><p style="margin: 4px 0 0; color: #5A4756">Приклад кабінету: ім’я та прогрес умовні</p></div>
+<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px 8px 8px; font-weight: 600"><span style="width: 36px; height: 36px; border-radius: 50%; background: #F2B92A; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill="#2A1626"></path></svg></span>7 днів поспіль</div>
+</div>
+
+<div class="top">
+<section style="position: relative; overflow: hidden; background: #F7941D; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; box-sizing: border-box">
+<img src="/_blob/12b8f4feb3269ffba4c73ac2a1201c44" alt="" class="hidem" style="position: absolute; right: 0; top: 0; width: 42%; height: 100%; object-fit: cover; object-position: 55% 35%">
+<div class="txt" style="position: relative; max-width: 54%; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="font-weight: 600">Продовжити навчання</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.1">Жіноча магія достатку</span>
+<span>День 8 з 21 — [назва уроку]</span>
+<a href="#" style="margin-top: auto; align-self: flex-start; background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 15px 24px; font-weight: 700; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Продовжити урок</a>
+</div>
+</section>
+<section style="position: relative; overflow: hidden; background: #2A1626; color: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600; color: #CDBFCA">Сьогодні на небі</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #F6D3E3; box-shadow: inset {{moonShadow}}px 0 0 0 #2A1626, 0 0 30px rgba(246,211,227,0.35); flex-shrink: 0"></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.15">{{phase}}</span>
+</div>
+<span style="color: #E7DEFF">{{tip}}</span>
+<span class="bob" style="position: absolute; right: 10px; bottom: 4px"><svg class="" viewBox="0 0 120 120" width="70" height="70" aria-hidden="true" style="overflow: visible">
+<circle cx="60" cy="58" r="44" fill="#FFD6E8" fill-opacity="0.35"></circle>
+<circle cx="60" cy="58" r="30" fill="#FFE9F2" fill-opacity="0.45"></circle>
+<g class="wing">
+<path d="M56 50 C40 22, 14 22, 16 40 C18 54, 40 56, 56 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 51 C38 44, 26 38, 22 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M56 56 C42 60, 26 72, 32 80 C38 86, 50 72, 56 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M55 58 C46 66, 38 74, 35 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<g class="wing">
+<path d="M64 50 C80 22, 106 22, 104 40 C102 54, 80 56, 64 52 Z" fill="#E9E1FF" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 51 C82 44, 94 38, 98 36" fill="none" stroke="#B9A2FF" stroke-width="0.9" stroke-linecap="round"></path>
+<path d="M64 56 C78 60, 94 72, 88 80 C82 86, 70 72, 64 58 Z" fill="#FFE1EE" fill-opacity="0.8" stroke="#FFFFFF" stroke-width="1.4"></path>
+<path d="M65 58 C74 66, 82 74, 85 78" fill="none" stroke="#F49AC1" stroke-width="0.9" stroke-linecap="round"></path>
+</g>
+<path d="M51 30 C46 40, 47 58, 52 68 L57 46 Z" fill="#2A1626"></path>
+<path d="M69 30 C74 40, 73 58, 68 68 L63 46 Z" fill="#2A1626"></path>
+<path d="M57 44 L63 44 L64 52 L56 52 Z" fill="#F5D0B5"></path>
+<path d="M54 50 Q60 47 66 50 L68 62 Q60 64 52 62 Z" fill="#B8235F"></path>
+<path d="M52 61 Q60 64 68 61 C74 72, 80 84, 82 92 Q71 98 60 96 Q49 98 38 92 C40 84, 46 72, 52 61 Z" fill="#D62F73"></path>
+<path d="M52 66 Q60 69 68 66 C72 74, 75 82, 76 88 Q68 92 60 91 Q52 92 44 88 C45 82, 48 74, 52 66 Z" fill="#F28AB3" fill-opacity="0.55"></path>
+<path d="M38 92 Q44 95 49 92 Q54 96 60 93 Q66 96 71 92 Q76 95 82 92" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"></path>
+<path d="M54 54 C49 58, 46 63, 45 68" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M66 54 C72 50, 76 44, 79 38" fill="none" stroke="#F5D0B5" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M56 95 L54 104 Q53 106 51 106" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M64 95 L66 103 Q67 105 69 105" fill="none" stroke="#F5D0B5" stroke-width="2.2" stroke-linecap="round"></path>
+<circle cx="60" cy="34" r="10" fill="#F5D0B5"></circle>
+<path d="M49.5 35 C49 23, 56 20, 61 20.5 C67 21, 71.5 25, 70.5 35 C68 29, 64 26.5, 58 27 C54 27.5, 51 30, 49.5 35 Z" fill="#2A1626"></path>
+<path d="M55 34.5 Q56.3 33.3 57.6 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M62.4 34.5 Q63.7 33.3 65 34.5" fill="none" stroke="#2A1626" stroke-width="1.1" stroke-linecap="round"></path>
+<circle cx="54.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<circle cx="65.5" cy="38" r="1.8" fill="#F49AC1" fill-opacity="0.7"></circle>
+<path d="M58 39.5 Q60 41.2 62 39.5" fill="none" stroke="#B8235F" stroke-width="1.1" stroke-linecap="round"></path>
+<path d="M54 21.5 L56 17 L58.5 20.5 L60 15.5 L61.5 20.5 L64 17 L66 21.5" fill="none" stroke="#F2B92A" stroke-width="1.4" stroke-linejoin="round"></path>
+<line x1="79" y1="38" x2="88" y2="24" stroke="#C99A2E" stroke-width="1.6" stroke-linecap="round"></line>
+<circle cx="89" cy="22" r="7" fill="#F2B92A" fill-opacity="0.25"></circle>
+<path class="tw" d="M89 14 L91 20 L97 22 L91 24 L89 30 L87 24 L81 22 L87 20 Z" fill="#F2B92A"></path>
+<circle class="tw" cx="98" cy="12" r="1.6" fill="#F2B92A"></circle>
+<circle class="tw" cx="80" cy="12" r="1.2" fill="#F49AC1"></circle>
+<circle class="tw" cx="99" cy="31" r="1.2" fill="#B9A2FF"></circle>
+</svg></span>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">Мої курси</h2>
+<div class="courses">
+<a href="EcoAbundance.dc.html" style="text-decoration: none; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid #F7941D">
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Жіноча магія достатку</span>
+<span style="color: #5A4756; font-size: 15px">День 8 з 21</span>
+<span style="height: 8px; border-radius: 8px; background: #FFE6C9"><span style="display: block; width: 38%; height: 100%; border-radius: 8px; background: #F7941D"></span></span>
+<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>38%</span><span>Продовжити</span></span>
+</a>
+<a href="EcoExpress.dc.html" style="text-decoration: none; background: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid #D62F73">
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Таємниця щасливої жінки</span>
+<span style="color: #5A4756; font-size: 15px">Урок 3 з 5</span>
+<span style="height: 8px; border-radius: 8px; background: #FBD5E4"><span style="display: block; width: 60%; height: 100%; border-radius: 8px; background: #D62F73"></span></span>
+<span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>60%</span><span>Продовжити</span></span>
+</a>
+<a href="EcoGift.dc.html" style="text-decoration: none; background: #6A3FD0; color: #FFFFFF; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+<span aria-hidden="true" class="bob" style="position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: #8B67E6"></span>
+<span style="position: relative; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.2">Розкриття дару</span>
+<span style="position: relative; color: #E7DEFF; font-size: 15px">Курс закритий: 13 занять про призначення</span>
+<span style="position: relative; margin-top: auto; align-self: flex-start; background: #FFFFFF; color: #2A1626; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px">Відкрити у VIP</span>
+</a>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 34em"><span style="font-weight: 600; color: #6A3FD0">Медитація дня</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px">Квантова медитація на жіночність</span><span style="color: #5A4756">[Тривалість] · з курсу «Таємниця щасливої жінки»</span></div>
+<button type="button" onClick="{{toggle}}" aria-pressed="{{playingAttr}}" style="font: inherit; font-weight: 700; min-height: 56px; padding: 0 26px; border-radius: 999px; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer">{{playLabel}}</button>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { playing: false };
+}
+renderVals() {
+const now = new Date();
+const h = now.getHours();
+const greeting = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
+const synodic = 29.530588853;
+const ref = Date.UTC(2000, 0, 6, 18, 14);
+const age = (((now.getTime() - ref) / 86400000) % synodic + synodic) % synodic;
+const f = age / synodic;
+const phases = [
+[0.03, 'Молодик', 'Час загадувати бажання та ставити наміри.'],
+[0.22, 'Молодий серп', 'Добре починати нове: курс, звичку, практику.'],
+[0.28, 'Перша чверть', 'Час діяти й не відкладати.'],
+[0.47, 'Зростаючий місяць', 'Енергія прибуває: підтримайте її медитацією.'],
+[0.53, 'Повня', 'Пік енергії: вдячність і розкриття.'],
+[0.72, 'Спадний місяць', 'Відпускайте зайве й наводьте лад.'],
+[0.78, 'Остання чверть', 'Підбийте підсумки й звільніть місце новому.'],
+[0.97, 'Старий серп', 'Час відпочинку й тиші перед новим циклом.'],
+[1.01, 'Молодик', 'Час загадувати бажання та ставити наміри.']
+];
+const p = phases.find((x) => f < x[0]);
+const lit = f <= 0.5 ? f * 2 : (1 - f) * 2;
+const shadow = Math.round((1 - lit) * 64) * (f <= 0.5 ? 1 : -1);
+return {
+greeting: greeting,
+phase: p[1],
+tip: p[2],
+moonShadow: shadow,
+playLabel: this.state.playing ? 'Пауза' : 'Слухати',
+playingAttr: this.state.playing ? 'true' : 'false',
+toggle: () => this.setState({ playing: !this.state.playing })
+};
+}
+}
+</script>
+</body>
+</html>

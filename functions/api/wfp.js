@@ -1,0 +1,59 @@
+import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin } from '../../lib/core.js';
+import { hmacMd5 } from '../../lib/md5.js';
+
+async function readBody(request) {
+  const text = await request.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    // Some setups send the JSON as the single key of a form body.
+    const params = new URLSearchParams(text);
+    const first = [...params.keys()][0];
+    try { return JSON.parse(first); } catch { return {}; }
+  }
+}
+
+function answer(env, orderReference) {
+  const time = Math.floor(Date.now() / 1000);
+  const status = 'accept';
+  return json({ orderReference, status, time, signature: hmacMd5(env.WFP_SECRET, [orderReference, status, time].join(';')) });
+}
+
+// Payment result from WayForPay: opens access and sends the login link.
+export async function onRequestPost({ request, env }) {
+  const b = await readBody(request);
+  const expected = hmacMd5(env.WFP_SECRET, [b.merchantAccount, b.orderReference, b.amount, b.currency, b.authCode,
+    b.cardPan, b.transactionStatus, b.reasonCode].join(';'));
+  if (!b.orderReference || b.merchantSignature !== expected) return json({ ok: false }, 403);
+
+  const d = db(env);
+  const [order] = await d.select('orders', `select=*&id=eq.${encodeURIComponent(b.orderReference)}`);
+  if (!order) return answer(env, b.orderReference);
+  if (b.transactionStatus !== 'Approved') {
+    if (order.status !== 'paid') await d.update('orders', `id=eq.${encodeURIComponent(order.id)}`, { status: String(b.transactionStatus || 'failed').toLowerCase() });
+    return answer(env, b.orderReference);
+  }
+  if (order.status === 'paid') return answer(env, b.orderReference);
+
+  const email = (b.email || order.email || '').toLowerCase();
+  const userId = await ensureUser(env, { email, name: order.name });
+  await d.update('orders', `id=eq.${encodeURIComponent(order.id)}`, { status: 'paid', paid_at: new Date().toISOString(), user_id: userId, raw: { ...(order.raw || {}), wfp: b } });
+
+  const products = (order.raw && order.raw.products) || [order.product_id];
+  const links = await d.select('product_courses', `select=course_id&product_id=in.(${products.map(encodeURIComponent).join(',')})`);
+  if (links.length) {
+    await d.insert('enrollments', links.map((l) => ({ user_id: userId, course_id: l.course_id, source: order.id })), true);
+  }
+
+  const link = await loginLink(env, request, userId).catch(() => null);
+  await sendMail(env, {
+    to: email,
+    subject: 'Доступ к курсу открыт',
+    html: mailLayout('Спасибо, оплата прошла',
+      `<p style="margin:0 0 10px;line-height:1.6">Курс уже ждёт вас в личном кабинете. Нажмите кнопку, чтобы войти без пароля.</p>
+      ${link ? mailButton(link, 'Войти в кабинет') : ''}
+      <p style="margin:18px 0 0;line-height:1.6;color:#5A4756">Номер заказа: ${esc(order.id)}</p>`),
+  });
+  await notifyAdmin(env, `💳 <b>Оплата</b>\n${esc(order.name)} · ${esc(email)}\n${esc(products.join(', '))}\n${esc(b.amount)} ${esc(b.currency)}`);
+  return answer(env, b.orderReference);
+}
