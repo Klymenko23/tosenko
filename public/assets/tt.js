@@ -106,6 +106,16 @@
       if (hold) hold.innerHTML = '<div class="card2" style="padding:28px"><strong>Скоро здесь будут уроки</strong><p style="margin:8px 0 0;color:#5A4756">Эта часть заработает после подключения школы.</p></div>';
       return;
     }
+    var t = new URLSearchParams(location.search).get('t');
+    var ready = t ? sb().then(function (c) {
+      history.replaceState(null, '', location.pathname);
+      return c.auth.verifyOtp({ token_hash: t, type: 'magiclink' });
+    }).catch(function () {}) : Promise.resolve();
+    ready.then(go);
+  });
+
+  function go() {
+    var page = document.body.getAttribute('data-page');
     session().then(function (s) {
       if (!s) return;
       document.querySelectorAll('a.login, a[href="kabinet.html"], a[href="/kabinet"]').forEach(function (a) {
@@ -116,7 +126,7 @@
     if (page === 'kabinet') cabinet();
     if (page === 'urok') lesson();
     if (page === 'admin') admin();
-  });
+  }
 
   // Cabinet ----------------------------------------------------------------
   var MOON = '#F2B92A';
