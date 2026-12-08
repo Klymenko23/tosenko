@@ -70,7 +70,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 .pTr{background:radial-gradient(circle at 28% 62%,#B98012 0 7%,rgba(185,128,18,0) 9%),radial-gradient(circle at 64% 28%,#C99020 0 5%,rgba(201,144,32,0) 7%),radial-gradient(circle at 72% 70%,#B98012 0 9%,rgba(185,128,18,0) 11%),radial-gradient(circle at 46% 84%,#D9A21F 0 4%,rgba(217,162,31,0) 6%),radial-gradient(circle at 50% 46%,#E2AA22 0 3%,rgba(226,170,34,0) 5%),radial-gradient(circle at 40% 38%,#FFE08A,#F2B92A 55%,#A9740B)!important}
 .oring{pointer-events:none}.oplan{pointer-events:auto;z-index:2}.ocore{pointer-events:none}@keyframes unspin{to{rotate:-360deg}}@keyframes pulse{0%,100%{scale:1}50%{scale:1.08}}
 @media (prefers-reduced-motion:reduce){.oring,.oplan,.ocore{animation:none}}
-.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.mover{display:none}.sesc{transition:translate .3s ease,box-shadow .3s ease}.sesc:hover{translate:0 -4px;box-shadow:0 20px 40px -24px rgba(42,22,38,.35)}.mfairy{display:none}
+.kund{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}.kring{position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center}.kring span{position:absolute;border-radius:50%;border:1.5px solid rgba(242,185,42,.5);animation:kpulse 6s ease-in-out infinite}.kring span:nth-child(1){inset:0}.kring span:nth-child(2){inset:14%;animation-delay:-2s;border-color:rgba(214,47,115,.6)}.kring span:nth-child(3){inset:28%;animation-delay:-4s;background:radial-gradient(circle,#6A3FD0,#3B1F5E);border:none}.kring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:54px;line-height:1}.kring small{font-family:Manrope,sans-serif;font-size:14px;font-weight:600;margin-top:6px;color:#E9DDE6}@keyframes kpulse{50%{scale:1.04;opacity:.75}}@media (prefers-reduced-motion:reduce){.kring span{animation:none}}@media (max-width:860px){.kund{grid-template-columns:1fr}.kring{max-width:220px;order:-1}}.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.mover{display:none}.sesc{transition:translate .3s ease,box-shadow .3s ease}.sesc:hover{translate:0 -4px;box-shadow:0 20px 40px -24px rgba(42,22,38,.35)}.mfairy{display:none}
 .about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
 @keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
@@ -103,7 +103,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 <a class="login" href="kabinet.html" style="font-weight: 600; font-size: 15px">Войти</a>
 <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mmenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button></div>
 </header>
-<nav id="mmenu" class="mmenu" aria-label="Меню"><a href="index.html#branches">Курсы</a><a href="index.html#sessions">Тета-сессии</a><a href="test.html">Подобрать курс</a><a href="vidguky.html">Отзывы</a><a href="pro-mene.html">Обо мне</a><a href="reyestratsiia.html">Регистрация</a><a href="kabinet.html">Войти в кабинет</a></nav>
+<nav id="mmenu" class="mmenu" aria-label="Меню"><a href="index.html#branches">Курсы</a><a href="index.html#sessions">Тета-сессии</a><a href="index.html#kundalini">Кундалини</a><a href="test.html">Подобрать курс</a><a href="vidguky.html">Отзывы</a><a href="pro-mene.html">Обо мне</a><a href="reyestratsiia.html">Регистрация</a><a href="kabinet.html">Войти в кабинет</a></nav>
 </div>
 
 <section id="top" class="w hero" style="padding-top: 24px; padding-bottom: 80px">
@@ -457,6 +457,19 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 <a href="zapys.html" style="align-self: flex-start; background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 16px 28px; font-weight: 700; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Записаться</a>
 </section>
 
+<section id="kundalini" style="background: #2A1626; color: #FFFFFF">
+<div class="w kund" style="padding-top: 88px; padding-bottom: 88px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: rgba(255,255,255,.1); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #F2B92A"></span>Подписка в Telegram</span>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em">Пространство Кундалини</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E9DDE6; max-width: 30em">Пространство для женщин, где через кундалини-йогу вы возвращаете себе энергию, опору и внутреннюю гармонию. Практики, которые меняют состояние и жизнь.</p>
+<p style="margin: 0; color: #CDBBC8">30 дней полного доступа к каналу с практиками и материалами. Оплата картой, Apple Pay или Google Pay.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 6px"><a href="https://t.me/TatyanaTosenkoobot" target="_blank" rel="noopener" style="background: #F2B92A; color: #2A1626; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center">Оформить подписку</a><span style="display: inline-flex; align-items: baseline; gap: 10px"><b style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 28px">2 799 ₴</b><s style="color: #A897A4">3 999 ₴</s><span style="color: #CDBBC8">за 30 дней</span></span></div>
+</div>
+<div aria-hidden="true" class="kring"><span></span><span></span><span></span><b>30<small>дней практик</small></b></div>
+</div>
+</section>
+
 <section id="about" style="background: #FFFFFF">
 <div class="w about" style="padding-top: 104px; padding-bottom: 104px">
 <div style="position: relative; max-width: 460px; width: 100%; justify-self: center">
@@ -503,9 +516,9 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible{outline:2px solid #6
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em">Обо мне</h2>
-<p style="margin: 0; font-size: 18px; color: #2A1626">Меня зовут Татьяна, я мастер-практик методики ThetaHealing®. Моя миссия — помогать людям решать вопросы здоровья, отношений, финансов и предназначения и справляться с тревожными состояниями.</p>
-<p style="margin: 0; color: #5A4756">Моя задача — найти блокирующие убеждения, выгрузить их и заменить на новые. После такой работы жизнь меняется очень быстро.</p>
-<p class="mh" style="margin: 0; color: #5A4756">Провожу индивидуальные тета-сессии и консультации, марафоны, вебинары и семинары, терапевтические лекции, мастер-классы и медитации.</p>
+<p style="margin: 0; font-size: 18px; color: #2A1626">Меня зовут Татьяна Тосенко. Я учитель кундалини-йоги и мастер энергопрактик по методу тета-хилинг. Уже около 20 лет я занимаюсь духовными практиками.</p>
+<p style="margin: 0; color: #5A4756">Своё дело я называю целительством души. Я помогаю людям разбираться в кармических сценариях и глубинных убеждениях. Вместе мы исследуем, почему одни и те же ситуации повторяются и что можно изменить.</p>
+<p class="mh" style="margin: 0; color: #5A4756">В своей работе я соединяю индивидуальные тета-сессии, кундалини-йогу и медитацию.</p>
 <div style="display: flex; align-items: center; gap: 14px; background: #F3EEFC; border-radius: 20px; padding: 16px 18px"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill="#6A3FD0"></path></svg><span style="font-size: 15px"><strong>Сертифицированный практик ThetaHealing®</strong><br><span style="color: #5A4756">ThetaHealing® Institute of Knowledge, курс «You and the Creator»</span></span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center"><a href="pro-mene.html" style="font-weight: 600; padding: 12px 0">Больше обо мне</a><a href="tel:+380992798041" style="font-weight: 600; padding: 12px 0">+380 99 279 80 41</a></div>
 </div>
