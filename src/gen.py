@@ -125,7 +125,7 @@ def write(name, title, body, h, script=STATIC, top=""):
 O, OT = "#F7941D", "#B35A00"
 body = hero("Експрес-курс · 21 день".replace(" · ", ", "), "Жіноча магія достатку",
     "Як за 21 день вийти на новий рівень мислення й прийти до гармонійного життя в достатку. Легкий старт, щоб познайомитися з підходом Тетяни.",
-    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купити за 11 $", "#", O, "#2A1626")}<span style="color: #5A4756">замість <s>99 $</s>, можна частинами</span></div>',
+    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "checkout.html?p=dostatok", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
     "self", "55% 38%", O, sticker="21<br>день")
 body += facts([("Тривалість", "21 день"), ("Старт", "[дата]"), ("Доступ", "одразу після оплати"), ("Оплата", "повністю або частинами")])
 body += f"""
@@ -140,7 +140,7 @@ body += f"""
 </div>
 </section>
 <section class="w" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<div><div style="font-family: Unbounded, sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">11 $ <s style="font-family: Manrope, sans-serif; font-size: 22px; font-weight: 500; color: #6E5A69">99 $</s></div><div style="color: #5A4756">Доступ відкриється одразу після оплати</div></div>
+<div><div style="font-family: Unbounded, sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">377 ₴</div><div style="color: #5A4756">Доступ відкриється одразу після оплати</div></div>
 {btn("Купити курс", "#", O, "#2A1626")}
 </section>"""
 body += nextband("Наступна гілка", "Таємниця щасливої жінки", "EcoExpress.dc.html", "#D62F73", "#FFFFFF", "Експрес-курс, знижка 90% до кінця доби")
@@ -166,25 +166,36 @@ body += f"""
 <li style="background: rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">[Бонус]</strong><span style="color: #FFE3EE">[Опис однією фразою]</span></li>
 </ul>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #FFFFFF; color: #2A1626; border-radius: 24px; padding: 24px 28px">
-<div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500">[ціна]</span> <s style="color: #6E5A69">[повна ціна]</s></div>
-{btn("Оплатити участь", "#", R, "#FFFFFF")}
+<div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500">550 ₴</span></div>
+{btn("Оплатить участие", "checkout.html?p=tayemnytsia", R, "#FFFFFF")}
 </div>
 </div>
 </section>"""
-body += nextband("Наступна гілка", "Розкриття дару", "EcoGift.dc.html", "#6A3FD0", "#FFFFFF", "13 занять про призначення")
+body += nextband("Наступна гілка", "Целитель. Раскрытие дара", "EcoGift.dc.html", "#6A3FD0", "#FFFFFF", "13 эфиров, 5 500 ₴")
 write("EcoExpress.dc.html", "Таємниця щасливої жінки", body, 2100, TIMER)
 
 # ---------- Gift (violet)
 V = "#6A3FD0"
-lessons = ["Рід і родові програми", "Завдання душі", "Карма", "Матриця долі", "Чакри", "Інтуїція", "Магія звуку", "Магія слова", "Місячна магія", "Підсвідомість", "Зцілення", "Служіння", "Інтеграція"]
-lis = "".join(f'<li style="display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><span style="font-family: Unbounded, sans-serif; font-size: 15px; color: #CBB8FF">{i:02d}</span><span>{t}</span></li>' for i, t in enumerate(lessons, 1))
+BUY = "checkout.html?p=dar"
+skills = [
+ ("Маятник и свечная магия", "Вы познакомитесь с маятником, научитесь формулировать вопросы для практики и работать со свечой под своё намерение."),
+ ("Матрица судьбы", "Разберём, как в этой системе читают таланты, способности и повторяющиеся жизненные сценарии."),
+ ("Тета-состояние и манифестация", "Поговорим о том, как работает мозг, какие ритмы его активности выделяют и что в медитативной практике называют тета-состоянием. На практике вы научитесь формулировать намерение и удерживать на нём внимание."),
+ ("Глубинные убеждения и внутренние программы", "Разберём, как находить убеждение, которое снова и снова влияет на ваши решения, и как менять привычную реакцию. Поработаем с гневом, страхом и ненавистью, в том числе с понятием эгрегора в духовной традиции."),
+ ("Энергетическое очищение", "Познакомимся с авторскими практиками очищения торсионных полей. Разберём, что в духовных традициях называют сущностями и заблудшими душами и как работать с этими образами в практике очищения себя и своего пространства."),
+ ("Квантовые поля, пароли и трансформационные коды", "Я объясню, какой смысл вкладываю в эти понятия и как использую их в медитациях. Отдельную практику посвятим выбору новой ветки реальности. Вы определите, какой сценарий хотите изменить, и выберете первый шаг в этом направлении."),
+]
+lis = "".join(f'<li style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.2)"><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 19px; line-height: 1.25">{t}</strong><span style="color: #E7DEFF; font-size: 17px; line-height: 1.55">{d}</span></li>' for t, d in skills)
+price = '<span style="display: inline-flex; align-items: baseline; gap: 10px; color: #5A4756"><b style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 26px; color: #2A1626">5 500 ₴</b><s>20 000 ₴</s></span>'
 body = f"""
 <section class="w hero" style="padding-top: 24px; padding-bottom: 88px">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {V}"></span>Флагманський курс у записі</span>
-<h1 {H1}>Розкриття дару</h1>
-<p style="margin: 0; font-size: 19px; color: #5A4756; max-width: 30em">Тринадцять занять про те, як побачити своє призначення: від родових програм і завдань душі до інтуїції, роботи з підсвідомістю та зцілення.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Отримати в пакеті VIP", "EcoTreasury.dc.html", V, "#FFFFFF")}<span style="color: #5A4756">3 740 ₴ замість <s>24 000 ₴</s></span></div>
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {V}"></span>Авторский курс Татьяны Тосенко</span>
+<h1 {H1}>Целитель. Раскрытие дара</h1>
+<p style="margin: 0; font-size: 19px; color: #5A4756; max-width: 30em">13 эфиров с практиками духовного целительства. Вы научитесь работать с маятником, исследовать глубинные убеждения и манифестировать в тета-состоянии.</p>
+<p style="margin: 0; display: inline-flex; align-self: flex-start; gap: 10px; align-items: center; background: #F3EEFC; color: #4B2A9E; border-radius: 16px; padding: 12px 16px; font-weight: 600">🎁 Книга «Раскрытие дара» в подарок каждому участнику</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px">{btn("Купить курс", BUY, V, "#FFFFFF")}<a href="#program" style="font-weight: 700; color: {V}; text-underline-offset: 4px">Посмотреть программу</a></div>
+{price}
 </div>
 <div class="ord" style="position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; margin: 0 auto">
 <span aria-hidden="true" class="spin" style="position: absolute; inset: -5%; border-radius: 50%; border: 1.5px dashed rgba(42,22,38,0.25); animation-duration: 40s"></span>
@@ -193,18 +204,40 @@ body = f"""
 <span aria-hidden="true" style="position: absolute; width: 16%; height: 16%; left: 4%; bottom: 6%; border-radius: 50%; background: #D62F73; animation-delay: -2s" class="bob"></span>
 <span class="bob" style="position: absolute; left: -6%; top: 2%; animation-duration: 3s">{fairy(96)}</span>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; text-align: center">
-<span style="font-family: Unbounded, sans-serif; font-size: clamp(72px, 9vw, 120px); font-weight: 500; line-height: 1; letter-spacing: -0.05em">13</span><span style="font-size: 18px">занять, близько 26 годин</span>
+<span style="font-family: Unbounded, sans-serif; font-size: clamp(72px, 9vw, 120px); font-weight: 500; line-height: 1; letter-spacing: -0.05em">13</span><span style="font-size: 18px">эфиров с практиками</span>
 </div>
 </div>
 </section>
-<section style="background: {V}; color: #FFFFFF; padding-top: 88px; padding-bottom: 88px">
+<section class="w" style="padding-top: 8px; padding-bottom: 88px">
+<div style="max-width: 40em; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.6">
+<p style="margin: 0">Если вы чувствуете в себе дар и хотите понять, с чего начать практику духовного целительства, я приглашаю вас на курс «Целитель. Раскрытие дара».</p>
+<p style="margin: 0; color: #5A4756">В 13 эфирах я поделюсь знаниями и практиками, которые использую сама. Мы начнём с того, как замечать своё состояние и понимать, какое убеждение стоит за привычной реакцией. Затем перейдём к инструментам духовного целительства. Вы сможете применять их для себя, поддерживать близких и сделать первые шаги в самостоятельной практике.</p>
+</div>
+</section>
+<section id="program" style="background: {V}; color: #FFFFFF; padding-top: 88px; padding-bottom: 88px; scroll-margin-top: 90px">
 <div class="w two">
-<div style="display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px"><h2 {H2}>Програма за заняттями</h2><p style="margin: 0; color: #E7DEFF; max-width: 24em">Усі заняття в записі: дивіться у своєму темпі й повертайтеся до будь-якої теми.</p></div>
-<ol style="margin: 0; padding: 0; list-style: none; font-size: 18px">{lis}</ol>
+<div style="display: flex; flex-direction: column; gap: 18px; padding-bottom: 24px"><h2 {H2}>Что вы освоите за 13 эфиров</h2><p style="margin: 0; color: #E7DEFF; max-width: 24em">Все эфиры в записи: смотрите в своём темпе и возвращайтесь к любой теме.</p></div>
+<ul style="margin: 0; padding: 0; list-style: none">{lis}</ul>
+</div>
+</section>
+<section class="w" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px">
+<h2 {H2}>Кому подойдёт курс</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Если вы новичок</strong><p style="margin: 0; color: #5A4756; line-height: 1.6">Курс даст вам основу для самостоятельной практики духовного целительства. Можно прийти без подготовки, познакомиться с разными методами и понять, с каких практик хочется начать.</p></div>
+<div style="background: #F3EEFC; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Если вы уже практикуете</strong><p style="margin: 0; color: #5A4756; line-height: 1.6">Вы сможете пополнить свой запас духовных знаний, добавить новые инструменты в работу и глубже изучить темы, с которыми к вам обращаются люди.</p></div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div class="w" style="padding-top: 88px; padding-bottom: 88px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; align-items: center">
+<div style="justify-self: center; width: 220px; aspect-ratio: 3 / 4; border-radius: 10px 22px 22px 10px; background: linear-gradient(135deg, #7B52E0, #4B2A9E); color: #FFFFFF; padding: 26px 22px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px -20px rgba(75,42,158,.55); rotate: -4deg"><span style="font-size: 12px; opacity: .8">Татьяна Тосенко</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.1">Раскрытие дара</span><span style="font-size: 12px; opacity: .8">Рабочая тетрадь · 13 эфиров</span></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 {H2}>Подарок участникам</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5A4756">Каждый участник получит мою книгу «Раскрытие дара». К ней можно возвращаться после эфиров и перечитывать нужные темы, когда начнёте практиковать самостоятельно.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px">{btn("Купить курс", BUY, V, "#FFFFFF")}{price}</div>
+</div>
 </div>
 </section>"""
-body += nextband("Де взяти цей курс", "Скарбниця, пакет VIP", "EcoTreasury.dc.html", "#F2B92A", "#2A1626", "Разом з усіма практиками двох інших пакетів")
-write("EcoGift.dc.html", "Розкриття дару", body, 1950)
+write("EcoGift.dc.html", "Целитель. Раскрытие дара", body, 1950)
 
 # ---------- Treasury (gold)
 G = "#F2B92A"

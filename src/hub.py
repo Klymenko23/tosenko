@@ -84,7 +84,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 .pTr{{background:radial-gradient(circle at 28% 62%,#B98012 0 7%,rgba(185,128,18,0) 9%),radial-gradient(circle at 64% 28%,#C99020 0 5%,rgba(201,144,32,0) 7%),radial-gradient(circle at 72% 70%,#B98012 0 9%,rgba(185,128,18,0) 11%),radial-gradient(circle at 46% 84%,#D9A21F 0 4%,rgba(217,162,31,0) 6%),radial-gradient(circle at 50% 46%,#E2AA22 0 3%,rgba(226,170,34,0) 5%),radial-gradient(circle at 40% 38%,#FFE08A,#F2B92A 55%,#A9740B)!important}}
 .oring{{pointer-events:none}}.oplan{{pointer-events:auto;z-index:2}}.ocore{{pointer-events:none}}@keyframes unspin{{to{{rotate:-360deg}}}}@keyframes pulse{{0%,100%{{scale:1}}50%{{scale:1.08}}}}
 @media (prefers-reduced-motion:reduce){{.oring,.oplan,.ocore{{animation:none}}}}
-.sess{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}.revs{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}}.mover{{display:none}}.sesc{{transition:translate .3s ease,box-shadow .3s ease}}.sesc:hover{{translate:0 -4px;box-shadow:0 20px 40px -24px rgba(42,22,38,.35)}}.mfairy{{display:none}}
+.sess{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}.revs{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}}.mover{{display:none}}.sesc{{transition:translate .3s ease,box-shadow .3s ease}}.sesc:hover{{translate:0 -4px;box-shadow:0 20px 40px -24px rgba(42,22,38,.35)}}.mfairy{{display:none}}
 .about{{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}}
 {ANIM_CSS}
 @media (max-width:960px){{.nav,.flyer,.trail,.login{{display:none}}.mfairy{{display:block}}.arch{{order:-1}}.qres{{min-height:0!important}}.qwait{{min-height:0!important;flex-direction:row!important;padding:12px 18px!important;border-radius:20px!important;justify-content:flex-start!important;text-align:left!important}}.qwait svg{{width:56px;height:56px}}.dk{{display:none!important}}.arch{{max-width:none!important;width:calc(100% + 16px);margin:4px -8px 20px!important;aspect-ratio:auto;height:min(66vh,560px)}}.arch>.ring,.arch>a{{display:none!important}}.hcta>a:first-child{{display:none!important}}.arch>div{{border-radius:28px!important}}.arch img{{object-position:62% 30%!important}}.arch .bob{{left:auto!important;right:6px;top:10px!important}}.mover{{display:flex;flex-direction:column;gap:10px;position:absolute;left:0;right:0;bottom:0;padding:90px 20px 22px;color:#FFFFFF;background:linear-gradient(to top,rgba(42,22,38,.88) 0%,rgba(42,22,38,.55) 55%,rgba(42,22,38,0) 100%)}}.hero{{gap:16px;padding-bottom:28px!important}}#branches{{padding-top:36px!important}}.hcta{{display:none!important}}.hero>div:not(.arch){{display:none!important}}.arch{{margin-bottom:8px!important}}.mh,#quiz,#platform{{display:none!important}}.bento{{display:flex!important;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 16px;scrollbar-width:none}}.bento::-webkit-scrollbar,.revs::-webkit-scrollbar{{display:none}}.bento>.card{{flex:0 0 86%;scroll-snap-align:center}}.revs{{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 16px;scrollbar-width:none}}.revs>*{{flex:0 0 86%;scroll-snap-align:center}}#sessions,#about>div,#reviews{{padding-top:56px!important;padding-bottom:56px!important}}#branches{{padding-bottom:40px!important}}.hero{{padding-bottom:8px!important}}.hero,.about,.quiz,.plat,.cgrid{{grid-template-columns:1fr}}.cgrid{{gap:4px!important}}.sess{{grid-template-columns:1fr;gap:10px}}.sesc{{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;padding:16px 20px!important;min-height:0!important}}.sesc>span:nth-child(2){{font-size:24px!important}}.sesc>p{{grid-column:1/-1;font-size:14px!important}}#about .about>div:first-child{{max-width:240px!important}}.revs{{grid-template-columns:1fr}}.osys{{max-width:none;width:100%;margin:12px auto}}.oplan{{scale:.8}}.osys>.oring:nth-child(2),.osys>.oring:nth-child(4){{inset:23%!important}}.osys>.oring:nth-child(3),.osys>.oring:nth-child(5){{inset:9%!important}}.ocore{{inset:35%!important}}.s7,.s5{{grid-column:span 12}}.card{{min-height:0;flex-direction:column}}.cph{{flex:none!important;height:300px;min-height:0;margin:8px 8px 0!important;order:-1}}.cbody{{padding:20px 20px 22px}}.bento .cds{{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.bento .cph{{height:260px!important}}.w{{padding:0 20px}}.planet{{font-size:12px!important}}}}
@@ -254,25 +254,21 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 </section>
 
 <section id="sessions" class="w" style="padding-top: 104px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px"><h2 {H2}>Тета-сесії особисто з Тетяною</h2><p style="margin: 0; color: #5A4756; max-width: 34em">Індивідуальна робота онлайн: знаходимо переконання, які блокують, і змінюємо їх. Ціна за весь пакет.</p></div>
-<div class="sess"><a href="zapys.html?s=diag" class="sesc" style="text-decoration: none; background: #FFFFFF; color: #2A1626; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Діагностика</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">18 €</span>
-<p style="margin: 0; font-size: 15px; opacity: .85">Перша зустріч: визначаємо, які переконання вас стримують.</p>
-</a><a href="zapys.html?s=one" class="sesc" style="text-decoration: none; background: #FCE3EE; color: #2A1626; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Тета-сесія</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">50 €</span>
-<p style="margin: 0; font-size: 15px; opacity: .85">Індивідуальна робота з переконаннями в одній темі.</p>
-</a><a href="zapys.html?s=three" class="sesc" style="text-decoration: none; background: #EDE5FB; color: #2A1626; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">3 тета-сесії</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">100 €</span>
-<p style="margin: 0; font-size: 15px; opacity: .85">Курс для глибшої зміни в кількох сферах.</p>
-</a><a href="zapys.html?s=five" class="sesc" style="text-decoration: none; background: #6A3FD0; color: #FFFFFF; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">5 тета-сесій</span>
-<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">150 €</span>
-<p style="margin: 0; font-size: 15px; opacity: .85">Повний супровід до нового рівня життя.</p>
+<div style="display: flex; flex-direction: column; gap: 12px"><h2 {H2}>Личная работа с Татьяной</h2><p style="margin: 0; color: #5A4756; max-width: 34em">Индивидуально онлайн, в Zoom или Telegram. Выберите формат и удобное время.</p></div>
+<div class="sess"><a href="zapys.html?s=razbor" class="sesc" style="text-decoration: none; background: #FCE3EE; color: #2A1626; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Тета-разбор</span>
+<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">5 000 ₴</span>
+<p style="margin: 0; font-size: 15px; opacity: .85">Находим убеждения, которые мешают, и меняем их на новые. Работа с вашим запросом.</p>
+</a><a href="zapys.html?s=matrix" class="sesc" style="text-decoration: none; background: #EDE5FB; color: #2A1626; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Разбор матрицы судьбы</span>
+<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">3 500 ₴</span>
+<p style="margin: 0; font-size: 15px; opacity: .85">Таланты, предназначение и повторяющиеся сценарии по дате рождения.</p>
+</a><a href="zapys.html?s=neuro" class="sesc" style="text-decoration: none; background: #6A3FD0; color: #FFFFFF; border-radius: 26px; padding: 26px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box; border: 1px solid rgba(42,22,38,.08)">
+<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Нейрографика под запрос</span>
+<span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500">2 000 ₴</span>
+<p style="margin: 0; font-size: 15px; opacity: .85">Рисуем ваш запрос и мягко перестраиваем его в нужную сторону.</p>
 </a></div>
-<a href="zapys.html" style="align-self: flex-start; background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 16px 28px; font-weight: 700; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Записатися на сесію</a>
+<a href="zapys.html" style="align-self: flex-start; background: #2A1626; color: #FFFFFF; text-decoration: none; border-radius: 999px; padding: 16px 28px; font-weight: 700; min-height: 54px; box-sizing: border-box; display: inline-flex; align-items: center">Записаться</a>
 </section>
 
 <section id="about" style="background: #FFFFFF">
@@ -329,7 +325,7 @@ renderVals() {{
 const opts = [
 {{ id: 'a', label: 'Спробувати без великих вкладень', title: 'Жіноча магія достатку', text: '21 день, щоб вийти на новий рівень мислення. 11 $, доступ одразу, можна частинами.', href: 'EcoAbundance.dc.html', bg: '#F7941D', fg: '#2A1626' }},
 {{ id: 'b', label: 'Повернути собі енергію та радість', title: 'Таємниця щасливої жінки', text: 'Експрес-курс про жіночу силу та кармічні задачі. Сьогодні зі знижкою 90% і бонусами.', href: 'EcoExpress.dc.html', bg: '#D62F73', fg: '#FFFFFF' }},
-{{ id: 'c', label: 'Зрозуміти своє призначення', title: 'Розкриття дару', text: '13 занять: рід, карма, матриця долі, інтуїція та зцілення.', href: 'EcoGift.dc.html', bg: '#6A3FD0', fg: '#FFFFFF' }},
+{{ id: 'c', label: 'Зрозуміти своє призначення', title: 'Розкриття дару', text: '13 эфиров с практиками духовного целительства. 5 500 ₴, книга в подарок.', href: 'EcoGift.dc.html', bg: '#6A3FD0', fg: '#FFFFFF' }},
 {{ id: 'd', label: 'Отримати все й надовго', title: 'Скарбниця жіночої сили', text: 'Три пакети практик у Telegram на 5 років, знижки до 88%.', href: 'EcoTreasury.dc.html', bg: '#F2B92A', fg: '#2A1626' }}
 ];
 const picked = this.state.picked;

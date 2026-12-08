@@ -293,7 +293,7 @@
             '<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(24px,3vw,34px);line-height:1.15">' + esc(cur.title) + '</h1>' +
             embed(cur.video_url) +
             (cur.audio_url ? '<audio src="' + esc(cur.audio_url) + '" controls style="width:100%"></audio>' : '') +
-            (cur.body ? '<div style="font-size:17px;line-height:1.7;color:#3E2A3A;white-space:pre-wrap">' + esc(cur.body) + '</div>' : '') +
+            (cur.body ? '<div style="font-size:17px;line-height:1.7;color:#3E2A3A;white-space:pre-wrap">' + esc(cur.body).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#6A3FD0;font-weight:700">$1</a>') + '</div>' : '') +
             '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">' +
             '<button id="udone" type="button" style="font:inherit;font-weight:700;min-height:52px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;background:' + (done[cur.id] ? '#E6F4EA;color:#2F7A4B' : '#2A1626;color:#FFFFFF') + '">' + (done[cur.id] ? 'Урок пройден ✓' : 'Отметить пройденным') + '</button>' +
             (next ? '<a href="/urok?c=' + encodeURIComponent(cid) + '&l=' + next.id + '" style="font-weight:700;color:#6A3FD0;padding:12px 0">Следующий урок</a>' : '') +

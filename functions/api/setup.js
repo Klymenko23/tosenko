@@ -15,13 +15,13 @@ export async function onRequestGet({ request, env }) {
       { command: 'start', description: '🏠 Главное меню' },
       { command: 'gift', description: '🎁 Медитация в подарок' },
       { command: 'courses', description: '📚 Курсы Татьяны' },
-      { command: 'sessions', description: '🔮 Тета-сессии' },
+      { command: 'sessions', description: '🔮 Тета-разбор и матрица' },
       { command: 'login', description: '👤 Войти в кабинет' },
     ],
   });
-  await tg(env, 'setMyShortDescription', { short_description: 'Помощник Татьяны Тосенко 🌸 Медитация в подарок, курсы и запись на тета-сессии' });
+  await tg(env, 'setMyShortDescription', { short_description: 'Помощник Татьяны Тосенко 🌸 Медитация в подарок, курсы и запись на тета-разбор' });
   await tg(env, 'setMyDescription', {
-    description: '✨ Помощник Татьяны Тосенко, мастера-практика ThetaHealing®.\n\n🎁 Медитация в подарок\n📚 Курсы и практики\n🔮 Запись на тета-сессию\n👤 Вход в личный кабинет\n\nНажмите «Старт» 👇',
+    description: '✨ Помощник Татьяны Тосенко, мастера-практика ThetaHealing®.\n\n🎁 Медитация в подарок\n📚 Курсы и практики\n🔮 Запись на тета-разбор\n👤 Вход в личный кабинет\n\nНажмите «Старт» 👇',
   });
   await tg(env, 'setChatMenuButton', { menu_button: { type: 'commands' } });
   const me = await tg(env, 'getMe', {});

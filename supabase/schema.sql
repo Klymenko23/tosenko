@@ -221,12 +221,15 @@ insert into public.courses (id, title, subtitle, color, page, position) values
   ('rozkryttia-daru', 'Раскрытие дара', '13 занятий о предназначении', '#6A3FD0', '/rozkryttia-daru', 3),
   ('skarb-1', 'Сокровищница: Женщина-магнит', 'Базовый пакет практик', '#F2B92A', '/skarbnytsia', 4),
   ('skarb-2', 'Сокровищница: Новая ветка вероятности 2027', 'Расширенный пакет практик', '#F2B92A', '/skarbnytsia', 5),
-  ('skarb-3', 'Сокровищница: Я — Творец', 'VIP-практики', '#6A3FD0', '/skarbnytsia', 6)
+  ('skarb-3', 'Сокровищница: Я — Творец', 'VIP-практики', '#6A3FD0', '/skarbnytsia', 6),
+  ('kvant', 'Квантовые медитации-активации', '10 тета-медитаций', '#D62F73', '/kabinet', 7)
 on conflict (id) do nothing;
 
 insert into public.products (id, title, amount, currency, active) values
-  ('dostatok', 'Женская магия изобилия', 11, 'USD', true),
-  ('tayemnytsia', 'Тайна счастливой женщины', null, 'UAH', false),
+  ('dostatok', 'Женская магия изобилия', 377, 'UAH', true),
+  ('tayemnytsia', 'Тайна счастливой женщины', 550, 'UAH', true),
+  ('dar', 'Курс «Целитель. Раскрытие дара»', 5500, 'UAH', true),
+  ('kvant', 'Сборник «Квантовые медитации-активации»', 470, 'UAH', true),
   ('skarb-a', 'Сокровищница: Базовый «Женщина-магнит»', 666, 'UAH', true),
   ('skarb-b', 'Сокровищница: Расширенный «Новая ветка вероятности 2027»', 998, 'UAH', true),
   ('skarb-c', 'Сокровищница: VIP «Я — Творец»', 3740, 'UAH', true),
@@ -236,6 +239,8 @@ on conflict (id) do nothing;
 insert into public.product_courses (product_id, course_id) values
   ('dostatok', 'dostatok'),
   ('tayemnytsia', 'tayemnytsia'),
+  ('dar', 'rozkryttia-daru'),
+  ('kvant', 'kvant'),
   ('skarb-a', 'skarb-1'),
   ('skarb-b', 'skarb-1'), ('skarb-b', 'skarb-2'),
   ('skarb-c', 'skarb-1'), ('skarb-c', 'skarb-2'), ('skarb-c', 'skarb-3'), ('skarb-c', 'rozkryttia-daru')
