@@ -194,7 +194,7 @@
       c.from('courses').select('*').order('position'),
       c.from('enrollments').select('course_id').eq('user_id', uid),
       c.from('lessons').select('id,course_id,position,title,is_free').order('position'),
-      c.from('progress').select('lesson_id').eq('user_id', uid),
+      c.from('progress').select('lesson_id,done_at').eq('user_id', uid),
       c.from('bookings').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(5),
     ]).then(function (r) {
       var mine = (r[2].data || []).map(function (e) { return e.course_id; });
@@ -207,7 +207,7 @@
         var next = ls.filter(function (l) { return !done[l.id]; })[0] || ls[0];
         return { c: co, own: mine.indexOf(co.id) >= 0, lessons: ls, done: d, next: next };
       });
-      return { profile: r[0].data || {}, courses: courses, done: done, bookings: r[5].data || [] };
+      return { profile: r[0].data || {}, courses: courses, done: done, progress: r[4].data || [], bookings: r[5].data || [] };
     });
   }
 
@@ -221,77 +221,75 @@
     }).catch(function () {});
   }
 
+  function streak(rows) {
+    var days = {};
+    rows.forEach(function (p) { if (p.done_at) days[new Date(p.done_at).toDateString()] = true; });
+    var d = new Date(), n = 0;
+    if (!days[d.toDateString()]) d.setDate(d.getDate() - 1);
+    while (days[d.toDateString()]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  var SVG = function (k, sz) { return ico(k, sz || 20); };
+
   function renderCabinet(data, s) {
-    var name = (data.profile.name || '').trim() || (s.user.email || '').split('@')[0];
-    if (/^tg\d+$/.test(name)) name = 'ученица';
     var el = function (id) { return document.getElementById(id); };
-    if (el('kname')) el('kname').textContent = name;
-    if (el('kava')) el('kava').textContent = (name[0] || 'А').toUpperCase();
-    if (el('kdemo')) el('kdemo').remove();
-    var head = document.querySelector('.apphead .w div');
-    if (head && !el('kout')) {
-      var out = document.createElement('button');
-      out.id = 'kout'; out.type = 'button'; out.textContent = 'Выйти';
-      out.style.cssText = 'font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(42,22,38,.15);background:#FFFFFF;border-radius:999px;padding:8px 14px;cursor:pointer;color:#2A1626';
-      out.addEventListener('click', TT.signOut);
-      head.appendChild(out);
-    }
-    if (data.profile.is_admin && head && !el('kadm')) {
-      var a = document.createElement('a');
-      a.id = 'kadm'; a.href = '/admin'; a.textContent = 'Админка';
-      a.style.cssText = 'font-weight:700;font-size:14px;color:#6A3FD0';
-      head.insertBefore(a, head.firstChild);
-    }
+    var name = (data.profile.name || '').trim().split(/\s+/)[0] || (s.user.email || '').split('@')[0];
+    if (/^tg\d+$/.test(name)) name = 'красавица';
+    el('kname').textContent = name;
+    el('kava').textContent = (name[0] || 'А').toUpperCase();
+    if (data.profile.is_admin) el('kadm').hidden = false;
 
     var own = data.courses.filter(function (x) { return x.own; });
-    if (el('kcount')) el('kcount').textContent = own.length ? 'Открыто: ' + own.length : 'Пока нет курсов';
-    var cont = own.filter(function (x) { return x.lessons.length && x.done < x.lessons.length; })[0] || own[0];
-    if (el('kcont')) {
-      if (cont) {
-        var p = pct(cont.done, cont.lessons.length);
-        el('kcont').innerHTML = '<div style="flex:1;display:flex;flex-direction:column;gap:10px;width:100%">' +
-          '<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#6E5A69"><span style="width:8px;height:8px;border-radius:50%;background:' + esc(cont.c.color) + '"></span>Продолжить обучение</span>' +
-          '<span style="font-family:Unbounded,sans-serif;font-weight:500;font-size:22px;line-height:1.2">' + esc(cont.c.title) + '</span>' +
-          '<span style="color:#5A4756">' + (cont.next ? esc(cont.next.title) : 'Уроки скоро появятся') + '</span>' +
-          '<span class="pb"><i style="width:' + p + '%;background:' + esc(cont.c.color) + '"></i></span>' +
-          '<span style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;color:#6E5A69">' + cont.done + ' из ' + cont.lessons.length + ' уроков</span>' +
-          (cont.next ? '<a class="btn" href="/urok?c=' + encodeURIComponent(cont.c.id) + '&l=' + cont.next.id + '" style="background:#2A1626;color:#FFFFFF;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700">Продолжить урок</a>' : '') +
-          '</span></div>';
-      } else {
-        el('kcont').innerHTML = '<div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:Unbounded,sans-serif;font-weight:500;font-size:22px">Здесь появятся ваши курсы</span><span style="color:#5A4756">После оплаты курс откроется автоматически. Начните с экспресс-курса или получите медитацию в подарок.</span><span style="display:flex;gap:12px;flex-wrap:wrap"><a href="/#branches" style="background:#2A1626;color:#FFFFFF;text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700">Выбрать курс</a><a href="/podarunok" style="font-weight:700;color:#6A3FD0;padding:14px 0">Медитация в подарок</a></span></div>';
-      }
+    var doneAll = Object.keys(data.done).length, st = streak(data.progress || []);
+    if (st > 0) { el('kstreak').hidden = false; el('kstreak').querySelector('b').textContent = st; }
+    el('kstats').innerHTML = own.length
+      ? '<span>🎓 <b>' + own.length + '</b> ' + plural(own.length, 'курс', 'курса', 'курсов') + '</span><span>✅ <b>' + doneAll + '</b> ' + plural(doneAll, 'урок пройден', 'урока пройдено', 'уроков пройдено') + '</span>'
+      : '';
+
+    var hero = el('kcont');
+    hero.className = 'khero'; hero.removeAttribute('aria-busy');
+    var cont = own.filter(function (x) { return x.lessons.length && x.done < x.lessons.length; })[0] || own.filter(function (x) { return x.lessons.length; })[0];
+    var fairy = '';
+    if (cont) {
+      var total = cont.lessons.length, p = pct(cont.done, total), fin = cont.done >= total;
+      var idx = cont.next ? cont.lessons.indexOf(cont.next) + 1 : total;
+      var r = 66, c = 2 * Math.PI * r;
+      hero.style.setProperty('--c', cont.c.color || '#6A3FD0');
+      hero.innerHTML = '<div class="kh1"><span class="keb">' + (fin ? 'Курс пройден 🎉' : (cont.done ? 'Продолжить' : 'Начать') + ' · урок ' + idx + ' из ' + total) + '</span>' +
+        '<h2 class="kht">' + esc(cont.c.title) + '</h2>' +
+        (cont.next && !fin ? '<span class="khl">' + SVG(kindOf(cont.next), 18) + esc(cont.next.title) + '</span>' : '') +
+        '<span class="kbar"><i style="width:' + p + '%"></i></span>' +
+        '<span><a class="kgo" href="/urok?c=' + encodeURIComponent(cont.c.id) + (cont.next && !fin ? '&l=' + cont.next.id : '') + '"><i>' + SVG('play', 16) + '</i>' + (fin ? 'Пересмотреть' : cont.done ? 'Продолжить' : 'Начать курс') + '</a></span></div>' +
+        '<div class="kring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + r + '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p / 100)).toFixed(1) + '"/></svg><b>' + p + '%<small>' + cont.done + ' из ' + total + '</small></b></div>';
+    } else {
+      hero.innerHTML = '<div class="kh1"><span class="keb">Ваш путь начинается здесь</span><h2 class="kht">Выберите первый курс</h2>' +
+        '<span class="khl">Купленные курсы появятся здесь сами</span>' +
+        '<span><a class="kgo" href="/#branches"><i>' + SVG('right', 16) + '</i>Смотреть курсы</a><a class="kgo2" href="/podarunok" data-tg-gift>Медитация в подарок</a></span></div>';
     }
 
-    if (el('kcourses')) {
-      el('kcourses').innerHTML = data.courses.map(function (x) {
+    if (own.length) {
+      el('kmine').hidden = false;
+      el('kcourses').innerHTML = own.map(function (x) {
         var p = pct(x.done, x.lessons.length);
-        var href = x.own ? '/urok?c=' + encodeURIComponent(x.c.id) : (x.c.page || '/');
-        return '<a href="' + esc(href) + '" class="card2" style="text-decoration:none;padding:22px;display:flex;flex-direction:column;gap:14px;' + (x.own ? '' : 'border-style:dashed;background:#FBF7F4') + '">' +
-          '<span style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:' + esc(x.c.color) + '"></span><span style="font-size:14px;color:#6E5A69;font-weight:600">' + esc(x.c.subtitle || '') + '</span></span>' +
-          '<span style="font-family:Unbounded,sans-serif;font-weight:500;font-size:18px;line-height:1.25">' + esc(x.c.title) + '</span>' +
-          (x.own ? '<span class="pb"><i style="width:' + p + '%;background:' + esc(x.c.color) + '"></i></span><span style="display:flex;justify-content:space-between;font-size:15px;font-weight:700"><span>' + p + '%</span><span style="color:#6A3FD0">Открыть</span></span>'
-            : '<span style="font-size:15px;font-weight:700;color:#6A3FD0">Узнать о курсе</span>') + '</a>';
+        return '<a class="kcard" style="--c:' + esc(x.c.color) + '" href="/urok?c=' + encodeURIComponent(x.c.id) + '">' +
+          '<span class="kcov"><b>' + p + '%</b><small>' + (x.lessons.length && x.done >= x.lessons.length ? '✓ пройден' : esc(x.c.subtitle || 'Курс')) + '</small></span>' +
+          '<span class="kbody"><strong>' + esc(x.c.title) + '</strong><span>' + (x.lessons.length ? x.done + ' из ' + x.lessons.length + ' уроков' : 'Уроки скоро появятся') + '</span></span></a>';
+      }).join('');
+    }
+    var more = data.courses.filter(function (x) { return !x.own; });
+    if (more.length) {
+      el('kmore').hidden = false;
+      el('kshop').innerHTML = more.map(function (x) {
+        return '<a class="kshop" style="--c:' + esc(x.c.color) + '" href="' + esc(x.c.page || '/') + '"><i>' + SVG('lock', 18) + '</i><b>' + esc(x.c.title) + '</b><span>' + esc(x.c.subtitle || '') + '</span></a>';
       }).join('');
     }
 
-    if (el('klessons')) {
-      var list = cont ? cont.lessons.slice(0, 5) : [];
-      el('klessons').innerHTML = list.length ? list.map(function (l, li) {
-        var d = data.done[l.id];
-        return '<li class="lrow"><span style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:' + (d ? '#E6F4EA' : '#FFF1E2') + ';color:' + (d ? '#2F7A4B' : '#B35A00') + ';font-weight:700">' + (d ? '✓' : li + 1) + '</span>' +
-          '<a href="/urok?c=' + encodeURIComponent(l.course_id) + '&l=' + l.id + '" style="text-decoration:none;font-weight:600">' + esc(l.title) + '</a><span style="font-size:14px;color:#6E5A69">' + (d ? 'Пройдено' : 'Открыть') + '</span></li>';
-      }).join('') : '<li style="color:#5A4756;padding:12px 0">Уроков пока нет.</li>';
-    }
+    var bk = el('bklist'), nb = data.bookings.filter(function (b) { return b.status !== 'canceled' && b.status !== 'done'; })[0];
+    if (bk) bk.innerHTML = nb ? '<span class="kbk">📅 ' + esc(nb.day_label) + ', ' + esc(nb.time_label) + ' · ' + ({ new: 'ждёт подтверждения', confirmed: 'подтверждено' }[nb.status] || esc(nb.status)) + '</span>' : '<span class="kt3">Находим и меняем убеждения, которые мешают</span>';
 
+    var gift = TT.giftUrl();
+    if (gift) document.querySelectorAll('[data-tg-gift]').forEach(function (a) { a.href = gift; a.target = '_blank'; a.rel = 'noopener'; });
     renderProfile(data, s);
-
-    var bk = el('bklist');
-    if (bk) {
-      bk.innerHTML = data.bookings.length ? data.bookings.map(function (b) {
-        var st = { new: 'Ожидает подтверждения', confirmed: 'Подтверждено', done: 'Проведено', canceled: 'Отменено' }[b.status] || b.status;
-        return '<div style="display:flex;align-items:center;gap:14px;background:#F3EEFC;border-radius:18px;padding:14px 16px;flex-wrap:wrap"><span style="width:12px;height:12px;border-radius:50%;background:' + MOON + '"></span><span style="flex:1;min-width:180px"><strong>' + esc(b.service) + '</strong><br><span style="font-size:14px;color:#5A4756">' + esc(b.day_label) + ', ' + esc(b.time_label) + ' (по Киеву)</span></span><span style="font-size:13px;font-weight:700;background:#FFFFFF;border-radius:999px;padding:6px 12px;color:#8A5A00">' + esc(st) + '</span></div>';
-      }).join('') : '<p style="margin:0;color:#5A4756">Записей пока нет. Выберите тета-сессию или диагностику и удобное время.</p>';
-    }
   }
 
   function renderProfile(data, s) {
@@ -300,36 +298,33 @@
     sec.hidden = false;
     var p = data.profile || {};
     var mail = (s.user.email || '').indexOf('users.noreply') < 0 ? s.user.email : '';
-    var q = new URLSearchParams(location.search), linked = q.get('linked');
-    var note = { email: ['Почта привязана. Все курсы теперь в одном кабинете.', '#E6F4EA', '#2F7A4B'], expired: ['Ссылка устарела. Отправьте письмо ещё раз.', '#FFF1E2', '#B35A00'], error: ['Не получилось привязать почту. Напишите нам в Telegram, поможем.', '#FDE7E9', '#B3261E'] }[linked];
+    var linked = new URLSearchParams(location.search).get('linked');
+    var note = { email: ['Почта привязана ✓', '#E6F4EA', '#2F7A4B'], expired: ['Ссылка устарела, отправьте ещё раз', '#FFF1E2', '#B35A00'], error: ['Не получилось, напишите нам в Telegram', '#FDE7E9', '#B3261E'] }[linked];
     box.innerHTML = (note ? '<div class="knote" role="status" style="background:' + note[1] + ';color:' + note[2] + '">' + note[0] + '</div>' : '') +
-      '<div class="kacc">' +
-      '<div class="kitem"><span class="kt">Telegram' + (p.telegram_id ? ' <span class="kok">привязан</span>' : '') + '</span>' +
-      (p.telegram_id ? '<span class="ks">' + (p.telegram_username ? '@' + esc(p.telegram_username) + '. ' : '') + 'Входите в один клик через бота Татьяны.</span>'
-        : '<span class="ks">Привяжите Telegram, чтобы входить в один клик и получать напоминания об уроках.</span><span class="kform"><button type="button" class="kbtn" id="ktg">Привязать Telegram</button></span><span class="kmsg" id="ktgmsg"></span>') + '</div>' +
-      '<div class="kitem"><span class="kt">Почта' + (mail ? ' <span class="kok">привязана</span>' : '') + '</span>' +
-      (mail ? '<span class="ks">' + esc(mail) + '. На неё приходят чеки и ссылки для входа.</span>'
-        : '<span class="ks">Покупали курс с почты? Привяжите её, и курсы с той почты появятся здесь.</span><form class="kform" id="kmail" novalidate><input type="email" name="email" placeholder="ваша@почта" autocomplete="email" required><button class="kbtn" type="submit">Привязать</button></form><span class="kmsg" id="kmailmsg"></span>') + '</div>' +
-      '<div class="kitem" style="grid-column:1/-1"><span class="kt">Войти в другом браузере</span>' +
-      '<span class="ks">Открыли кабинет в Telegram, а хотите и в Chrome, Safari или на компьютере? Получите ссылку и откройте её там. Она срабатывает один раз, потом браузер вас запомнит.</span>' +
-      '<span class="kform"><button type="button" class="kbtn" id="kdev">Получить ссылку</button></span><span id="kdevbox" hidden class="kform"><input id="kdevurl" readonly aria-label="Ссылка для входа"><button type="button" class="kbtn l" id="kdevcp">Скопировать</button></span><span class="kmsg" id="kdevmsg"></span></div>' +
-      '</div>';
+      '<div class="krow"><i>' + SVG('tg') + '</i><span class="kname"><b>Telegram</b><small>' + (p.telegram_id ? (p.telegram_username ? '@' + esc(p.telegram_username) : 'привязан') : 'вход в один клик') + '</small></span>' +
+      (p.telegram_id ? '<span class="kok">✓</span>' : '<button type="button" class="kbtn" id="ktg">Привязать</button><span class="kmsg" id="ktgmsg"></span>') + '</div>' +
+      '<div class="krow"><i>' + SVG('doc') + '</i><span class="kname"><b>Почта</b><small>' + (mail ? esc(mail) : 'чтобы видеть курсы, купленные с почты') + '</small></span>' +
+      (mail ? '<span class="kok">✓</span>' : '<button type="button" class="kbtn" id="kmailbtn">Привязать</button><form class="kform" id="kmail" novalidate hidden><input type="email" name="email" placeholder="ваша@почта" autocomplete="email" required><button class="kbtn" type="submit">Отправить</button></form><span class="kmsg" id="kmailmsg"></span>') + '</div>' +
+      '<div class="krow"><i>' + SVG('out') + '</i><span class="kname"><b>Другой браузер</b><small>открыть кабинет на компьютере</small></span><button type="button" class="kbtn l" id="kdev">Ссылка</button>' +
+      '<span id="kdevbox" hidden class="kform"><input id="kdevurl" readonly aria-label="Ссылка для входа"><button type="button" class="kbtn" id="kdevcp">Скопировать</button></span><span class="kmsg" id="kdevmsg"></span></div>';
     if (linked) { history.replaceState(null, '', location.pathname + '#profile'); setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 300); }
+    var mb = document.getElementById('kmailbtn');
+    if (mb) mb.addEventListener('click', function () { mb.hidden = true; var f = document.getElementById('kmail'); f.hidden = false; f.email.focus(); });
     var dev = document.getElementById('kdev');
     if (dev) dev.addEventListener('click', function () {
       var m = document.getElementById('kdevmsg');
-      dev.disabled = true; m.textContent = 'Готовим ссылку…';
+      dev.disabled = true; m.textContent = '';
       api('/api/link/device', {}, s.access_token).then(function (r) {
-        dev.disabled = false; dev.textContent = 'Новая ссылка';
+        dev.disabled = false; dev.hidden = true;
         document.getElementById('kdevbox').hidden = false;
         var inp = document.getElementById('kdevurl'); inp.value = r.url; inp.select();
-        m.textContent = 'Скопируйте и вставьте в адресную строку другого браузера. Действует час.';
+        m.textContent = 'Срабатывает один раз, действует час';
       }).catch(function (x) { dev.disabled = false; m.textContent = x.message; });
     });
     var cp = document.getElementById('kdevcp');
     if (cp) cp.addEventListener('click', function () {
       var inp = document.getElementById('kdevurl'), m = document.getElementById('kdevmsg');
-      var ok = function () { m.textContent = 'Скопировано. Теперь вставьте ссылку в Chrome или Safari.'; };
+      var ok = function () { cp.textContent = 'Скопировано ✓'; m.textContent = 'Вставьте в адресную строку другого браузера'; };
       inp.select();
       if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(ok, function () { try { document.execCommand('copy'); ok(); } catch (e) {} });
       else { try { document.execCommand('copy'); ok(); } catch (e) {} }
@@ -337,21 +332,21 @@
     var tgb = document.getElementById('ktg');
     if (tgb) tgb.addEventListener('click', function () {
       var m = document.getElementById('ktgmsg'), w = window.open('', '_blank');
-      tgb.disabled = true; m.textContent = 'Готовим ссылку…';
+      tgb.disabled = true;
       api('/api/link/tg', {}, s.access_token).then(function (r) {
         tgb.disabled = false;
         if (w) w.location.href = r.url; else location.href = r.url;
-        m.textContent = 'Нажмите «Старт» в боте, и Telegram привяжется. Потом обновите эту страницу.';
+        m.textContent = 'Нажмите «Старт» в боте и обновите страницу';
       }).catch(function (x) { if (w) w.close(); tgb.disabled = false; m.textContent = x.message; });
     });
     var mf = document.getElementById('kmail');
     if (mf) mf.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = document.getElementById('kmailmsg'), b = mf.querySelector('button'), v = mf.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Проверьте email: похоже, в адресе ошибка.'; return; }
-      b.disabled = true; m.textContent = 'Отправляем…';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Похоже, в адресе ошибка'; return; }
+      b.disabled = true; m.textContent = '';
       api('/api/link/email', { email: v }, s.access_token).then(function () {
-        m.textContent = 'Письмо отправлено на ' + v + '. Откройте его и нажмите «Подтвердить почту».';
+        m.textContent = 'Письмо отправлено, нажмите в нём «Подтвердить»';
       }).catch(function (x) { b.disabled = false; m.textContent = x.message; });
     });
   }
@@ -456,7 +451,7 @@
     for (var i = 0; i < 48; i++) bars += '<i style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 0.7) * 30 + Math.sin(i * 1.9) * 16))) + '%"></i>';
     return '<div class="uaudio' + (big ? ' big' : '') + '" style="--c:' + esc(color) + '">' +
       '<audio preload="metadata" src="' + esc(a) + '"></audio>' +
-      '<div class="uatop"><span class="uaico">' + ico('audio', 22) + '</span><span><b>' + (big ? 'Аудио урока' : 'Аудио к уроку') + '</b><small>Можно слушать с выключенным экраном</small></span></div>' +
+      '<div class="uatop"><span class="uaico">' + ico('audio', 22) + '</span><span><b>' + (big ? 'Аудио урока' : 'Аудио к уроку') + '</b><small>Лучше в наушниках</small></span></div>' +
       '<div class="uawave" aria-hidden="true">' + bars + '</div>' +
       '<input class="uaseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка">' +
       '<div class="uactrl"><span class="uatime">0:00</span>' +
@@ -600,7 +595,7 @@
         side.innerHTML = '<div class="usidehead"><div><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>' + esc(course.subtitle || 'Курс') + '</span>' +
           '<b>' + esc(course.title) + '</b><small>' + n + ' из ' + ls.length + ' пройдено</small></div>' + ring(p, color) +
           '<button type="button" class="uclose" aria-label="Закрыть список">' + ico('close', 20) + '</button></div>' +
-          (owns ? '' : '<div class="utrial"><b>Пробный урок</b><span>Остальные уроки откроются после покупки курса.</span><a href="' + esc(course.page || '/') + '">Открыть курс</a></div>') +
+          (owns ? '' : '<div class="utrial"><b>Пробный урок</b><a href="' + esc(course.page || '/') + '">Открыть весь курс →</a></div>') +
           '<ol class="ulist">' + ls.map(function (l, k) {
             var d = done[l.id], on = cur && l.id === cur.id;
             return '<li><a href="/urok?c=' + encodeURIComponent(cid) + '&l=' + l.id + '" data-l="' + l.id + '" class="uitem' + (on ? ' on' : '') + (d ? ' done' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' +
@@ -634,7 +629,7 @@
         main.innerHTML =
           '<div class="uhead"><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>Урок ' + (i + 1) + ' из ' + ls.length + '</span>' +
           '<h1 class="utitle">' + esc(cur.title) + '</h1>' +
-          '<div class="uchips"><span>' + ico(k, 16) + KIND[k] + '</span>' + (cur.duration ? '<span>' + ico('clock', 16) + esc(cur.duration) + '</span>' : '') +
+          '<div class="uchips">' + (cur.duration ? '<span>' + ico('clock', 16) + esc(cur.duration) + '</span>' : '') +
           (done[cur.id] ? '<span class="ok">' + ico('check', 16) + 'Пройден</span>' : '') + '</div></div>' +
           media + audio + (heroMats ? matsHtml(pb.mats, color, true) : '') +
           (cur.summary ? '<p class="ulead">' + inline(cur.summary) + '</p>' : '') +
@@ -642,7 +637,7 @@
           (heroMats ? '' : matsHtml(pb.mats, color, false)) +
           '<div class="udone"><button type="button" id="udone" class="ubtn' + (done[cur.id] ? ' isdone' : '') + '">' +
           (done[cur.id] ? ico('check', 20) + 'Урок пройден' : 'Отметить пройденным') + '</button>' +
-          '<span class="udnote">' + (done[cur.id] ? 'Нажмите ещё раз, чтобы снять отметку' : 'Прогресс сохранится в кабинете') + '</span></div>' +
+          '</div>' +
           '<nav class="unav" aria-label="Соседние уроки">' +
           (prev ? '<a class="ucard prev" data-l="' + prev.id + '" href="/urok?c=' + encodeURIComponent(cid) + '&l=' + prev.id + '"><small>' + ico('left', 16) + 'Предыдущий</small><b>' + esc(prev.title) + '</b></a>' : '<span></span>') +
           (next ? '<a class="ucard next" data-l="' + next.id + '" href="/urok?c=' + encodeURIComponent(cid) + '&l=' + next.id + '"><small>Следующий' + ico('right', 16) + '</small><b>' + esc(next.title) + '</b></a>'

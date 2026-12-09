@@ -441,127 +441,123 @@ def ccard(color, tint, title, meta, pct, href, cta):
 <span class="pb" style="background: {tint}"><i style="width: {pct}%; background: {color}"></i></span>
 <span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>{pct}%</span><span style="color: {'#B35A00' if color == '#F7941D' else color}">{cta}</span></span>
 </a>"""
-tabs = "".join(f'<a class="tab2" href="{h}"{" aria-current=\"page\"" if i == 0 else ""}>{ic(k, 18)}{t}</a>' for i, (k, t, h) in enumerate([("courses", "Мої курси", "kabinet.html"), ("med", "Медитації", "#"), ("cal", "Розклад", "#"), ("shop", "Магазин курсів", "skarbnytsia.html"), ("user", "Профіль", "#profile")]))
-lessons = "".join(f"""<li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {bg}; color: {fg}">{ic(k, 18)}</span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">{t}</strong><span style="font-size: 14px; color: #6E5A69">{m}</span></span><span style="font-size: 14px; font-weight: 600; color: {fg}">{r}</span></li>""" for k, bg, fg, t, m, r in [
- ("check", "#E6F4EA", "#2F7A4B", "День 7", "Жіноча магія достатку", "Пройдено"),
- ("play", "#FFF1E2", "#B35A00", "День 8", "Жіноча магія достатку", "Зараз"),
- ("lock", "#F3EEFC", "#6A3FD0", "День 9", "Відкриється завтра", "Завтра")])
+KCSS = """body[data-page=kabinet] footer{display:none}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;min-height:64px;box-sizing:border-box}
+.kright{display:flex;align-items:center;gap:10px}
+.kchip{display:inline-flex;align-items:center;gap:6px;background:#FFF6DC;color:#8A5A00;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:800}
+.kadm{font-weight:700;font-size:14px;color:#6A3FD0;text-decoration:none;padding:8px 4px}
+.kava{width:40px;height:40px;border-radius:50%;background:#F6D3E3;color:#A82D63;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.kout{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(42,22,38,.14);background:#FFFFFF;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;color:#2A1626}
+.kmain{padding-top:28px;padding-bottom:80px;display:flex;flex-direction:column;gap:30px}
+.khi h1{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.1}
+.kstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kstats span{display:inline-flex;align-items:center;gap:7px;background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:#3E2A3A}
+.kstats b{font-size:16px}
+.khero{--c:#6A3FD0;position:relative;overflow:hidden;border-radius:32px;padding:34px;min-height:250px;box-sizing:border-box;color:#FFFFFF;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c) 55%,#FFFFFF) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 55%,#2A1626) 100%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;box-shadow:0 30px 60px -34px color-mix(in srgb,var(--c) 80%,#000)}
+.khero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;bottom:-220px;background:rgba(255,255,255,.1);pointer-events:none}
+.khero>*{position:relative;z-index:1}
+.kh1{display:flex;flex-direction:column;gap:12px;min-width:0}
+.keb{font-size:14px;font-weight:800;opacity:.85;letter-spacing:.02em}
+.kht{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.khl{font-size:17px;opacity:.92;display:flex;align-items:center;gap:8px}
+.kbar{height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;max-width:420px;margin-top:4px}.kbar i{display:block;height:100%;border-radius:8px;background:#FFFFFF;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.kgo{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#2A1626;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:0 26px 0 20px;min-height:56px;transition:transform .2s,box-shadow .2s}
+.kgo:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(0,0,0,.4)}
+.kgo i{width:32px;height:32px;border-radius:50%;background:var(--c);color:#FFFFFF;display:flex;align-items:center;justify-content:center;padding-left:2px;box-sizing:border-box}
+.kgo2{color:#FFFFFF;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-left:16px}
+.kring{position:relative;width:150px;height:150px}
+.kring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.kring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Unbounded,sans-serif;font-weight:500;font-size:34px;line-height:1}
+.kring b small{font-family:Manrope,sans-serif;font-size:13px;font-weight:700;opacity:.8;margin-top:6px}
+.kfairy{position:absolute;right:-8px;top:-30px}
+.ksec{display:flex;flex-direction:column;gap:14px}
+.ksh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ksh h2{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:22px}
+.ksh a{font-weight:700;color:#6A3FD0;text-decoration:none;font-size:15px}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kcard{--c:#6A3FD0;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#FFFFFF;border:1px solid rgba(42,22,38,.07);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.kcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(42,22,38,.5)}
+.kcov{position:relative;height:118px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#2A1626));color:#FFFFFF;padding:18px 20px;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:space-between;overflow:hidden}
+.kcov::before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-40px;top:-70px;background:rgba(255,255,255,.14)}
+.kcov b{position:relative;font-family:Unbounded,sans-serif;font-weight:500;font-size:34px;line-height:1}
+.kcov small{position:relative;font-size:13px;font-weight:800;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 10px}
+.kbody{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kbody strong{font-family:Unbounded,sans-serif;font-weight:500;font-size:17px;line-height:1.25;color:#2A1626}
+.kbody span{font-size:14px;color:#6E5A69;font-weight:600;margin-top:auto}
+.kscroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:0 -4px;padding-left:4px;padding-right:4px}.kscroll::-webkit-scrollbar{display:none}
+.kshop{--c:#6A3FD0;flex:0 0 230px;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:#FFFFFF;border:1.5px dashed color-mix(in srgb,var(--c) 35%,transparent);text-decoration:none;transition:transform .25s,background .25s}
+.kshop:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--c) 6%,#FFFFFF)}
+.kshop i{width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,#FFFFFF);color:var(--c);display:flex;align-items:center;justify-content:center}
+.kshop b{font-size:15px;line-height:1.3;color:#2A1626}.kshop span{font-size:13px;color:#6E5A69;font-weight:600}
+.ktri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ktile{position:relative;overflow:hidden;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:190px;box-sizing:border-box;text-decoration:none}
+.ktile .kt1{font-size:13px;font-weight:800;opacity:.8;letter-spacing:.02em}
+.ktile .kt2{font-family:Unbounded,sans-serif;font-weight:500;font-size:20px;line-height:1.2}
+.ktile .kt3{font-size:15px;opacity:.85}
+.ktile .kact{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;border-radius:999px;padding:10px 16px}
+.kmoon{background:#2A1626;color:#FFFFFF}
+.kmed{background:linear-gradient(135deg,#6A3FD0,#3B1F7A);color:#FFFFFF}.kmed .kact{background:#FFFFFF;color:#3B1F7A}
+.ksess{background:#FFFFFF;border:1px solid rgba(42,22,38,.07);color:#2A1626}.ksess .kact{background:#2A1626;color:#FFFFFF}
+.kbk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;background:#FFF6DC;color:#8A5A00;border-radius:12px;padding:8px 10px}
+.kprof{padding:8px 22px;scroll-margin-top:90px}
+.krow{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(42,22,38,.07);flex-wrap:wrap}.krow:last-child{border-bottom:none}
+.krow>i{width:42px;height:42px;border-radius:14px;background:#F3EEFC;color:#6A3FD0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.krow .kname{flex:1;min-width:140px;display:flex;flex-direction:column}.krow .kname b{font-size:15px}.krow .kname small{font-size:14px;color:#6E5A69}
+.kok{font-size:13px;font-weight:800;color:#2F7A4B;background:#E6F4EA;border-radius:999px;padding:6px 12px}
+.kform{display:flex;gap:8px;flex-wrap:wrap;width:100%}.kform input{flex:1;min-width:180px;font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF}
+.kbtn{font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:0 18px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.kbtn.l{background:#FFFFFF;color:#2A1626;border:1px solid rgba(42,22,38,.14)}
+.kmsg{font-size:14px;font-weight:600;width:100%}.kmsg:empty{display:none}.knote{padding:12px 14px;border-radius:14px;font-weight:700;margin-top:12px}
+.kskel{border-radius:32px;min-height:250px;background:linear-gradient(90deg,#F1EBE7 0%,#F8F3F0 50%,#F1EBE7 100%);background-size:200% 100%;animation:kshim 1.3s linear infinite}
+@keyframes kshim{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (max-width:960px){
+.khero{grid-template-columns:1fr;padding:26px 22px 24px;border-radius:28px}
+.kring{position:absolute;right:16px;top:18px;width:84px;height:84px}.kring svg{width:84px;height:84px}.kring b{font-size:19px}.kring b small{display:none}
+.kfairy{display:none}
+.kh1{padding-right:84px}.kgo{width:100%;justify-content:center;box-sizing:border-box}.kgo2{display:none}
+.kgrid,.ktri{grid-template-columns:1fr}
+.kcov{height:96px}
+.ktile{min-height:0}
+.kchip span{display:none}
+.kout{display:none}
+}
+@media (prefers-reduced-motion:reduce){.kskel{animation:none}}"""
 body = f"""<div class="apphead">
-<div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
-<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Тетяна Тосенко</a>
-<div style="display: flex; align-items: center; gap: 12px">
-<span class="hideM" style="display: inline-flex; align-items: center; gap: 8px; background: #FFF6DC; color: #8A5A00; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700">{star(14, "#F2B92A")}7 днів поспіль</span>
-<span id="kava" aria-label="Профіль: Анна" style="width: 40px; height: 40px; border-radius: 50%; background: #F6D3E3; color: #A82D63; display: flex; align-items: center; justify-content: center; font-weight: 700">А</span>
+<div class="w khead">
+<a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Татьяна Тосенко</a>
+<div class="kright">
+<span id="kstreak" class="kchip" hidden title="Дней подряд с уроками">🔥 <b>0</b><span>дн. подряд</span></span>
+<a id="kadm" class="kadm" href="/admin" hidden>Админка</a>
+<span id="kava" class="kava" aria-hidden="true">А</span>
+<button type="button" id="kout" class="kout">Выйти</button>
 </div>
 </div>
-<nav class="w tabs2" aria-label="Кабінет" style="padding-bottom: 10px">{tabs}</nav>
 </div>
-<main class="w" style="padding-top: 32px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
-<div><h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.03em"><span id="greet">Добрий день</span>, <span id="kname">Анна</span></h1><p id="today" style="margin: 4px 0 0; color: #6E5A69"></p></div>
-<span id="kdemo" style="font-size: 13px; color: #6E5A69; background: #FFFFFF; border: 1px dashed rgba(42,22,38,.2); border-radius: 999px; padding: 6px 12px">Приклад кабінету: ім’я та прогрес умовні</span>
+<main class="w kmain">
+<div class="khi"><h1><span id="greet">Добрый день</span>, <span id="kname">…</span></h1><div id="kstats" class="kstats"></div></div>
+<section id="kcont" class="kskel" aria-busy="true"></section>
+<section class="ksec" id="kmine" hidden><div class="ksh"><h2>Мои курсы</h2></div><div id="kcourses" class="kgrid"></div></section>
+<section class="ksec" id="kmore" hidden><div class="ksh"><h2>Открыть ещё</h2><a href="index.html#branches">Все курсы</a></div><div id="kshop" class="kscroll"></div></section>
+<div class="ktri">
+<div class="ktile kmoon"><span class="kt1">Сегодня на небе</span><div style="display: flex; align-items: center; gap: 14px"><span id="moon" aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #F6D3E3; flex-shrink: 0"></span><span id="phase" class="kt2"></span></div><span id="tip" class="kt3" style="color: #E7DEFF"></span><span class="bob" style="position: absolute; right: 6px; bottom: -4px">{fairy(70)}</span></div>
+<a class="ktile kmed" href="podarunok.html" data-tg-gift><span class="kt1">Подарок от Татьяны</span><span class="kt2">Квантовая медитация на женственность</span><span class="kact"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Слушать</span></a>
+<div class="ktile ksess"><span class="kt1" style="color: #6A3FD0">Лично с Татьяной</span><span class="kt2">Тета-разбор</span><div id="bklist"></div><a class="kact" href="zapys.html" style="text-decoration: none">Записаться</a></div>
 </div>
-
-<div class="g12">
-<section id="kcont" class="card2 c8 cont" style="padding: 22px; display: flex; align-items: center; gap: 22px">
-<img src="img/selfie.jpg" alt="" style="width: 150px; height: 150px; object-fit: cover; object-position: 55% 35%; border-radius: 18px; flex-shrink: 0">
-<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; width: 100%">
-<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #B35A00"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F7941D"></span>Продовжити навчання</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2">Жіноча магія достатку</span>
-<span style="color: #5A4756">День 8</span>
-<span class="pb"><i style="width: 38%; background: #F7941D"></i></span>
-<span style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 14px; color: #6E5A69">8 з 21 днів</span>{btn("Продовжити урок", "#", "#2A1626")}</span>
-</div>
-</section>
-<section class="c4" style="position: relative; overflow: hidden; background: #2A1626; color: #FFFFFF; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; font-weight: 600; color: #CDBFCA">Сьогодні на небі</span>
-<div style="display: flex; align-items: center; gap: 14px"><span id="moon" aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #F6D3E3; flex-shrink: 0"></span><span id="phase" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.15"></span></div>
-<span id="tip" style="color: #E7DEFF; font-size: 15px; max-width: 16em"></span>
-<span class="bob" style="position: absolute; right: 4px; bottom: 0">{fairy(78)}</span>
-</section>
-</div>
-
-<section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px">Мої курси</h2><span id="kcount" style="color: #6E5A69; font-size: 15px">2 активні</span></div>
-<div id="kcourses" class="cg3">
-{ccard("#F7941D", "#FFE6C9", "Жіноча магія достатку", "Експрес-курс · 21 день", 38, "dostatok.html", "Продовжити")}
-{ccard("#D62F73", "#FBD5E4", "Таємниця щасливої жінки", "Експрес-курс · урок 3 з 5", 60, "tayemnytsia.html", "Продовжити")}
-<a href="skarbnytsia.html" class="card2" style="text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: #F3EEFC; border-style: dashed; border-color: rgba(106,63,208,.35)">
-<span style="display: flex; align-items: center; gap: 10px; color: #6A3FD0">{ic("lock", 18)}<span style="font-size: 14px; font-weight: 600">Доступно у VIP</span></span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25">Розкриття дару</span>
-<span style="color: #5A4756; font-size: 15px">13 эфиров и книга в подарок</span>
-<span style="margin-top: auto; font-weight: 700; color: #6A3FD0">Відкрити у VIP</span>
-</a>
-</div>
-</section>
-
-<section class="card2" id="mybook" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Мої записи до Тетяни</h2><a href="zapys.html" style="font-weight: 700; color: #6A3FD0; padding: 8px 0">Записатися</a></div>
-<div id="bklist" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; color: #5A4756">Записів поки немає. Оберіть тета-сесію або діагностику і зручний час.</p></div>
-</section>
-
-<div class="g12">
-<section class="card2 c7" style="padding: 22px 24px">
-<h2 style="margin: 0 0 6px; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Найближчі уроки</h2>
-<ul id="klessons" style="margin: 0; padding: 0; list-style: none">{lessons}</ul>
-</section>
-<section class="card2 c5" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 14px; font-weight: 700; color: #6A3FD0">Медитація дня</span>
-<span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Квантова медитація на жіночність</span>
-<span style="color: #6E5A69; font-size: 15px">Из курса «Тайна счастливой женщины»</span>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 4px">
-<button id="play" type="button" aria-pressed="false" aria-label="Слухати" style="width: 56px; height: 56px; border-radius: 50%; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{ic("play", 22)}</button>
-<span class="pb" style="flex: 1"><i id="pbar" style="width: 0%; background: #6A3FD0; transition: width .5s linear"></i></span>
-</div>
-</section>
-</div>
-
-<section id="profile" class="card2 kprof" hidden>
-<div class="kph"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Профиль</h2><span style="color: #6E5A69; font-size: 15px">Как вы входите в кабинет</span></div>
-<div id="kprof"></div>
-</section>
-
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(42,22,38,.07)">
-<span style="font-weight: 600">Потрібна допомога з доступом чи уроком?</span>
-<a href="https://t.me/Tatyanatosenko" style="font-weight: 700; color: #6A3FD0">Написати в Telegram</a>
-</div>
+<section id="profile" class="card2 kprof" hidden><div id="kprof"></div></section>
 </main>"""
 CAB_JS = """
-(function () {
-var l = []; try { l = JSON.parse(localStorage.getItem('tt_book') || '[]'); } catch (e) {}
-if (!l.length) return;
-var box = document.getElementById('bklist'); box.innerHTML = '';
-l.slice(-3).reverse().forEach(function (b) {
-var d = document.createElement('div');
-d.style.cssText = 'display:flex;align-items:center;gap:14px;background:#F3EEFC;border-radius:18px;padding:14px 16px;flex-wrap:wrap';
-d.innerHTML = '<span style="width:12px;height:12px;border-radius:50%;background:#F2B92A;flex-shrink:0"></span><span style="flex:1;min-width:180px"><strong></strong><br><span style="font-size:14px;color:#5A4756"></span></span><span style="font-size:13px;font-weight:700;background:#FFFFFF;border-radius:999px;padding:6px 12px;color:#8A5A00">Очікує підтвердження</span>';
-d.querySelector('strong').textContent = b.s;
-d.querySelector('span span').textContent = b.d + ', ' + b.t + ' (за Києвом)';
-box.appendChild(d);
-});
-})();
 var now = new Date(), h = now.getHours();
-document.getElementById('greet').textContent = h < 5 ? 'Доброї ночі' : h < 12 ? 'Доброго ранку' : h < 18 ? 'Добрий день' : 'Добрий вечір';
-document.getElementById('today').textContent = now.toLocaleDateString('ru-RU', {weekday: 'long', day: 'numeric', month: 'long'});
+document.getElementById('greet').textContent = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
 var syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
 var f = ((((now.getTime() - ref) / 86400000) % syn + syn) % syn) / syn;
-var P = [[0.03, 'Молодик', 'Час загадувати бажання та ставити наміри.'], [0.22, 'Молодий серп', 'Добре починати нове: курс, звичку, практику.'], [0.28, 'Перша чверть', 'Час діяти й не відкладати.'], [0.47, 'Зростаючий місяць', 'Енергія прибуває: підтримайте її медитацією.'], [0.53, 'Повня', 'Пік енергії: вдячність і розкриття.'], [0.72, 'Спадний місяць', 'Відпускайте зайве й наводьте лад.'], [0.78, 'Остання чверть', 'Підбийте підсумки й звільніть місце новому.'], [0.97, 'Старий серп', 'Час відпочинку й тиші перед новим циклом.'], [1.01, 'Молодик', 'Час загадувати бажання та ставити наміри.']];
+var P = [[0.03, 'Новолуние', 'Время загадывать желания.'], [0.22, 'Растущий серп', 'Хорошо начинать новое.'], [0.28, 'Первая четверть', 'Время действовать.'], [0.47, 'Растущая луна', 'Энергия прибывает.'], [0.53, 'Полнолуние', 'Пик энергии и благодарности.'], [0.72, 'Убывающая луна', 'Отпускайте лишнее.'], [0.78, 'Последняя четверть', 'Подведите итоги.'], [0.97, 'Старый серп', 'Время тишины и отдыха.'], [1.01, 'Новолуние', 'Время загадывать желания.']];
 var p = P.find(function (x) { return f < x[0]; });
 document.getElementById('phase').textContent = p[1];
 document.getElementById('tip').textContent = p[2];
-var lit = f <= 0.5 ? f * 2 : (1 - f) * 2, sh = Math.round((1 - lit) * 56) * (f <= 0.5 ? 1 : -1);
+var lit = f <= 0.5 ? f * 2 : (1 - f) * 2, sh = Math.round((1 - lit) * 52) * (f <= 0.5 ? 1 : -1);
 document.getElementById('moon').style.boxShadow = 'inset ' + sh + 'px 0 0 0 #2A1626, 0 0 26px rgba(246,211,227,0.35)';
-var pl = document.getElementById('play'), bar = document.getElementById('pbar'), t = null, pos = 0;
-var PLAY = pl.innerHTML, PAUSE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>';
-pl.addEventListener('click', function () {
-var on = pl.getAttribute('aria-pressed') !== 'true';
-pl.setAttribute('aria-pressed', on ? 'true' : 'false');
-pl.setAttribute('aria-label', on ? 'Пауза' : 'Слухати');
-pl.innerHTML = on ? PAUSE : PLAY;
-if (on) { t = setInterval(function () { pos = Math.min(100, pos + 1); bar.style.width = pos + '%'; }, 500); } else { clearInterval(t); }
-});
+document.getElementById('kout').addEventListener('click', function () { if (window.TT && TT.on) TT.signOut(); else location.href = '/'; });
 """
-page("kabinet", "Особистий кабінет — Тетяна Тосенко", "Особистий кабінет учениці.", body, CAB_CSS, CAB_JS, plain=True, robots='<meta name="robots" content="noindex">\n')
+page("kabinet", "Личный кабинет — Татьяна Тосенко", "Личный кабинет ученицы.", body, CAB_CSS + KCSS, CAB_JS, plain=True, robots='<meta name="robots" content="noindex">\n')
 
 # ---------------- registration (refined)
 REG_CSS = """.reg2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:stretch}
