@@ -751,38 +751,76 @@
   var SRC = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', telegram: 'Telegram', youtube: 'YouTube', google: 'Google', bot: 'Бот', site: 'Сайт', direct: 'Напрямую', other: 'Другие сайты' };
   function srcName(x) { return SRC[x] || x || 'Напрямую'; }
 
-  function stats(c, s, box, days) {
-    days = days || 30;
-    var since = days === 'all' ? '2000-01-01' : new Date(Date.now() - days * 864e5).toISOString();
+  function stats(c, s, box, per) {
+    per = per || 'week';
+    var now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var start, prev, title;
+    if (per === 'day') { start = d0; prev = new Date(d0.getTime() - 864e5); title = 'Сегодня'; }
+    else if (per === 'week') { start = new Date(d0.getTime() - ((d0.getDay() + 6) % 7) * 864e5); prev = new Date(start.getTime() - 7 * 864e5); title = 'С понедельника, ' + start.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); }
+    else if (per === 'month') { start = new Date(now.getFullYear(), now.getMonth(), 1); prev = new Date(now.getFullYear(), now.getMonth() - 1, 1); title = 'С 1 ' + start.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }).replace(/^1 /, ''); }
+    else { start = new Date('2000-01-01'); prev = null; title = 'За всё время'; }
+    var prevEnd = prev ? new Date(prev.getTime() + (now - start)) : null;
+    var since = (prev || start).toISOString();
     Promise.all([
-      c.from('visits').select('source').gte('created_at', since).limit(20000),
-      c.from('leads').select('source').neq('kind', 'login').gte('created_at', since).limit(20000),
-      c.from('bookings').select('source').gte('created_at', since).limit(20000),
-      c.from('orders').select('source,amount,currency').eq('status', 'paid').gte('created_at', since).limit(20000),
+      c.from('visits').select('source,created_at').gte('created_at', since).limit(50000),
+      c.from('leads').select('source,created_at').neq('kind', 'login').gte('created_at', since).limit(20000),
+      c.from('bookings').select('source,created_at').gte('created_at', since).limit(20000),
+      c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').gte('created_at', since).limit(20000),
     ]).then(function (r) {
-      var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} };
+      var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} }, old = { v: 0, l: 0, b: 0, o: 0 }, daysV = {}, daysL = {};
       function row(k) { k = k || 'direct'; if (k === 'site') k = 'direct'; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
-      (r[0].data || []).forEach(function (x) { row(x.source).v++; tot.v++; });
-      (r[1].data || []).forEach(function (x) { row(x.source).l++; tot.l++; });
-      (r[2].data || []).forEach(function (x) { row(x.source).b++; tot.b++; });
-      (r[3].data || []).forEach(function (x) { var o = row(x.source); o.o++; tot.o++; [o.m, tot.m].forEach(function (m) { m[x.currency] = (m[x.currency] || 0) + Number(x.amount || 0); }); });
-      function money(m) { var k = Object.keys(m); return k.length ? k.map(function (c) { return Math.round(m[c]).toLocaleString('ru-RU') + ' ' + c; }).join(' + ') : '—'; }
-      function pct(a, b) { return b ? Math.round(a * 100 / b) + '%' : '—'; }
+      function dk(t) { var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
+      function take(list, key, fn) {
+        (list || []).forEach(function (x) {
+          var t = new Date(x.created_at);
+          if (t >= start) { tot[key]++; var o = row(x.source); o[key]++; fn && fn(o, x); if (key === 'v') daysV[dk(t)] = (daysV[dk(t)] || 0) + 1; if (key === 'l') daysL[dk(t)] = (daysL[dk(t)] || 0) + 1; }
+          else if (prev && t >= prev && t < prevEnd) old[key]++;
+        });
+      }
+      take(r[0].data, 'v'); take(r[1].data, 'l'); take(r[2].data, 'b');
+      take(r[3].data, 'o', function (o, x) { [o.m, tot.m].forEach(function (m) { m[x.currency] = (m[x.currency] || 0) + Number(x.amount || 0); }); });
+      function money(m) { var k = Object.keys(m); return k.length ? k.map(function (c) { return Math.round(m[c]).toLocaleString('ru-RU') + ' ' + c; }).join(' + ') : ''; }
+      function diff(a, b) {
+        if (!prev) return '';
+        var word = { day: 'вчера', week: 'прошлой неделе', month: 'прошлому месяцу' }[per];
+        var same = { day: 'как вчера', week: 'как на прошлой неделе', month: 'как в прошлом месяце' }[per];
+        if (a === b) return same;
+        return '<span style="color:' + (a > b ? '#2F8A57' : '#B23A48') + '">' + (a > b ? '+' : '−') + Math.abs(a - b) + '</span> ' + (per === 'day' ? 'ко вчера' : 'к ' + word);
+      }
       var list = Object.keys(rows).map(function (k) { return { k: k, d: rows[k] }; }).sort(function (a, b) { return (b.d.v + b.d.l * 5) - (a.d.v + a.d.l * 5); });
-      var per = [[7, '7 дней'], [30, '30 дней'], ['all', 'Всё время']].map(function (p) {
-        return '<button type="button" data-per="' + p[0] + '" style="font:inherit;font-weight:600;border:1px solid rgba(42,22,38,.15);border-radius:999px;padding:8px 14px;cursor:pointer;background:' + (p[0] === days ? '#2A1626;color:#FFFFFF' : '#FFFFFF;color:#2A1626') + '">' + p[1] + '</button>';
-      }).join(' ');
-      var card = function (n, t, sub) { return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:16px 18px"><div style="font-size:26px;font-weight:800">' + n + '</div><div style="color:#6E5A69;font-size:14px">' + t + (sub ? '<br><b style="color:#2A1626">' + sub + '</b>' : '') + '</div></div>'; };
-      box.innerHTML = links() + '<strong style="display:block;margin:30px 0 12px">Статистика</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' + per + '</div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px">' +
-        card(tot.v, 'Посетителей') + card(tot.l, 'Забрали подарок', pct(tot.l, tot.v) + ' от посетителей') + card(tot.b, 'Записались на сессию') + card(tot.o, 'Оплат', money(tot.m)) + '</div>' +
+      var tabs = [['day', 'Сегодня'], ['week', 'Неделя'], ['month', 'Месяц'], ['all', 'Всё время']].map(function (p) {
+        var on = p[0] === per;
+        return '<button type="button" data-per="' + p[0] + '" style="font:inherit;font-size:14px;font-weight:700;border:none;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px;background:' + (on ? '#2A1626;color:#FFFFFF' : 'transparent;color:#6E5A69') + '">' + p[1] + '</button>';
+      }).join('');
+      var card = function (n, t, sub) { return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:14px 16px"><div style="font-size:26px;font-weight:800">' + n + '</div><div style="color:#6E5A69;font-size:14px">' + t + '</div>' + (sub ? '<div style="font-size:13px;color:#6E5A69;margin-top:4px">' + sub + '</div>' : '') + '</div>'; };
+      var chart = '';
+      if (per === 'week' || per === 'month') {
+        var n = per === 'week' ? 7 : new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), bars = [], max = 1, i;
+        for (i = 0; i < n; i++) { var dd = new Date(start.getTime() + i * 864e5 + 3600e3); max = Math.max(max, daysV[dk(dd)] || 0); }
+        for (i = 0; i < n; i++) {
+          var day = new Date(start.getTime() + i * 864e5 + 3600e3), v = daysV[dk(day)] || 0, l = daysL[dk(day)] || 0, future = day > now;
+          var lab = per === 'week' ? ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'][i] : ((i + 1) % 5 === 0 || i === 0 ? String(i + 1) : '');
+          bars.push('<div title="' + day.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ': зашли ' + v + ', подарок ' + l + '" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0">' +
+            '<div style="font-size:11px;color:#6E5A69;height:14px">' + (per === 'week' && v ? v : '') + '</div>' +
+            '<div style="width:100%;max-width:28px;height:90px;display:flex;align-items:flex-end"><div style="width:100%;border-radius:6px;background:' + (future ? 'rgba(42,22,38,.05)' : '#CDBDF3') + ';height:' + (future ? 6 : Math.max(4, Math.round(v * 86 / max))) + 'px"></div></div>' +
+            '<div style="font-size:11px;color:#6E5A69;height:14px">' + lab + '</div></div>');
+        }
+        chart = '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:14px 16px;margin-bottom:20px"><div style="font-size:14px;color:#6E5A69;margin-bottom:8px">Заходы на сайт по дням</div><div style="display:flex;gap:' + (per === 'week' ? 8 : 3) + 'px;align-items:flex-end">' + bars.join('') + '</div></div>';
+      }
+      box.innerHTML = links() + '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 6px"><strong>Статистика</strong>' +
+        '<div style="display:inline-flex;background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:999px;padding:3px">' + tabs + '</div></div>' +
+        '<p style="margin:0 0 14px;color:#6E5A69;font-size:14px">' + title + '</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">' +
+        card(tot.v, 'Зашли на сайт', diff(tot.v, old.v)) + card(tot.l, 'Забрали подарок', diff(tot.l, old.l)) + card(tot.b, 'Записались на сессию', diff(tot.b, old.b)) + card(tot.o, 'Оплат', money(tot.m) || diff(tot.o, old.o)) + '</div>' +
+        chart +
         '<strong style="display:block;margin-bottom:10px">Откуда пришли</strong>' +
-        table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Зашли на сайт', function (x) { return x.d.v; }],
+        (list.length ? table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Зашли на сайт', function (x) { return x.d.v; }],
           ['Забрали подарок', function (x) { return x.d.v ? x.d.l + ' из ' + x.d.v : x.d.l; }],
-          ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]);
+          ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]) : '<p style="color:#6E5A69">За этот период пока никого.</p>');
       box.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Копировать'; }, 2000); }).catch(function () { prompt('Скопируйте ссылку', v); }); }); });
-      box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-per'); box.innerHTML = '<p style="color:#6E5A69">Загружаем…</p>'; stats(c, s, box, v === 'all' ? 'all' : Number(v)); }); });
-    }).catch(function (e) { box.textContent = e.message; });
+      box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { box.style.opacity = '.5'; stats(c, s, box, b.getAttribute('data-per')); }); });
+      box.style.opacity = '';
+    }).catch(function (e) { box.textContent = e.message; box.style.opacity = ''; });
   }
 
   function links() {
