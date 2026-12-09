@@ -69,11 +69,12 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible,input:focus-visibl
 # product catalogue shared by checkout and thank-you
 PRODUCTS_JS = """
 var P = {
-'dostatok': {name: 'Жіноча магія достатку', note: '21 день практик у Telegram-боті', price: 377, cur: '₴', old: '', color: '#F7941D', fg: '#2A1626', next: 'skarb-b'},
-'tayemnytsia': {name: 'Таємниця щасливої жінки', note: 'Експрес-курс', price: 550, cur: '₴', old: '', color: '#D62F73', fg: '#FFFFFF', next: 'skarb-b'},
+'dostatok': {name: 'Жіноча магія достатку', note: '21 день практик у Telegram-боті', price: 377, cur: '₴', old: '', color: '#F7941D', fg: '#2A1626', next: 'dar'},
+'tayemnytsia': {name: 'Таємниця щасливої жінки', note: 'Експрес-курс', price: 550, cur: '₴', old: '', color: '#D62F73', fg: '#FFFFFF', next: 'dar'},
 'dar': {name: 'Курс «Целитель. Раскрытие дара»', note: '13 эфиров и книга «Раскрытие дара» в подарок', price: 5500, cur: '₴', old: '20 000 ₴', color: '#6A3FD0', fg: '#FFFFFF', next: ''},
-'kvant': {name: 'Сборник «Квантовые медитации-активации»', note: '10 тета-медитаций', price: 470, cur: '₴', old: '', color: '#D62F73', fg: '#FFFFFF', next: 'dar'},
-'skarb-a': {name: 'Скарбниця: Базовий «Жінка-магніт»', note: '4 матеріали, доступ на 5 років', price: 666, cur: '₴', old: '3 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'skarb-b'},
+'kvant': {name: 'Сборник авторских тета-медитаций', note: '10 медитаций и практик', price: 7, cur: '$', old: '70 $', color: '#D62F73', fg: '#FFFFFF', next: 'dar'},
+'epoha': {name: 'Практикум «Женщина новой эпохи»', note: 'Три дня практик в записи', price: 430, cur: '₴', old: '', color: '#2A1626', fg: '#FFFFFF', next: 'dar'},
+'skarb-a': {name: 'Скарбниця: Базовий «Жінка-магніт»', note: '4 матеріали, доступ на 5 років', price: 666, cur: '₴', old: '3 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'dar'},
 'skarb-b': {name: 'Скарбниця: Розширений «Нова гілка ймовірності 2027»', note: '7 матеріалів, доступ на 5 років', price: 998, cur: '₴', old: '8 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'skarb-c'},
 'skarb-c': {name: 'Скарбниця: VIP «Я — Творець»', note: '10 матеріалів і курс «Розкриття дару»', price: 3740, cur: '₴', old: '24 000 ₴', color: '#6A3FD0', fg: '#FFFFFF', next: ''}
 };
@@ -229,7 +230,7 @@ document.getElementById('cname').textContent = prod.name;
 document.getElementById('cnote').textContent = prod.note;
 document.getElementById('cold').textContent = prod.old;
 document.getElementById('cbar').style.background = prod.color;
-document.getElementById('back').href = key.indexOf('skarb') === 0 ? 'skarbnytsia.html' : key + '.html';
+document.getElementById('back').href = key === 'kvant' || key === 'epoha' ? 'index.html#mini' : key === 'dar' ? 'rozkryttia-daru.html' : key.indexOf('skarb') === 0 ? 'skarbnytsia.html' : key + '.html';
 var bump = document.getElementById('bump');
 function total() {
 var t = fmt(prod);

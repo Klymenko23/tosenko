@@ -67,7 +67,7 @@ def page(name, title, helmet, body, js=""):
 
 # ---------- hub: quiz
 name, title, helmet, body = convert("EcoHub")
-opts = [("a", "Спробувати без великих вкладень"), ("b", "Повернути собі енергію та радість"), ("c", "Зрозуміти своє призначення"), ("d", "Отримати все й надовго")]
+opts = [("a", "Спробувати без великих вкладень"), ("b", "Повернути собі енергію та радість"), ("c", "Зрозуміти своє призначення"), ("d", "Вернуть энергию через тело")]
 buttons = "\n".join(f'<button type="button" class="qopt" data-id="{i}" aria-pressed="false" style="text-align: left; font: inherit; font-weight: 600; cursor: pointer; border-radius: 18px; padding: 16px 20px; min-height: 56px; border: 1.5px solid rgba(42,22,38,0.15); background: #FFFFFF; color: #2A1626; transition: background .2s ease">{l}</button>' for i, l in opts)
 body = re.sub(r"<sc-for list=\"\{\{answers\}\}\".*?</sc-for>", buttons, body, flags=re.S)
 body = re.sub(r'<sc-if value="\{\{noPick\}\}"[^>]*>(.*?)</sc-if>', r'<div id="qwait">\1</div>', body, flags=re.S)
@@ -84,7 +84,7 @@ hub_js = """
 var Q = {
 a: ['Жіноча магія достатку', '21 день практик у Telegram-боті. 377 ₴, доступ одразу.', 'dostatok.html', '#F7941D', '#2A1626'],
 b: ['Таємниця щасливої жінки', 'Экспресс-курс о женской силе и кармических задачах. 550 ₴.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
-c: ['Целитель. Раскрытие дара', '13 эфиров с практиками духовного целительства. 5 500 ₴ вместо 20 000 ₴, книга в подарок.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF'],
+c: ['Целитель. Раскрытие дара', '13 эфиров с практиками духовного целительства. 5 500 ₴ вместо 20 000 ₴, книга в подарок.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF', ['Для лёгкого старта: «Магия женского достатка», 21 утренняя настройка за 377 ₴', 'dostatok.html']],
 d: ['Пространство Кундалини', 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', 'https://t.me/TatyanaTosenkoobot', '#F2B92A', '#2A1626']
 };
 var btns = document.querySelectorAll('.qopt');
@@ -109,6 +109,10 @@ var a = document.getElementById('qlink');
 a.href = r[2];
 a.style.background = r[4];
 a.style.color = r[3];
+var x = document.getElementById('qextra');
+if (!x) { x = document.createElement('a'); x.id = 'qextra'; x.style.cssText = 'display:block;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.16);color:inherit;font-weight:600;font-size:15px;line-height:1.4;text-decoration:none'; a.parentNode.insertBefore(x, a.nextSibling); }
+x.hidden = !r[5];
+if (r[5]) { x.textContent = r[5][0] + ' →'; x.href = r[5][1]; }
 box.classList.remove('rise'); void box.offsetWidth; box.classList.add('rise');
 });
 });

@@ -93,7 +93,7 @@ def hero(kicker, title, lead, actions, img, pos, color, blob_side="right", stick
 <span class="rise" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {color}"></span>{kicker}</span>
 <h1 class="rise d1" {H1}>{title}</h1>
 <p class="rise d2" style="margin: 0; font-size: 19px; color: #5A4756; max-width: 30em">{lead}</p>
-<div class="rise d3" style="display: flex; flex-direction: column; gap: 14px">{actions}<a href="Register.dc.html" style="font-weight: 600; align-self: flex-start">Навчатися в особистому кабінеті — реєстрація</a></div>
+<div class="rise d3" style="display: flex; flex-direction: column; gap: 14px">{actions}{"" if "isobilie" in actions else '<a href="Register.dc.html" style="font-weight: 600; align-self: flex-start">Навчатися в особистому кабінеті — реєстрація</a>'}</div>
 </div>
 <div class="ord" style="position: relative">
 <span aria-hidden="true" class="bob" style="position: absolute; {side}; width: 180px; height: 180px; border-radius: 50%; background: {color}"></span>
@@ -125,14 +125,22 @@ def write(name, title, body, h, script=STATIC, top=""):
 O, OT = "#F7941D", "#B35A00"
 body = hero("Експрес-курс · 21 день".replace(" · ", ", "), "Жіноча магія достатку",
     "Як за 21 день вийти на новий рівень мислення й прийти до гармонійного життя в достатку. Легкий старт, щоб познайомитися з підходом Тетяни.",
-    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "checkout.html?p=dostatok", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
+    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "https://isobilie.tosenkotheta.com/", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
     "self", "55% 38%", O, sticker="21<br>день")
-body += facts([("Тривалість", "21 день"), ("Формат", "Telegram-бот"), ("Доступ", "одразу після оплати"), ("Оплата", "повністю або частинами")])
+body += facts([("Длительность", "21 день"), ("Формат", "Telegram-бот"), ("Каждое утро", "в 06:00"), ("Цена", "377 ₴")])
 body += f"""
 
+<section class="w" style="padding-top: 80px; padding-bottom: 8px">
+<div style="max-width: 40em; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.6">
+<h2 {H2}>21 день, 21 утренняя настройка</h2>
+<p style="margin: 0">Каждое утро в 06:00 я присылаю вам новый авторский подкаст, чтобы вы могли настроиться на энергию дня.</p>
+<p style="margin: 0; color: #5A4756">Вас ждут медитации и глубокая работа с подсознанием. Через родовые практики и активацию чакр мы обратимся к темам денег, женственности, отношений и партнёрства. Отдельные настройки посвящены новым бизнес-проектам, смелости проявляться, свободе воли и силе духа.</p>
+<p style="margin: 0; color: #5A4756">За 21 день вы начнёте формировать новую привычку: каждое утро слышать свои желания и выбирать один шаг к тому, что для вас важно.</p>
+</div>
+</section>
 <section class="w" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <div><div style="font-family: Unbounded, sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">377 ₴</div><div style="color: #5A4756">Доступ відкриється одразу після оплати</div></div>
-{btn("Купити курс", "#", O, "#2A1626")}
+{btn("Купить курс", "https://isobilie.tosenkotheta.com/", O, "#2A1626")}
 </section>"""
 body += nextband("Наступна гілка", "Таємниця щасливої жінки", "EcoExpress.dc.html", "#D62F73", "#FFFFFF", "Экспресс-курс, 550 ₴")
 write("EcoAbundance.dc.html", "Жіноча магія достатку", body, 2150)
