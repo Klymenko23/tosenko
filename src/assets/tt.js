@@ -115,7 +115,7 @@
         var anchor = btn || document.querySelector('[data-quick]');
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(st, anchor.nextSibling); else document.body.appendChild(st);
       }
-      st.innerHTML = 'Откроется Telegram. Нажмите там «Старт», потом «Да, войти» и вернитесь сюда, вход произойдёт сам.<br><a href="' + url + '" style="color:#6A3FD0">Telegram не открылся? Нажмите здесь</a>';
+      st.innerHTML = 'Откроется Telegram. Нажмите там «Старт», потом «Да, войти» и вернитесь сюда, вход произойдёт сам.<br><a href="' + url + '" target="_blank" rel="noopener" style="color:#6A3FD0">Telegram не открылся? Нажмите здесь</a>';
       var tries = 0, busy = false, stop = false;
       function poll() {
         if (stop || busy) return;
@@ -135,7 +135,8 @@
       }
       var timer = setInterval(function () { if (stop) clearInterval(timer); else poll(); }, 2000);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
-      location.href = url;
+      // The app link opens Telegram and leaves this page in place, so it can finish the sign-in.
+      location.href = 'tg://resolve?domain=' + encodeURIComponent(cfg.bot) + '&start=login_' + n;
     },
     signOut: function () {
       return sb().then(function (c) { return c.auth.signOut(); }).then(function () { location.href = '/'; });
