@@ -80,7 +80,7 @@ var P = {
 };
 function fmt(p) { return p.price ? (p.cur === '$' ? p.price + ' $' : p.price.toLocaleString('uk-UA').replace(/\\u00a0/g, ' ') + ' ₴') : '[ціна]'; }
 var key = new URLSearchParams(location.search).get('p');
-if (!P[key]) key = 'skarb-b';
+if (!P[key]) key = 'dar';
 var prod = P[key];
 """
 
