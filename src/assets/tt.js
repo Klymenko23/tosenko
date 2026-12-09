@@ -777,8 +777,8 @@
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px">' +
         card(tot.v, 'Посетителей') + card(tot.l, 'Забрали подарок', pct(tot.l, tot.v) + ' от посетителей') + card(tot.b, 'Записались на сессию') + card(tot.o, 'Оплат', money(tot.m)) + '</div>' +
         '<strong style="display:block;margin-bottom:10px">Откуда пришли</strong>' +
-        table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Посетители', function (x) { return x.d.v; }],
-          ['Подарок', function (x) { return x.d.l + (x.d.v && x.d.l ? ' <small style="color:#6E5A69">(' + pct(x.d.l, x.d.v) + ' посетителей)</small>' : ''); }],
+        table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Зашли на сайт', function (x) { return x.d.v; }],
+          ['Забрали подарок', function (x) { return x.d.v ? x.d.l + ' из ' + x.d.v : x.d.l; }],
           ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]);
       box.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Копировать'; }, 2000); }).catch(function () { prompt('Скопируйте ссылку', v); }); }); });
       box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-per'); box.innerHTML = '<p style="color:#6E5A69">Загружаем…</p>'; stats(c, s, box, v === 'all' ? 'all' : Number(v)); }); });
