@@ -5,6 +5,7 @@
   var on = Boolean(cfg.supabaseUrl && cfg.supabaseKey);
   var sbPromise = null;
 
+  function isBonus(l) { return /^(бонус|медитация)/i.test((l && l.title) || ''); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -635,7 +636,7 @@
         var heroMats = !media && !audio && pb.mats.length;
         var main = document.getElementById('umain');
         main.innerHTML =
-          '<div class="uhead"><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>Урок ' + (i + 1) + ' из ' + ls.length + '</span>' +
+          '<div class="uhead"><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>' + (isBonus(cur) ? 'Бонус к курсу' : 'Урок ' + (ls.slice(0, i).filter(function (x) { return !isBonus(x); }).length + 1) + ' из ' + ls.filter(function (x) { return !isBonus(x); }).length) + '</span>' +
           '<h1 class="utitle">' + esc(cur.title) + '</h1>' +
           '<div class="uchips">' + (cur.duration ? '<span>' + ico('clock', 16) + esc(cur.duration) + '</span>' : '') +
           (done[cur.id] ? '<span class="ok">' + ico('check', 16) + 'Пройден</span>' : '') + '</div></div>' +

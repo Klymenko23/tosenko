@@ -774,7 +774,7 @@ UROK_CSS = CAB_CSS + """body[data-page=urok] footer{display:none}
 .ugrid{grid-template-columns:1fr}
 .ulistbtn{display:inline-flex}
 .upct{display:none}
-.uback span{display:none}
+.uback{font-size:14px;padding:0 10px 0 6px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(42,22,38,.1);min-height:40px}
 .uside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;max-height:82vh;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(27,15,25,.25)}
 .uside.open{transform:none}
 .uclose{display:flex}
