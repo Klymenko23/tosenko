@@ -174,6 +174,7 @@
     var page = document.body.getAttribute('data-page');
     session().then(function (s) {
       if (!s) return;
+      document.querySelectorAll('#mmenu a[href="reyestratsiia.html"]').forEach(function (a) { a.remove(); });
       document.querySelectorAll('a.login, a[href="kabinet.html"], a[href="/kabinet"]').forEach(function (a) {
         if (a.closest('.apphead')) return;
         if (/Войти/.test(a.textContent)) a.textContent = 'Кабинет';
