@@ -787,6 +787,23 @@
         if (a === b) return same;
         return '<span style="color:' + (a > b ? '#2F8A57' : '#B23A48') + '">' + (a > b ? '+' : '−') + Math.abs(a - b) + '</span> ' + (per === 'day' ? 'ко вчера' : 'к ' + word);
       }
+      function srcTable() {
+        ['tiktok', 'instagram', 'telegram', 'direct'].forEach(function (k) { row(k); });
+        var keys = Object.keys(rows).sort(function (a, b) { return (rows[b].v - rows[a].v) || (rows[b].l - rows[a].l); });
+        var mx = Math.max.apply(null, keys.map(function (k) { return rows[k].v; }).concat([1]));
+        var cell = function (n, strong) { return '<div style="text-align:center;font-variant-numeric:tabular-nums;' + (n ? 'color:#2A1626;font-weight:' + (strong ? 800 : 600) : 'color:#C9BEC5') + '">' + n + '</div>'; };
+        var g = 'display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:6px;align-items:center';
+        return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:6px 14px">' +
+          '<div style="' + g + ';font-size:12px;color:#6E5A69;padding:10px 0 8px"><div>Откуда</div><div style="text-align:center">Зашли</div><div style="text-align:center">Подарок</div><div style="text-align:center">Записи</div><div style="text-align:center">Оплаты</div></div>' +
+          keys.map(function (k) {
+            var d = rows[k];
+            return '<div style="' + g + ';padding:10px 0;border-top:1px solid rgba(42,22,38,.07);font-size:15px">' +
+              '<div style="min-width:0"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(srcName(k)) + '</div>' +
+              '<div style="height:4px;border-radius:4px;background:#F1EDEF;margin-top:6px"><div style="height:4px;border-radius:4px;background:#CDBDF3;width:' + Math.round(d.v * 100 / mx) + '%"></div></div></div>' +
+              cell(d.v) + cell(d.l, true) + cell(d.b) + cell(d.o) + '</div>';
+          }).join('') + '</div>' +
+          (tot.m && Object.keys(tot.m).length ? '<p style="margin:8px 2px 0;font-size:13px;color:#6E5A69">Оплачено за период: ' + money(tot.m) + '</p>' : '');
+      }
       var list = Object.keys(rows).map(function (k) { return { k: k, d: rows[k] }; }).sort(function (a, b) { return (b.d.v + b.d.l * 5) - (a.d.v + a.d.l * 5); });
       var tabs = [['day', 'Сегодня'], ['week', 'Неделя'], ['month', 'Месяц'], ['all', 'Всё время']].map(function (p) {
         var on = p[0] === per;
@@ -814,9 +831,7 @@
         card(tot.v, 'Зашли на сайт', diff(tot.v, old.v)) + card(tot.l, 'Забрали подарок', diff(tot.l, old.l)) + card(tot.b, 'Записались на сессию', diff(tot.b, old.b)) + card(tot.o, 'Оплат', money(tot.m) || diff(tot.o, old.o)) + '</div>' +
         chart +
         '<strong style="display:block;margin-bottom:10px">Откуда пришли</strong>' +
-        (list.length ? table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Зашли на сайт', function (x) { return x.d.v; }],
-          ['Забрали подарок', function (x) { return x.d.v ? x.d.l + ' из ' + x.d.v : x.d.l; }],
-          ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]) : '<p style="color:#6E5A69">За этот период пока никого.</p>');
+        srcTable();
       box.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Копировать'; }, 2000); }).catch(function () { prompt('Скопируйте ссылку', v); }); }); });
       box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { box.style.opacity = '.5'; stats(c, s, box, b.getAttribute('data-per')); }); });
       box.style.opacity = '';
@@ -895,12 +910,25 @@
   function orders(c, s, box) {
     c.from('orders').select('*').order('created_at', { ascending: false }).limit(200).then(function (r) {
       var rows = r.data || [];
-      var paid = rows.filter(function (x) { return x.status === 'paid'; });
-      var sum = {};
+      var NAMES = { dar: 'Раскрытие дара', kvant: 'Сборник медитаций', epoha: 'Женщина новой эпохи', dostatok: 'Магия достатка', tayemnytsia: 'Тайна счастливой женщины' };
+      var ST = { paid: ['Оплачено', '#2F7A4B', '#E8F5EC'], pending: ['Ждет оплаты', '#9A6A00', '#FFF4D6'], created: ['Ждет оплаты', '#9A6A00', '#FFF4D6'], expired: ['Не оплатили', '#6E5A69', '#F1EDEF'], declined: ['Отклонено', '#B23A48', '#FCEBED'], refunded: ['Возврат', '#B23A48', '#FCEBED'] };
+      function st(v) { return ST[v] || [v || 'Без статуса', '#6E5A69', '#F1EDEF']; }
+      var paid = rows.filter(function (x) { return x.status === 'paid'; }), sum = {};
       paid.forEach(function (x) { sum[x.currency] = (sum[x.currency] || 0) + Number(x.amount); });
-      box.innerHTML = '<p style="margin:0 0 14px"><strong>Оплачено:</strong> ' + (Object.keys(sum).map(function (k) { return sum[k] + ' ' + k; }).join(', ') || '0') + '</p>' +
-        table(rows, [['Когда', function (x) { return when(x.created_at); }], ['Продукт', function (x) { return esc(x.product_id); }], ['Кто', function (x) { return esc(x.name) + '<br><small>' + esc(x.email) + '</small>'; }],
-          ['Сумма', function (x) { return esc(x.amount) + ' ' + esc(x.currency); }], ['Статус', function (x) { return x.status === 'paid' ? '<b style="color:#2F7A4B">Оплачено</b>' : esc(x.status); }]]);
+      var cur = function (k) { return k === 'UAH' ? '₴' : k === 'USD' ? '$' : k; };
+      var total = Object.keys(sum).map(function (k) { return Math.round(sum[k]).toLocaleString('ru-RU') + ' ' + cur(k); }).join(' + ') || '0 ₴';
+      var tryN = rows.length - paid.length;
+      var card = function (n, t) { return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:12px"><div style="font-size:20px;font-weight:800;white-space:nowrap">' + n + '</div><div style="color:#6E5A69;font-size:14px">' + t + '</div></div>'; };
+      box.innerHTML = '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px">' + card(total, 'Оплачено') + card(paid.length, 'Покупок') + card(tryN, 'Не оплатили') + '</div>' +
+        (rows.length ? '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:4px 16px">' + rows.map(function (x, i) {
+          var o = st(x.status);
+          return '<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;' + (i ? 'border-top:1px solid rgba(42,22,38,.07)' : '') + '">' +
+            '<div style="min-width:0"><div style="font-weight:700">' + esc(NAMES[x.product_id] || x.product_id) + '</div>' +
+            '<div style="font-size:14px;color:#5A4756;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name || '') + (x.email ? ', ' + esc(x.email) : '') + '</div>' +
+            '<div style="font-size:12px;color:#9A8A96;margin-top:4px">' + when(x.created_at) + '</div></div>' +
+            '<div style="text-align:right;flex-shrink:0"><div style="font-weight:800;white-space:nowrap">' + Math.round(Number(x.amount)).toLocaleString('ru-RU') + ' ' + cur(x.currency) + '</div>' +
+            '<span style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + o[2] + ';color:' + o[1] + '">' + o[0] + '</span></div></div>';
+        }).join('') + '</div>' : '<p style="color:#6E5A69">Оплат пока нет.</p>');
     });
   }
 
