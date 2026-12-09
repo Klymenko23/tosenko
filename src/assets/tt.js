@@ -780,25 +780,24 @@
         table(list, [['Источник', function (x) { return '<b>' + esc(srcName(x.k)) + '</b>'; }], ['Посетители', function (x) { return x.d.v; }],
           ['Подарок', function (x) { return x.d.l + (x.d.v ? ' <small style="color:#6E5A69">' + pct(x.d.l, x.d.v) + '</small>' : ''); }],
           ['Записи', function (x) { return x.d.b; }], ['Оплаты', function (x) { return x.d.o + (x.d.o ? '<br><small>' + money(x.d.m) + '</small>' : ''); }]]);
-      box.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Скопировано ✓'; setTimeout(function () { b.textContent = 'Скопировать'; }, 2000); }).catch(function () { prompt('Скопируйте ссылку', v); }); }); });
+      box.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-copy'); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = 'Копировать'; }, 2000); }).catch(function () { prompt('Скопируйте ссылку', v); }); }); });
       box.querySelectorAll('[data-per]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-per'); box.innerHTML = '<p style="color:#6E5A69">Загружаем…</p>'; stats(c, s, box, v === 'all' ? 'all' : Number(v)); }); });
     }).catch(function (e) { box.textContent = e.message; });
   }
 
   function links() {
     var o = location.origin;
-    var row = function (ico, name, url, steps) {
-      return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">' +
-        '<div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px"><span style="font-size:22px">' + ico + '</span>' + name + '</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><code style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#F6F1EE;border-radius:12px;padding:12px 14px;font-size:14px">' + url + '</code>' +
-        '<button type="button" data-copy="' + url + '" style="font:inherit;font-weight:700;border:none;border-radius:999px;padding:12px 18px;background:#2A1626;color:#FFFFFF;cursor:pointer;min-height:44px">Скопировать</button></div>' +
-        '<ol style="margin:0;padding-left:20px;color:#5A4756;font-size:15px;line-height:1.6">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+    var row = function (name, url, where) {
+      return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(42,22,38,.08)">' +
+        '<div style="flex:1;min-width:0"><div style="font-weight:700">' + name + '</div>' +
+        '<div style="color:#6E5A69;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + where + '</div></div>' +
+        '<button type="button" data-copy="' + url + '" style="font:inherit;font-size:14px;font-weight:700;border:1px solid rgba(42,22,38,.16);border-radius:999px;padding:8px 14px;background:#FFFFFF;color:#2A1626;cursor:pointer;min-height:40px">Копировать</button></div>';
     };
-    return '<strong style="display:block;margin:0 0 6px">Ссылки для соцсетей</strong>' +
-      '<p style="margin:0 0 12px;color:#6E5A69;font-size:14px">По этим ссылкам статистика точно покажет, откуда пришли люди.</p>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">' +
-      row('🎵', 'TikTok', o + '/?utm_source=tiktok', ['Нажмите «Скопировать»', 'В TikTok откройте <b>Профиль</b> → <b>Изменить профиль</b>', 'Нажмите <b>Ссылки</b> (или <b>Веб-сайт</b>) и вставьте ссылку', 'Сохраните', 'Нет такого поля? Включите бизнес-аккаунт: <b>Настройки</b> → <b>Аккаунт</b> → <b>Перейти на бизнес-аккаунт</b>']) +
-      row('📸', 'Instagram', o + '/?utm_source=instagram', ['Нажмите «Скопировать»', 'В Instagram откройте <b>Профиль</b> → <b>Редактировать профиль</b>', 'Нажмите <b>Ссылки</b> → <b>Добавить внешнюю ссылку</b>', 'Вставьте ссылку и нажмите <b>Готово</b>']) +
+    return '<div style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:18px;padding:14px 16px 4px;max-width:560px">' +
+      '<strong style="display:block">Ссылка в профиль соцсети</strong>' +
+      '<p style="margin:4px 0 10px;color:#6E5A69;font-size:14px">Так в статистике будет видно, кто пришел из TikTok, а кто из Instagram.</p>' +
+      row('TikTok', o + '/?utm_source=tiktok', 'Изменить профиль, поле «Веб-сайт»') +
+      row('Instagram', o + '/?utm_source=instagram', 'Редактировать профиль, «Ссылки»') +
       '</div>';
   }
 
