@@ -243,9 +243,9 @@
 
     if (el('klessons')) {
       var list = cont ? cont.lessons.slice(0, 5) : [];
-      el('klessons').innerHTML = list.length ? list.map(function (l) {
+      el('klessons').innerHTML = list.length ? list.map(function (l, li) {
         var d = data.done[l.id];
-        return '<li class="lrow"><span style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:' + (d ? '#E6F4EA' : '#FFF1E2') + ';color:' + (d ? '#2F7A4B' : '#B35A00') + ';font-weight:700">' + (d ? '✓' : l.position) + '</span>' +
+        return '<li class="lrow"><span style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:' + (d ? '#E6F4EA' : '#FFF1E2') + ';color:' + (d ? '#2F7A4B' : '#B35A00') + ';font-weight:700">' + (d ? '✓' : li + 1) + '</span>' +
           '<a href="/urok?c=' + encodeURIComponent(l.course_id) + '&l=' + l.id + '" style="text-decoration:none;font-weight:600">' + esc(l.title) + '</a><span style="font-size:14px;color:#6E5A69">' + (d ? 'Пройдено' : 'Открыть') + '</span></li>';
       }).join('') : '<li style="color:#5A4756;padding:12px 0">Уроков пока нет.</li>';
     }

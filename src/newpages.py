@@ -508,7 +508,7 @@ body = f"""<div class="apphead">
 <section class="card2 c5" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 14px; font-weight: 700; color: #6A3FD0">Медитація дня</span>
 <span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Квантова медитація на жіночність</span>
-<span style="color: #6E5A69; font-size: 15px">З курсу «Таємниця щасливої жінки»</span>
+<span style="color: #6E5A69; font-size: 15px">Из курса «Тайна счастливой женщины»</span>
 <div style="display: flex; align-items: center; gap: 14px; margin-top: 4px">
 <button id="play" type="button" aria-pressed="false" aria-label="Слухати" style="width: 56px; height: 56px; border-radius: 50%; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{ic("play", 22)}</button>
 <span class="pb" style="flex: 1"><i id="pbar" style="width: 0%; background: #6A3FD0; transition: width .5s linear"></i></span>
