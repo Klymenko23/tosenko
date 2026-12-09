@@ -448,9 +448,9 @@ KCSS = """body[data-page=kabinet] footer{display:none}
 .kadm{font-weight:700;font-size:14px;color:#6A3FD0;text-decoration:none;padding:8px 4px}
 .kava{width:40px;height:40px;border-radius:50%;background:#F6D3E3;color:#A82D63;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .kout{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(42,22,38,.14);background:#FFFFFF;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;color:#2A1626}
-.kmain{padding-top:28px;padding-bottom:80px;display:flex;flex-direction:column;gap:30px}
+.kmain{padding-top:48px;padding-bottom:80px;display:flex;flex-direction:column;gap:30px}
 .khi h1{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.1}
-.kstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .kstats span{display:inline-flex;align-items:center;gap:7px;background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:#3E2A3A}
 .kstats b{font-size:16px}
 .khero{--c:#6A3FD0;position:relative;overflow:hidden;border-radius:32px;padding:34px;min-height:250px;box-sizing:border-box;color:#FFFFFF;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c) 55%,#FFFFFF) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 55%,#2A1626) 100%);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;box-shadow:0 30px 60px -34px color-mix(in srgb,var(--c) 80%,#000)}
