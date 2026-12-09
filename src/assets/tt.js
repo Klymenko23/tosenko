@@ -618,13 +618,24 @@
           btn.disabled = false;
           if (res.error) { btn.textContent = 'Не сохранилось, попробуйте ещё раз'; return; }
           if (was) delete done[id]; else done[id] = true;
-          if (!was && count() === ls.length) { show(id, false, true); finished(); return; }
-          show(id, false, true);
+          mark();
+          if (!was && count() === ls.length) { finished(); return; }
           if (!was) {
             var nx = document.querySelector('.ucard.next');
             if (nx) { nx.classList.add('pulse'); nx.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
           }
         });
+      }
+
+      // Updates only the button, the label and the progress, so a playing video keeps playing.
+      function mark() {
+        var d = done[cur.id], b = document.getElementById('udone');
+        if (b) { b.className = 'ubtn' + (d ? ' isdone' : ''); b.innerHTML = d ? ico('check', 20) + 'Урок пройден' : 'Отметить пройденным'; }
+        var n = document.querySelector('.udnote'); if (n) n.textContent = d ? 'Нажмите ещё раз, чтобы снять отметку' : 'Прогресс сохранится в кабинете';
+        var ch = document.querySelector('.uchips'), ok = ch && ch.querySelector('.ok');
+        if (ch && d && !ok) ch.insertAdjacentHTML('beforeend', '<span class="ok">' + ico('check', 16) + 'Пройден</span>');
+        if (ok && !d) ok.remove();
+        head();
       }
 
       function finished() {
