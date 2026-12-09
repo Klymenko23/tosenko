@@ -1,4 +1,8 @@
 {
   "outputDirectory": "public",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/", "destination": "https://tosenko.com/", "permanent": true },
+    { "source": "/:path*", "destination": "https://tosenko.com/:path*", "permanent": true }
+  ]
 }
