@@ -144,7 +144,7 @@ body = f'''<section style="position: relative; background: #6A3FD0; color: #FFFF
 <a href="pro-mene.html" style="font-weight: 700; color: #6A3FD0">Більше про Тетяну</a>
 </div>
 </section>'''
-page("podarunok", "Подарунок: квантова медитація — Тетяна Тосенко", "Безкоштовна авторська медитація на активацію жіночності.", body, js=LEAD_JS)
+page("podarunok", "Подарок: медитация «Активация любви» — Татьяна Тосенко", "Безкоштовна авторська медитація на активацію жіночності.", body, js=LEAD_JS)
 
 # ---------------- test
 TEST_CSS = """.qopt{font:inherit;text-align:left;cursor:pointer;border-radius:18px;padding:16px 20px;min-height:58px;border:1.5px solid rgba(42,22,38,.15);background:#FFFFFF;color:#2A1626;font-weight:600;transition:background .2s ease,border-color .2s ease,translate .2s ease}.qopt:hover{border-color:#6A3FD0;translate:0 -2px}
