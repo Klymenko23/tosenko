@@ -31,6 +31,13 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 .bob{animation:bob 4s ease-in-out infinite}.spin{animation:spin 16s linear infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.kprof{padding:22px 24px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:130px}.kph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.kacc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.kitem{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:#FBF7F4}
+.kitem .kt{display:flex;align-items:center;gap:10px;font-weight:700}.kitem .ks{font-size:14px;color:#5A4756}.kok{font-size:13px;font-weight:700;color:#2F7A4B;background:#E6F4EA;border-radius:999px;padding:4px 10px}
+.kform{display:flex;gap:8px;flex-wrap:wrap}.kform input{flex:1;min-width:180px;font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF}
+.kbtn{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 20px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.kbtn.l{background:#FFFFFF;color:#2A1626;border:1px solid rgba(42,22,38,.14)}
+.kmsg{font-size:14px;font-weight:600;min-height:1em}.knote{padding:14px 16px;border-radius:16px;font-weight:600}
+@media (max-width:960px){.kacc{grid-template-columns:1fr}}
 .apphead{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,22,38,.08)}
 .tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
 .tab2{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;min-height:44px;box-sizing:border-box;color:#5A4756}.tab2:hover{background:#F3EEFC;color:#2A1626}.tab2[aria-current=page]{background:#2A1626;color:#FFFFFF}
@@ -55,7 +62,7 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 <span id="kava" aria-label="Профиль: Анна" style="width: 40px; height: 40px; border-radius: 50%; background: #F6D3E3; color: #A82D63; display: flex; align-items: center; justify-content: center; font-weight: 700">А</span>
 </div>
 </div>
-<nav class="w tabs2" aria-label="Кабинет" style="padding-bottom: 10px"><a class="tab2" href="kabinet.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"></path><path d="M18 8h2v11"></path></svg>Мои курсы</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>Медитации</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Расписание</a><a class="tab2" href="skarbnytsia.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Магазин курсов</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Профиль</a></nav>
+<nav class="w tabs2" aria-label="Кабинет" style="padding-bottom: 10px"><a class="tab2" href="kabinet.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"></path><path d="M18 8h2v11"></path></svg>Мои курсы</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>Медитации</a><a class="tab2" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Расписание</a><a class="tab2" href="skarbnytsia.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Магазин курсов</a><a class="tab2" href="#profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Профиль</a></nav>
 </div>
 <main class="w" style="padding-top: 32px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
@@ -163,6 +170,11 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 </div>
 </section>
 </div>
+
+<section id="profile" class="card2 kprof" hidden>
+<div class="kph"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Профиль</h2><span style="color: #6E5A69; font-size: 15px">Как вы входите в кабинет</span></div>
+<div id="kprof"></div>
+</section>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(42,22,38,.07)">
 <span style="font-weight: 600">Нужна помощь с доступом или уроком?</span>

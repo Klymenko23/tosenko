@@ -418,7 +418,14 @@ ICON = {
 }
 def ic(k, s=20):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[k]}</svg>'
-CAB_CSS = """.apphead{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,22,38,.08)}
+CAB_CSS = """.kprof{padding:22px 24px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:130px}.kph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.kacc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.kitem{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:#FBF7F4}
+.kitem .kt{display:flex;align-items:center;gap:10px;font-weight:700}.kitem .ks{font-size:14px;color:#5A4756}.kok{font-size:13px;font-weight:700;color:#2F7A4B;background:#E6F4EA;border-radius:999px;padding:4px 10px}
+.kform{display:flex;gap:8px;flex-wrap:wrap}.kform input{flex:1;min-width:180px;font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(42,22,38,.16);background:#FFFFFF}
+.kbtn{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 20px;border-radius:999px;border:none;background:#2A1626;color:#FFFFFF;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.kbtn.l{background:#FFFFFF;color:#2A1626;border:1px solid rgba(42,22,38,.14)}
+.kmsg{font-size:14px;font-weight:600;min-height:1em}.knote{padding:14px 16px;border-radius:16px;font-weight:600}
+@media (max-width:960px){.kacc{grid-template-columns:1fr}}
+.apphead{position:sticky;top:0;z-index:20;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,22,38,.08)}
 .tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tabs2::-webkit-scrollbar{display:none}
 .tab2{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;min-height:44px;box-sizing:border-box;color:#5A4756}.tab2:hover{background:#F3EEFC;color:#2A1626}.tab2[aria-current=page]{background:#2A1626;color:#FFFFFF}
 .card2{background:#FFFFFF;border-radius:24px;border:1px solid rgba(42,22,38,.07);box-shadow:0 1px 2px rgba(42,22,38,.04)}
@@ -434,7 +441,7 @@ def ccard(color, tint, title, meta, pct, href, cta):
 <span class="pb" style="background: {tint}"><i style="width: {pct}%; background: {color}"></i></span>
 <span style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>{pct}%</span><span style="color: {'#B35A00' if color == '#F7941D' else color}">{cta}</span></span>
 </a>"""
-tabs = "".join(f'<a class="tab2" href="{h}"{" aria-current=\"page\"" if i == 0 else ""}>{ic(k, 18)}{t}</a>' for i, (k, t, h) in enumerate([("courses", "Мої курси", "kabinet.html"), ("med", "Медитації", "#"), ("cal", "Розклад", "#"), ("shop", "Магазин курсів", "skarbnytsia.html"), ("user", "Профіль", "#")]))
+tabs = "".join(f'<a class="tab2" href="{h}"{" aria-current=\"page\"" if i == 0 else ""}>{ic(k, 18)}{t}</a>' for i, (k, t, h) in enumerate([("courses", "Мої курси", "kabinet.html"), ("med", "Медитації", "#"), ("cal", "Розклад", "#"), ("shop", "Магазин курсів", "skarbnytsia.html"), ("user", "Профіль", "#profile")]))
 lessons = "".join(f"""<li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {bg}; color: {fg}">{ic(k, 18)}</span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">{t}</strong><span style="font-size: 14px; color: #6E5A69">{m}</span></span><span style="font-size: 14px; font-weight: 600; color: {fg}">{r}</span></li>""" for k, bg, fg, t, m, r in [
  ("check", "#E6F4EA", "#2F7A4B", "День 7", "Жіноча магія достатку", "Пройдено"),
  ("play", "#FFF1E2", "#B35A00", "День 8", "Жіноча магія достатку", "Зараз"),
@@ -508,6 +515,11 @@ body = f"""<div class="apphead">
 </div>
 </section>
 </div>
+
+<section id="profile" class="card2 kprof" hidden>
+<div class="kph"><h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px">Профиль</h2><span style="color: #6E5A69; font-size: 15px">Как вы входите в кабинет</span></div>
+<div id="kprof"></div>
+</section>
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid rgba(42,22,38,.07)">
 <span style="font-weight: 600">Потрібна допомога з доступом чи уроком?</span>
@@ -648,7 +660,7 @@ page("zapys", "Запис на тета-сесію — Тетяна Тосенк
 # ---------------- lesson page (filled by the site script)
 UROK_CSS = CAB_CSS + """body[data-page=urok] footer{display:none}
 #ubox{--c:#6A3FD0}
-.ubar{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;min-height:64px;box-sizing:border-box}
+.lessontop{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;min-height:64px;box-sizing:border-box}
 .uback{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;color:#5A4756;white-space:nowrap;min-height:44px;padding-right:6px}
 .uback:hover{color:#2A1626}
 .ucourse{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
@@ -781,7 +793,7 @@ UROK_CSS = CAB_CSS + """body[data-page=urok] footer{display:none}
 }
 @media (prefers-reduced-motion:reduce){.uaudio.playing .uawave i,.ucard.pulse,.uskel i{animation:none}.uside{transition:none}}"""
 body = f"""<div class="apphead">
-<div class="w ubar" id="ubar">
+<div class="w lessontop" id="lessontop">
 <a class="uback" href="kabinet.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Кабинет</span></a>
 <div class="ucourse"><b>Татьяна Тосенко</b></div>
 </div>
@@ -812,6 +824,26 @@ body[data-page=admin] .tabs2 button{flex:none;white-space:nowrap}
 .atbl tbody tr:hover{background:#FCFAFE}
 .ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .ahead .ainp{max-width:280px}
+.ahelp{margin:0 0 14px;color:#6E5A69;font-size:14px;max-width:60em}
+.alink{font-weight:700;color:#6A3FD0;font-size:15px;text-decoration:none}
+.alist{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.aedit{padding:0;overflow:hidden}
+.aedit>summary{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;list-style:none}
+.aedit>summary::-webkit-details-marker{display:none}
+.aedit[open]>summary{border-bottom:1px solid rgba(42,22,38,.07);background:#FCFAFE}
+.anum{width:32px;height:32px;border-radius:50%;background:#F3EEFC;color:#6A3FD0;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.aname{flex:1;min-width:0;display:flex;flex-direction:column}.aname b{font-size:15px}.aname small{font-size:13px;color:#6E5A69}.aname em{font-style:normal;color:#2F7A4B;font-weight:700}
+.amove{display:flex;gap:4px}.amove button{font:inherit;width:34px;height:34px;border-radius:10px;border:1px solid rgba(42,22,38,.12);background:#FFFFFF;cursor:pointer}.amove button:disabled{opacity:.3;cursor:default}
+.anew>summary{font-weight:700;color:#6A3FD0}.aplus{width:32px;height:32px;border-radius:50%;background:#6A3FD0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px}
+.aform{display:grid;gap:12px;padding:16px}
+.aform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}.aform label small{font-weight:500;color:#6E5A69}
+.aform .acheck{flex-direction:row;align-items:center;gap:8px;font-weight:600}
+.a2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.avid{font-weight:600!important;color:#2F7A4B!important}
+.arow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.adel{font:inherit;background:none;border:none;color:#B3261E;font-weight:600;cursor:pointer}
+.amsg{font-size:14px;font-weight:600}
+@media (max-width:640px){.a2{grid-template-columns:1fr}.amove button{width:40px;height:40px}}
 @media (max-width:640px){
 .atbl,.atbl tbody,.atbl tr,.atbl td{display:block;width:100%;box-sizing:border-box}
 .atbl thead{display:none}

@@ -79,7 +79,9 @@
     },
     pay: function (d) {
       d.source = source;
-      return api('/api/pay', d).then(function (r) {
+      return (on ? session().catch(function () { return null; }) : Promise.resolve(null)).then(function (s) {
+        return api('/api/pay', d, s && s.access_token);
+      }).then(function (r) {
         if (r.redirect) { location.href = r.redirect; return; }
         var f = document.createElement('form');
         f.method = 'POST'; f.action = r.action; f.acceptCharset = 'utf-8'; f.style.display = 'none';
@@ -248,6 +250,8 @@
       }).join('') : '<li style="color:#5A4756;padding:12px 0">Уроков пока нет.</li>';
     }
 
+    renderProfile(data, s);
+
     var bk = el('bklist');
     if (bk) {
       bk.innerHTML = data.bookings.length ? data.bookings.map(function (b) {
@@ -255,6 +259,46 @@
         return '<div style="display:flex;align-items:center;gap:14px;background:#F3EEFC;border-radius:18px;padding:14px 16px;flex-wrap:wrap"><span style="width:12px;height:12px;border-radius:50%;background:' + MOON + '"></span><span style="flex:1;min-width:180px"><strong>' + esc(b.service) + '</strong><br><span style="font-size:14px;color:#5A4756">' + esc(b.day_label) + ', ' + esc(b.time_label) + ' (по Киеву)</span></span><span style="font-size:13px;font-weight:700;background:#FFFFFF;border-radius:999px;padding:6px 12px;color:#8A5A00">' + esc(st) + '</span></div>';
       }).join('') : '<p style="margin:0;color:#5A4756">Записей пока нет. Выберите тета-сессию или диагностику и удобное время.</p>';
     }
+  }
+
+  function renderProfile(data, s) {
+    var sec = document.getElementById('profile'), box = document.getElementById('kprof');
+    if (!sec || !box) return;
+    sec.hidden = false;
+    var p = data.profile || {};
+    var mail = (s.user.email || '').indexOf('users.noreply') < 0 ? s.user.email : '';
+    var q = new URLSearchParams(location.search), linked = q.get('linked');
+    var note = { email: ['Почта привязана. Все курсы теперь в одном кабинете.', '#E6F4EA', '#2F7A4B'], expired: ['Ссылка устарела. Отправьте письмо ещё раз.', '#FFF1E2', '#B35A00'], error: ['Не получилось привязать почту. Напишите нам в Telegram, поможем.', '#FDE7E9', '#B3261E'] }[linked];
+    box.innerHTML = (note ? '<div class="knote" role="status" style="background:' + note[1] + ';color:' + note[2] + '">' + note[0] + '</div>' : '') +
+      '<div class="kacc">' +
+      '<div class="kitem"><span class="kt">Telegram' + (p.telegram_id ? ' <span class="kok">привязан</span>' : '') + '</span>' +
+      (p.telegram_id ? '<span class="ks">' + (p.telegram_username ? '@' + esc(p.telegram_username) + '. ' : '') + 'Входите в один клик через бота Татьяны.</span>'
+        : '<span class="ks">Привяжите Telegram, чтобы входить в один клик и получать напоминания об уроках.</span><span class="kform"><button type="button" class="kbtn" id="ktg">Привязать Telegram</button></span><span class="kmsg" id="ktgmsg"></span>') + '</div>' +
+      '<div class="kitem"><span class="kt">Почта' + (mail ? ' <span class="kok">привязана</span>' : '') + '</span>' +
+      (mail ? '<span class="ks">' + esc(mail) + '. На неё приходят чеки и ссылки для входа.</span>'
+        : '<span class="ks">Покупали курс с почты? Привяжите её, и курсы с той почты появятся здесь.</span><form class="kform" id="kmail" novalidate><input type="email" name="email" placeholder="ваша@почта" autocomplete="email" required><button class="kbtn" type="submit">Привязать</button></form><span class="kmsg" id="kmailmsg"></span>') + '</div>' +
+      '</div>';
+    if (linked) { history.replaceState(null, '', location.pathname + '#profile'); setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 300); }
+    var tgb = document.getElementById('ktg');
+    if (tgb) tgb.addEventListener('click', function () {
+      var m = document.getElementById('ktgmsg'), w = window.open('', '_blank');
+      tgb.disabled = true; m.textContent = 'Готовим ссылку…';
+      api('/api/link/tg', {}, s.access_token).then(function (r) {
+        tgb.disabled = false;
+        if (w) w.location.href = r.url; else location.href = r.url;
+        m.textContent = 'Нажмите «Старт» в боте, и Telegram привяжется. Потом обновите эту страницу.';
+      }).catch(function (x) { if (w) w.close(); tgb.disabled = false; m.textContent = x.message; });
+    });
+    var mf = document.getElementById('kmail');
+    if (mf) mf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = document.getElementById('kmailmsg'), b = mf.querySelector('button'), v = mf.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Проверьте email: похоже, в адресе ошибка.'; return; }
+      b.disabled = true; m.textContent = 'Отправляем…';
+      api('/api/link/email', { email: v }, s.access_token).then(function () {
+        m.textContent = 'Письмо отправлено на ' + v + '. Откройте его и нажмите «Подтвердить почту».';
+      }).catch(function (x) { b.disabled = false; m.textContent = x.message; });
+    });
   }
 
   // Lesson page ------------------------------------------------------------
@@ -294,6 +338,7 @@
       if (/^https?:\/\/\S+$/.test(t)) { mats.push(t); return; }
       kept.push(ln);
     });
+    if (mats.length) for (var k = kept.length - 1; k >= 0; k--) { if (kept[k].trim()) { kept[k] = kept[k].replace(/:\s*$/, '.'); break; } }
     kept.join('\n').split(/\n{2,}/).forEach(function (chunk) {
       var ls = chunk.split('\n').filter(function (x) { return x.trim(); });
       if (!ls.length) return;
@@ -469,7 +514,7 @@
       box.innerHTML = '<div class="ugrid"><div class="umain" id="umain"></div>' +
         '<aside class="uside" id="uside" aria-label="Уроки курса"></aside></div>' +
         '<div class="ushade" id="ushade" hidden></div>';
-      var bar = document.getElementById('ubar');
+      var bar = document.getElementById('lessontop');
       if (bar) {
         bar.innerHTML = '<a class="uback" href="/kabinet">' + ico('left', 18) + '<span>Кабинет</span></a>' +
           '<div class="ucourse"><b>' + esc(course.title) + '</b><span class="uprog"><i id="uprog" style="background:' + esc(color) + '"></i></span></div>' +
@@ -514,8 +559,8 @@
             e.preventDefault(); drawer(false); show(a.getAttribute('data-l'), true);
           });
         });
-        var on = side.querySelector('.uitem.on');
-        if (on && on.scrollIntoView && window.innerWidth > 960) on.scrollIntoView({ block: 'nearest' });
+        var on = side.querySelector('.uitem.on'), ol = side.querySelector('.ulist');
+        if (on && ol) { var t = on.offsetTop - ol.offsetTop; if (t < ol.scrollTop || t + on.offsetHeight > ol.scrollTop + ol.clientHeight) ol.scrollTop = Math.max(0, t - 80); }
       }
 
       function show(id, push, keep) {
@@ -715,7 +760,7 @@
   function students(c, s, box) {
     Promise.all([
       c.from('enrollments').select('course_id,created_at,source,user_id').order('created_at', { ascending: false }).limit(300),
-      c.from('profiles').select('id,name,email,telegram_username'),
+      c.from('profiles').select('id,name,email,telegram_username,telegram_id'),
       c.from('courses').select('id,title').order('position'),
     ]).then(function (r) {
       var people = {};
@@ -723,61 +768,125 @@
       var courses = r[2].data || [];
       var title = {}; courses.forEach(function (co) { title[co.id] = co.title; });
       box.innerHTML = '<form id="grant" class="card2" style="padding:18px;display:grid;gap:10px;margin-bottom:18px"><strong>Открыть курс вручную</strong>' +
-        '<input class="ainp" name="email" type="email" placeholder="email ученицы" required>' +
+        '<input class="ainp" name="who" placeholder="Почта, @ник в Telegram или Telegram id" required autocomplete="off">' +
         '<select class="ainp" name="course">' + courses.map(function (co) { return '<option value="' + esc(co.id) + '">' + esc(co.title) + '</option>'; }).join('') + '</select>' +
-        '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="notify" checked>Отправить письмо со ссылкой для входа</label>' +
+        '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="notify" checked>Сообщить ученице (в Telegram или на почту) со ссылкой для входа</label>' +
         '<button class="abtn" type="submit">Открыть доступ</button><span id="gmsg" style="font-weight:600"></span></form>' +
-        table(r[0].data || [], [['Ученица', function (x) { var p = people[x.user_id] || {}; return esc(p.name || '') + '<br><small>' + esc(p.email && p.email.indexOf('users.noreply') < 0 ? p.email : (p.telegram_username ? '@' + p.telegram_username : '')) + '</small>'; }],
+        '<details class="card2" style="padding:16px 18px;margin-bottom:18px"><summary style="cursor:pointer;font-weight:700">Объединить два аккаунта одной ученицы</summary>' +
+        '<p style="margin:10px 0;color:#5A4756;font-size:14px">Если ученица заходила и через Telegram, и через почту, у неё два кабинета. Укажите оба, курсы и прогресс соберутся в одном.</p>' +
+        '<form id="merge" style="display:grid;gap:10px"><input class="ainp" name="a" placeholder="Почта ученицы" required autocomplete="off"><input class="ainp" name="b" placeholder="@ник в Telegram или Telegram id" required autocomplete="off">' +
+        '<button class="abtn" type="submit">Объединить</button><span id="mmsg" style="font-weight:600"></span></form></details>' +
+        table(r[0].data || [], [['Ученица', function (x) { var p = people[x.user_id] || {}; var ct = [p.email && p.email.indexOf('users.noreply') < 0 ? p.email : '', p.telegram_username ? '@' + p.telegram_username : (p.telegram_id ? 'Telegram' : '')].filter(Boolean).join(' · '); return '<b>' + esc(p.name || '—') + '</b><br><small>' + esc(ct) + '</small>'; }],
           ['Курс', function (x) { return esc(title[x.course_id] || x.course_id); }], ['С', function (x) { return when(x.created_at); }]]);
       document.getElementById('grant').addEventListener('submit', function (e) {
         e.preventDefault();
         var f = e.target, msg = document.getElementById('gmsg');
         msg.textContent = 'Открываем…';
-        api('/api/admin/grant', { email: f.email.value, course: f.course.value, notify: f.notify.checked }, s.access_token)
-          .then(function () { msg.textContent = 'Готово, доступ открыт.'; students(c, s, box); })
+        api('/api/admin/grant', { who: f.who.value, course: f.course.value, notify: f.notify.checked }, s.access_token)
+          .then(function (r) {
+            students(c, s, box);
+            setTimeout(function () { var m = document.getElementById('gmsg'); if (m) m.textContent = 'Готово: доступ открыт' + (r.name ? ' для ' + r.name : '') + (r.sent === 'telegram' ? ', сообщение ушло в Telegram.' : r.sent === 'email' ? ', письмо отправлено.' : '.'); }, 400);
+          })
+          .catch(function (x) { msg.textContent = x.message; });
+      });
+      document.getElementById('merge').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target, msg = document.getElementById('mmsg');
+        if (!window.confirm('Объединить аккаунты? Второй аккаунт будет удалён, его курсы перейдут в первый.')) return;
+        msg.textContent = 'Объединяем…';
+        api('/api/admin/merge', { a: f.a.value, b: f.b.value }, s.access_token)
+          .then(function (r) { msg.textContent = 'Готово, всё в одном кабинете' + (r.kept ? ' (' + r.kept + ')' : '') + '.'; setTimeout(function () { students(c, s, box); }, 1200); })
           .catch(function (x) { msg.textContent = x.message; });
       });
     });
   }
 
   function lessonsAdmin(c, s, box) {
-    c.from('courses').select('id,title').order('position').then(function (r) {
+    c.from('courses').select('id,title,color').order('position').then(function (r) {
       var courses = r.data || [];
-      box.innerHTML = '<select id="acourse" class="ainp" style="margin-bottom:14px">' + courses.map(function (co) { return '<option value="' + esc(co.id) + '">' + esc(co.title) + '</option>'; }).join('') + '</select><div id="alist"></div>';
+      var saved = ''; try { saved = sessionStorage.getItem('tt_acourse') || ''; } catch (e) {}
+      box.innerHTML = '<div class="ahead"><select id="acourse" class="ainp" style="max-width:420px">' + courses.map(function (co) { return '<option value="' + esc(co.id) + '"' + (co.id === saved ? ' selected' : '') + '>' + esc(co.title) + '</option>'; }).join('') + '</select>' +
+        '<a id="aprev" class="alink" target="_blank" rel="noopener">Открыть как ученица ↗</a></div>' +
+        '<p class="ahelp">Нажмите на урок, чтобы изменить. Видео: ссылка YouTube или Vimeo. Файлы (PDF) вставьте ссылкой отдельной строкой в текст, они станут красивой карточкой «Материалы».</p><div id="alist"></div>';
       var sel = document.getElementById('acourse');
-      function load() {
+      var hasExtra = true;
+      function load(openId) {
+        try { sessionStorage.setItem('tt_acourse', sel.value); } catch (e) {}
+        document.getElementById('aprev').href = '/urok?c=' + encodeURIComponent(sel.value);
         c.from('lessons').select('*').eq('course_id', sel.value).order('position').then(function (lr) {
           var ls = lr.data || [];
+          if (ls[0]) hasExtra = 'duration' in ls[0];
           var list = document.getElementById('alist');
-          list.innerHTML = ls.map(function (l) { return form(l); }).join('') + form({ course_id: sel.value, position: ls.length + 1 }, true);
-          list.querySelectorAll('form').forEach(function (f) {
-            f.addEventListener('submit', function (e) {
-              e.preventDefault();
-              var row = { course_id: sel.value, position: Number(f.position.value) || 0, title: f.title.value.trim(), video_url: f.video.value.trim() || null, audio_url: f.audio.value.trim() || null, body: f.body.value, is_free: f.free.checked };
-              if (!row.title) return;
-              var q = f.getAttribute('data-id') ? c.from('lessons').update(row).eq('id', f.getAttribute('data-id')) : c.from('lessons').insert(row);
-              q.then(function (res) { if (res.error) alertMsg(f, res.error.message); else load(); });
-            });
-            var del = f.querySelector('[data-del]');
-            if (del) del.addEventListener('click', function () {
-              if (!window.confirm('Удалить урок?')) return;
-              c.from('lessons').delete().eq('id', f.getAttribute('data-id')).then(load);
+          list.innerHTML = (ls.length ? '<ol class="alist">' + ls.map(function (l, i) { return row(l, i, ls.length); }).join('') + '</ol>' : '<p class="ahelp">В этом курсе пока нет уроков.</p>') +
+            '<details class="card2 aedit anew"' + (ls.length ? '' : ' open') + '><summary><span class="aplus">+</span>Добавить урок</summary>' + form({ course_id: sel.value, position: ls.length ? Number(ls[ls.length - 1].position) + 1 : 1 }, true) + '</details>';
+          list.querySelectorAll('form').forEach(function (f) { wire(f, ls); });
+          list.querySelectorAll('[data-move]').forEach(function (b) {
+            b.addEventListener('click', function (e) {
+              e.preventDefault(); e.stopPropagation();
+              var i = Number(b.getAttribute('data-i')), j = i + Number(b.getAttribute('data-move'));
+              if (!ls[j]) return;
+              var a = ls[i], z = ls[j], pa = a.position, pz = z.position;
+              if (pa === pz) { pa = i; pz = j; }
+              Promise.all([c.from('lessons').update({ position: pz }).eq('id', a.id), c.from('lessons').update({ position: pa }).eq('id', z.id)]).then(function () { load(); });
             });
           });
+          if (openId) { var d = list.querySelector('[data-row="' + openId + '"]'); if (d) d.open = true; }
         });
       }
-      function alertMsg(f, t) { var m = f.querySelector('.amsg'); if (m) m.textContent = t; }
-      function form(l, isNew) {
-        return '<form class="card2" data-id="' + (l.id || '') + '" style="padding:16px;display:grid;gap:8px;margin-bottom:12px">' +
-          '<strong>' + (isNew ? 'Новый урок' : 'Урок ' + esc(l.position)) + '</strong>' +
-          '<div style="display:grid;grid-template-columns:80px 1fr;gap:8px"><input class="ainp" name="position" type="number" value="' + esc(l.position) + '" aria-label="Порядок"><input class="ainp" name="title" placeholder="Название урока" value="' + esc(l.title || '') + '"></div>' +
-          '<input class="ainp" name="video" placeholder="Ссылка на видео (YouTube, Vimeo или файл)" value="' + esc(l.video_url || '') + '">' +
-          '<input class="ainp" name="audio" placeholder="Ссылка на аудио (необязательно)" value="' + esc(l.audio_url || '') + '">' +
-          '<textarea class="ainp" name="body" rows="4" placeholder="Текст урока">' + esc(l.body || '') + '</textarea>' +
-          '<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" name="free"' + (l.is_free ? ' checked' : '') + '>Бесплатный (виден всем)</label>' +
-          '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="abtn" type="submit">' + (isNew ? 'Добавить' : 'Сохранить') + '</button>' + (isNew ? '' : '<button type="button" data-del style="font:inherit;background:none;border:none;color:#B3261E;font-weight:600;cursor:pointer">Удалить</button>') + '<span class="amsg" style="color:#B3261E"></span></div></form>';
+      function kind(l) { return l.video_url ? '🎬 Видео' : l.audio_url ? '🎧 Аудио' : /https?:\/\/\S+\.(pdf|docx?)/i.test(l.body || '') ? '📄 Материалы' : '📝 Текст'; }
+      function row(l, i, n) {
+        return '<li><details class="card2 aedit" data-row="' + l.id + '"><summary>' +
+          '<span class="anum">' + (i + 1) + '</span><span class="aname"><b>' + esc(l.title) + '</b><small>' + kind(l) + (l.duration ? ' · ' + esc(l.duration) : '') + (l.is_free ? ' · <em>бесплатный</em>' : '') + '</small></span>' +
+          '<span class="amove"><button type="button" data-move="-1" data-i="' + i + '" aria-label="Выше"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-move="1" data-i="' + i + '" aria-label="Ниже"' + (i < n - 1 ? '' : ' disabled') + '>↓</button></span></summary>' +
+          form(l, false) + '</details></li>';
       }
-      sel.addEventListener('change', load);
+      function form(l, isNew) {
+        return '<form data-id="' + (l.id || '') + '" class="aform">' +
+          '<label>Название<input class="ainp" name="title" required placeholder="Например: 1-й эфир. Начало" value="' + esc(l.title || '') + '"></label>' +
+          (hasExtra ? '<label>Коротко о чём урок <small>(необязательно)</small><input class="ainp" name="summary" placeholder="Одна-две фразы под заголовком" value="' + esc(l.summary || '') + '"></label>' : '') +
+          '<div class="a2"><label>Видео<input class="ainp" name="video" inputmode="url" placeholder="https://youtu.be/…" value="' + esc(l.video_url || '') + '"><small class="avid"></small></label>' +
+          '<label>Аудио <small>(mp3, необязательно)</small><input class="ainp" name="audio" inputmode="url" placeholder="https://…/meditaciya.mp3" value="' + esc(l.audio_url || '') + '"></label></div>' +
+          '<div class="a2">' + (hasExtra ? '<label>Длительность <small>(необязательно)</small><input class="ainp" name="duration" placeholder="1 ч 20 мин" value="' + esc(l.duration || '') + '"></label>' : '') +
+          '<label>Порядок<input class="ainp" name="position" type="number" value="' + esc(l.position) + '"></label></div>' +
+          '<label>Текст урока <small>Пустая строка = новый абзац, «- » в начале строки = список, **так** = жирный</small><textarea class="ainp" name="body" rows="6" placeholder="Задание, пояснения, ссылки на материалы">' + esc(l.body || '') + '</textarea></label>' +
+          '<label class="acheck"><input type="checkbox" name="free"' + (l.is_free ? ' checked' : '') + '>Бесплатный урок: видят все, даже без покупки</label>' +
+          '<div class="arow"><button class="abtn" type="submit">' + (isNew ? 'Добавить урок' : 'Сохранить') + '</button>' +
+          (isNew ? '' : '<a class="alink" target="_blank" rel="noopener" href="/urok?c=' + encodeURIComponent(l.course_id) + '&l=' + l.id + '">Посмотреть ↗</a><button type="button" data-del class="adel">Удалить</button>') +
+          '<span class="amsg"></span></div></form>';
+      }
+      function vidNote(f) {
+        var v = f.video.value.trim(), n = f.querySelector('.avid');
+        if (!n) return;
+        n.textContent = !v ? '' : /(youtu\.be\/|youtube\.com)/.test(v) ? (/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)[\w-]{11}/.test(v) ? '✓ YouTube' : 'Похоже, ссылка YouTube неполная') : /vimeo\.com\/(video\/)?\d+/.test(v) ? '✓ Vimeo' : /^https?:\/\//.test(v) ? 'Видеофайл' : 'Ссылка должна начинаться с https://';
+      }
+      function wire(f, ls) {
+        vidNote(f);
+        f.video.addEventListener('input', function () { vidNote(f); });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var m = f.querySelector('.amsg'), b = f.querySelector('button[type=submit]');
+          var url = function (v) { v = v.trim(); return v ? v : null; };
+          var row = { course_id: sel.value, position: Number(f.position.value) || 0, title: f.title.value.trim(), video_url: url(f.video.value), audio_url: url(f.audio.value), body: f.body.value.trim() || null, is_free: f.free.checked };
+          if (f.summary) row.summary = f.summary.value.trim() || null;
+          if (f.duration) row.duration = f.duration.value.trim() || null;
+          if (!row.title) { m.textContent = 'Укажите название.'; return; }
+          if ((row.video_url && !/^https?:\/\//.test(row.video_url)) || (row.audio_url && !/^https?:\/\//.test(row.audio_url))) { m.textContent = 'Ссылки должны начинаться с https://'; return; }
+          b.disabled = true; m.style.color = '#6E5A69'; m.textContent = 'Сохраняем…';
+          var id = f.getAttribute('data-id');
+          var q = id ? c.from('lessons').update(row).eq('id', id).select('id') : c.from('lessons').insert(row).select('id');
+          q.then(function (res) {
+            b.disabled = false;
+            if (res.error) { m.style.color = '#B3261E'; m.textContent = res.error.message; return; }
+            load((res.data && res.data[0] && res.data[0].id) || id);
+          });
+        });
+        var del = f.querySelector('[data-del]');
+        if (del) del.addEventListener('click', function () {
+          if (!window.confirm('Удалить урок «' + f.title.value + '»? Отметки учениц о нём тоже удалятся.')) return;
+          c.from('lessons').delete().eq('id', f.getAttribute('data-id')).then(function () { load(); });
+        });
+      }
+      sel.addEventListener('change', function () { load(); });
       load();
     });
   }

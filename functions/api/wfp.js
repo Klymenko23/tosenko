@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
   if (order.status === 'paid') return answer(env, b.orderReference);
 
   const email = (b.email || order.email || '').toLowerCase();
-  const userId = await ensureUser(env, { email, name: order.name });
+  const userId = order.user_id || await ensureUser(env, { email, name: order.name });
   await d.update('orders', `id=eq.${encodeURIComponent(order.id)}`, { status: 'paid', paid_at: new Date().toISOString(), user_id: userId, raw: { ...(order.raw || {}), wfp: b } });
 
   const products = (order.raw && order.raw.products) || [order.product_id];

@@ -1,4 +1,4 @@
-import { json, bad, readJson, clean, isEmail, db, siteUrl, notifyAdmin, esc } from '../../lib/core.js';
+import { json, bad, readJson, clean, isEmail, db, siteUrl, notifyAdmin, esc, caller } from '../../lib/core.js';
 import { hmacMd5 } from '../../lib/md5.js';
 
 // Builds a signed WayForPay payment for a product and stores a pending order.
@@ -10,6 +10,9 @@ export async function onRequestPost({ request, env }) {
   if (!name) return bad('Укажите имя.');
   if (!isEmail(email)) return bad('Проверьте email.');
   const d = db(env);
+  // A signed-in student gets the course in the same cabinet, even if she types another email.
+  const me = await caller(env, request).catch(() => null);
+  const userId = me ? me.user.id : null;
   const ids = [clean(b.product, 40)];
   if (b.bump) ids.push('bump');
   const rows = await d.select('products', `select=*&id=in.(${ids.map(encodeURIComponent).join(',')})&active=eq.true`);
@@ -23,7 +26,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.WFP_MERCHANT || !env.WFP_SECRET) {
     // Until online payment is connected: save the request and hand the buyer to Tatyana in Telegram.
     const id = `TT-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-    await d.insert('orders', [{ id, product_id: ids[0], email, name, phone, amount, currency, status: 'pending',
+    await d.insert('orders', [{ id, product_id: ids[0], user_id: userId, email, name, phone, amount, currency, status: 'pending',
       source: clean(b.source, 20) || 'direct', raw: { products: list.map((i) => i.id), manual: true } }]).catch(() => {});
     await notifyAdmin(env, `🛒 <b>Хотят купить</b>\n${esc(list.map((i) => i.title).join(', '))} · ${amount} ${currency}\n${esc(name)}\n${esc(email)}${phone ? `\n${esc(phone)}` : ''}`);
     const text = encodeURIComponent(`Здравствуйте! Хочу купить: ${list.map((i) => i.title).join(', ')}. Меня зовут ${name}.`);
@@ -55,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   fields.merchantSignature = hmacMd5(env.WFP_SECRET, signString);
 
   await d.insert('orders', [{
-    id: orderReference, product_id: ids[0], email, name, phone, amount, currency, status: 'pending',
+    id: orderReference, product_id: ids[0], user_id: userId, email, name, phone, amount, currency, status: 'pending',
     source: clean(b.source, 20) || 'direct', raw: { products: list.map((i) => i.id) },
   }]);
 

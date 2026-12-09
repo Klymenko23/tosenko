@@ -1,4 +1,4 @@
-import { json, esc, db, ensureUser, loginLink, tg, notifyAdmin, siteUrl } from '../../lib/core.js';
+import { json, esc, db, ensureUser, loginLink, tg, notifyAdmin, siteUrl, verify, mergeUsers } from '../../lib/core.js';
 
 // Telegram bot: menu with screens, free meditation, login to the cabinet.
 
@@ -102,6 +102,31 @@ async function giveLogin(env, request, chat_id, from) {
   });
 }
 
+// Joins this Telegram to an account opened by email (link from the cabinet profile).
+async function linkTelegram(env, request, chat_id, from, payload) {
+  const m = payload.match(/^link_([0-9a-f]{32})([0-9a-z]{7})([0-9a-f]{16})$/);
+  const fail = (t) => tg(env, 'sendMessage', { chat_id, text: t });
+  if (!m) return fail('😔 Ссылка для привязки неверная. Откройте её заново из профиля в кабинете.');
+  const [, id, exp, sig] = m;
+  if (parseInt(exp, 36) < Date.now() / 1000 || !(await verify(env, ['tg', id, exp], sig, 16))) {
+    return fail('⏳ Ссылка устарела. Нажмите «Привязать Telegram» в профиле ещё раз.');
+  }
+  const uid = id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+  const d = db(env);
+  const [me] = await d.select('profiles', `select=id,telegram_id&id=eq.${uid}`);
+  if (!me) return fail('😔 Аккаунт не найден. Войдите в кабинет и попробуйте ещё раз.');
+  if (me.telegram_id && Number(me.telegram_id) !== from.id) return fail('К этому кабинету уже привязан другой Telegram. Напишите Татьяне, поможем.');
+  const [other] = await d.select('profiles', `select=id&telegram_id=eq.${from.id}`);
+  if (other && other.id !== uid) await mergeUsers(env, uid, other.id);
+  await d.update('profiles', `id=eq.${uid}`, { telegram_id: from.id, telegram_username: from.username || null });
+  const link = await loginLink(env, request, uid);
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: '✅ <b>Telegram привязан к кабинету</b>\n\nТеперь можно входить в один клик через бота, а все курсы собраны в одном месте.',
+    reply_markup: { inline_keyboard: [[{ text: '👤 Открыть кабинет', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
+  });
+}
+
 export async function onRequestPost({ request, env }) {
   if (env.TG_WEBHOOK_SECRET && request.headers.get('x-telegram-bot-api-secret-token') !== env.TG_WEBHOOK_SECRET) {
     return new Response('forbidden', { status: 403 });
@@ -129,7 +154,8 @@ export async function onRequestPost({ request, env }) {
     const [cmd, arg = ''] = text.split(/\s+/);
     const payload = cmd === '/start' ? arg : '';
 
-    if (payload.startsWith('login') || cmd === '/login') await giveLogin(env, request, chat_id, from);
+    if (payload.startsWith('link_')) await linkTelegram(env, request, chat_id, from, payload);
+    else if (payload.startsWith('login') || cmd === '/login') await giveLogin(env, request, chat_id, from);
     else if (payload.startsWith('gift') || cmd === '/gift') await giveGift(env, site, chat_id, from, payload.split('_')[1] || 'site');
     else if (cmd === '/courses') await show(env, chat_id, S.courses);
     else if (cmd === '/sessions') await show(env, chat_id, S.sessions);
