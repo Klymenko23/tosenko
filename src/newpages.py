@@ -345,7 +345,7 @@ page("dyakuyu", "Дякуємо за покупку — Тетяна Тосен�
 # ---------------- pro-mene
 body = f'''<section class="w two" style="padding-top: 32px; padding-bottom: 96px">
 <div style="display: flex; flex-direction: column; gap: 22px">
-<span class="rise" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600">{star(14, "#D62F73")}Майстер-практик ThetaHealing®</span>
+<span class="rise" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600">{star(14, "#D62F73")}Кундалини-йога и тета-хилинг</span>
 <h1 class="rise d1" {H1}>Тетяна Тосенко</h1>
 <p class="rise d2" style="margin: 0; font-size: 20px; color: #2A1626; max-width: 30em">{ABOUT1}</p>
 <p class="rise d2" style="margin: 0; font-size: 17px; color: #5A4756; max-width: 30em">{ABOUT2}</p>

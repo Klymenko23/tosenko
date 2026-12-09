@@ -239,7 +239,7 @@ def add_bar(html):
     head = html[i:j]
     k = head.rfind('</div>')
     if k < 0: return html
-    head = head[:k] + BURGER + head[k:]
+    head = head[:k] + '<!--LANG-->' + BURGER + head[k:]
     html = html[:i] + BAR_TOP + head + '</header>\n' + MMENU + html[j+len('</header>'):]
     html = html.replace('</head>', BAR_CSS + '</head>', 1)
     html = html.replace('</body>', BAR_JS + '</body>', 1)
@@ -287,10 +287,38 @@ def to_ru(h):
         out.append(p)
     h = "".join(out)
     return h.replace('lang="uk"', 'lang="ru"').replace('uk_UA', 'ru_RU')
+UK = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk.json")))
+APP_PAGES = {"kabinet.html", "reyestratsiia.html", "checkout.html", "dyakuyu.html", "urok.html", "admin.html", "meditatsiya.html", "oferta.html"}
+LANG_CSS = "<style>.lng{display:inline-flex;align-items:center;gap:2px;background:#F6F1EE;border-radius:999px;padding:3px;margin-right:8px;font-size:13px;font-weight:800;line-height:1}.lng a,.lng span{padding:8px 10px;border-radius:999px;text-decoration:none;min-width:22px;text-align:center}.lng span{background:#2A1626;color:#FFFFFF}.lng a{color:#6E5A69}</style>"
+def lang_switch(fn, ua):
+    if ua: return '<nav class="lng" aria-label="Мова"><a href="../' + fn + '" hreflang="ru" lang="ru">RU</a><span aria-current="true">UA</span></nav>'
+    return '<nav class="lng" aria-label="Язык"><span aria-current="true">RU</span><a href="ua/' + fn + '" hreflang="uk" lang="uk">UA</a></nav>'
+def to_uk(h):
+    parts = _re.split(r'(<script[^>]*>.*?</script>|<style[^>]*>.*?</style>)', h, flags=_re.S)
+    out = []
+    for p in parts:
+        if p.startswith('<script'):
+            p = _re.sub(r"(')((?:[^'\\\n]|\\.)*)'|(\")((?:[^\"\\\n]|\\.)*)\"", lambda m: (m.group(1) + UK.get(m.group(2), m.group(2)) + m.group(1)) if m.group(1) else (m.group(3) + UK.get(m.group(4), m.group(4)) + m.group(3)), p)
+        elif not p.startswith('<style'):
+            p = _re.sub(r'>([^<>]+)<', lambda m: (">" + m.group(1).replace(m.group(1).strip(), UK[m.group(1).strip()], 1) + "<") if m.group(1).strip() in UK else m.group(0), p)
+            p = _re.sub(r'(alt|aria-label|placeholder|title|content|data-label|data-name|value)="([^"]*)"', lambda m: m.group(1) + '="' + UK.get(m.group(2), m.group(2)) + '"', p)
+        out.append(p)
+    h = "".join(out)
+    h = _re.sub(r'(src|href|content)="(img/|assets/|f/)', r'\1="../\2', h)
+    h = _re.sub(r'href="((?:' + "|".join(_re.escape(x) for x in APP_PAGES) + r')[^"]*)"', r'href="../\1"', h)
+    h = h.replace('href="../oferta.html"', 'href="../oferta.html#uk"')
+    return h
+os.makedirs(OUT + "ua", exist_ok=True)
 for fn in os.listdir(OUT):
     if fn.endswith(".html"):
         t = open(OUT + fn).read()
-        open(OUT + fn, "w").write(to_ru(t))
+        if fn not in APP_PAGES:
+            u = to_uk(t).replace("<!--LANG-->", lang_switch(fn, True)).replace("</head>", LANG_CSS + '<link rel="alternate" hreflang="ru" href="../' + fn + '">' + "</head>", 1)
+            open(OUT + "ua/" + fn, "w").write(u)
+        r = to_ru(t).replace("<!--LANG-->", lang_switch(fn, False) if fn not in APP_PAGES else "")
+        if fn not in APP_PAGES:
+            r = r.replace("</head>", LANG_CSS + '<link rel="alternate" hreflang="uk" href="ua/' + fn + '">' + "</head>", 1)
+        open(OUT + fn, "w").write(r)
 os.makedirs(OUT + "assets", exist_ok=True)
 shutil.copy(BASE + "assets/tt.js", OUT + "assets/tt.js")
 print(sorted(os.listdir(OUT)))
