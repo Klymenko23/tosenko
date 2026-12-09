@@ -854,12 +854,12 @@
       function form(l, isNew) {
         return '<form data-id="' + (l.id || '') + '" class="aform">' +
           '<label>Название<input class="ainp" name="title" required placeholder="Например: 1-й эфир. Начало" value="' + esc(l.title || '') + '"></label>' +
-          (hasExtra ? '<label>Коротко о чём урок <small>(необязательно)</small><input class="ainp" name="summary" placeholder="Одна-две фразы под заголовком" value="' + esc(l.summary || '') + '"></label>' : '') +
+          (hasExtra ? '<label><span>Коротко о чём урок <small>(необязательно)</small></span><input class="ainp" name="summary" placeholder="Одна-две фразы под заголовком" value="' + esc(l.summary || '') + '"></label>' : '') +
           '<div class="a2"><label>Видео<input class="ainp" name="video" inputmode="url" placeholder="https://youtu.be/…" value="' + esc(l.video_url || '') + '"><small class="avid"></small></label>' +
-          '<label>Аудио <small>(mp3, необязательно)</small><input class="ainp" name="audio" inputmode="url" placeholder="https://…/meditaciya.mp3" value="' + esc(l.audio_url || '') + '"></label></div>' +
-          '<div class="a2">' + (hasExtra ? '<label>Длительность <small>(необязательно)</small><input class="ainp" name="duration" placeholder="1 ч 20 мин" value="' + esc(l.duration || '') + '"></label>' : '') +
+          '<label><span>Аудио <small>(mp3, необязательно)</small></span><input class="ainp" name="audio" inputmode="url" placeholder="https://…/meditaciya.mp3" value="' + esc(l.audio_url || '') + '"></label></div>' +
+          '<div class="a2">' + (hasExtra ? '<label><span>Длительность <small>(необязательно)</small></span><input class="ainp" name="duration" placeholder="1 ч 20 мин" value="' + esc(l.duration || '') + '"></label>' : '') +
           '<label>Порядок<input class="ainp" name="position" type="number" value="' + esc(l.position) + '"></label></div>' +
-          '<label>Текст урока <small>Пустая строка = новый абзац, «- » в начале строки = список, **так** = жирный</small><textarea class="ainp" name="body" rows="6" placeholder="Задание, пояснения, ссылки на материалы">' + esc(l.body || '') + '</textarea></label>' +
+          '<label><span>Текст урока <small>Пустая строка = новый абзац, «- » в начале строки = список, **так** = жирный</small></span><textarea class="ainp" name="body" rows="6" placeholder="Задание, пояснения, ссылки на материалы">' + esc(l.body || '') + '</textarea></label>' +
           '<label class="acheck"><input type="checkbox" name="free"' + (l.is_free ? ' checked' : '') + '>Бесплатный урок: видят все, даже без покупки</label>' +
           '<div class="arow"><button class="abtn" type="submit">' + (isNew ? 'Добавить урок' : 'Сохранить') + '</button>' +
           (isNew ? '' : '<a class="alink" target="_blank" rel="noopener" href="/urok?c=' + encodeURIComponent(l.course_id) + '&l=' + l.id + '">Посмотреть ↗</a><button type="button" data-del class="adel">Удалить</button>') +

@@ -836,7 +836,7 @@ body[data-page=admin] .tabs2 button{flex:none;white-space:nowrap}
 .amove{display:flex;gap:4px}.amove button{font:inherit;width:34px;height:34px;border-radius:10px;border:1px solid rgba(42,22,38,.12);background:#FFFFFF;cursor:pointer}.amove button:disabled{opacity:.3;cursor:default}
 .anew>summary{font-weight:700;color:#6A3FD0}.aplus{width:32px;height:32px;border-radius:50%;background:#6A3FD0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:20px}
 .aform{display:grid;gap:12px;padding:16px}
-.aform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}.aform label small{font-weight:500;color:#6E5A69}
+.aform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}.aform label small{font-weight:500;color:#6E5A69}.aform label>span small{margin-left:4px}
 .aform .acheck{flex-direction:row;align-items:center;gap:8px;font-weight:600}
 .a2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .avid{font-weight:600!important;color:#2F7A4B!important}
