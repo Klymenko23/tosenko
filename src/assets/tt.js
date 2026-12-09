@@ -80,6 +80,7 @@
     pay: function (d) {
       d.source = source;
       return api('/api/pay', d).then(function (r) {
+        if (r.redirect) { location.href = r.redirect; return; }
         var f = document.createElement('form');
         f.method = 'POST'; f.action = r.action; f.acceptCharset = 'utf-8'; f.style.display = 'none';
         Object.keys(r.fields).forEach(function (k) {

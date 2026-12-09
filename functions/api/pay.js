@@ -1,4 +1,4 @@
-import { json, bad, readJson, clean, isEmail, db, siteUrl } from '../../lib/core.js';
+import { json, bad, readJson, clean, isEmail, db, siteUrl, notifyAdmin, esc } from '../../lib/core.js';
 import { hmacMd5 } from '../../lib/md5.js';
 
 // Builds a signed WayForPay payment for a product and stores a pending order.
@@ -9,8 +9,6 @@ export async function onRequestPost({ request, env }) {
   const phone = clean(b.phone, 40);
   if (!name) return bad('Укажите имя.');
   if (!isEmail(email)) return bad('Проверьте email.');
-  if (!env.WFP_MERCHANT || !env.WFP_SECRET) return bad('Оплата ещё не подключена.', 503);
-
   const d = db(env);
   const ids = [clean(b.product, 40)];
   if (b.bump) ids.push('bump');
@@ -22,6 +20,15 @@ export async function onRequestPost({ request, env }) {
   const amount = list.reduce((s, i) => s + Number(i.amount), 0);
 
   const site = siteUrl(env, request);
+  if (!env.WFP_MERCHANT || !env.WFP_SECRET) {
+    // Until online payment is connected: save the request and hand the buyer to Tatyana in Telegram.
+    const id = `TT-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    await d.insert('orders', [{ id, product_id: ids[0], email, name, phone, amount, currency, status: 'pending',
+      source: clean(b.source, 20) || 'direct', raw: { products: list.map((i) => i.id), manual: true } }]).catch(() => {});
+    await notifyAdmin(env, `🛒 <b>Хотят купить</b>\n${esc(list.map((i) => i.title).join(', '))} · ${amount} ${currency}\n${esc(name)}\n${esc(email)}${phone ? `\n${esc(phone)}` : ''}`);
+    const text = encodeURIComponent(`Здравствуйте! Хочу купить: ${list.map((i) => i.title).join(', ')}. Меня зовут ${name}.`);
+    return json({ ok: true, redirect: `https://t.me/Tatyanatosenko?text=${text}` });
+  }
   const domain = env.WFP_DOMAIN || new URL(site).host;
   const orderReference = `TT-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
   const orderDate = Math.floor(Date.now() / 1000);
