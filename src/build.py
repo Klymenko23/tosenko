@@ -308,6 +308,12 @@ def to_uk(h):
     h = _re.sub(r'href="((?:' + "|".join(_re.escape(x) for x in APP_PAGES) + r')[^"]*)"', r'href="../\1"', h)
     h = h.replace('href="../oferta.html"', 'href="../oferta.html#uk"')
     return h
+ZOOM_CSS = "<style>@media (max-width:640px){body{zoom:.9}}</style>"
+for fn in os.listdir(OUT):
+    if fn.endswith(".html") and fn not in ("index.html", "kabinet.html", "urok.html", "admin.html"):
+        t = open(OUT + fn).read()
+        if "zoom:.9" not in t and "zoom: .9" not in t:
+            open(OUT + fn, "w").write(t.replace("</head>", ZOOM_CSS + "</head>", 1))
 os.makedirs(OUT + "ua", exist_ok=True)
 for fn in os.listdir(OUT):
     if fn.endswith(".html"):
