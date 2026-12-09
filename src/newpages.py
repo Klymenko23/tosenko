@@ -549,7 +549,7 @@ body = f"""<div class="apphead">
 <section class="ksec" id="kmine" hidden><div class="ksh"><h2>Мои курсы</h2></div><div id="kcourses" class="kgrid"></div></section>
 <section class="ksec" id="kmore" hidden><div class="ksh"><h2>Открыть ещё</h2><a href="index.html#branches">Все курсы</a></div><div id="kshop" class="kscroll"></div></section>
 <div class="kmini">
-<a class="kpill kmed" href="podarunok.html" data-tg-gift><span class="ki">🎧</span><span><b>Медитация в подарок</b><small>Слушать в Telegram</small></span></a>
+<a class="kpill kmed" href="meditatsiya.html"><span class="ki">🎧</span><span><b>Медитация в подарок</b><small>Слушать с ускорением и перемоткой</small></span></a>
 <a class="kpill ksess" href="zapys.html"><span class="ki">🔮</span><span><b>Тета-разбор с Татьяной</b><small id="bklist">Записаться на удобное время</small></span></a>
 </div>
 <details class="card2 kprofw"><summary>Настройки входа</summary><section id="profile" class="kprof" hidden><div id="kprof"></div></section></details>
@@ -863,3 +863,81 @@ body = f"""<div class="apphead">
 <main id="abox" class="w" style="padding-top: 24px; padding-bottom: 72px"><p style="color: #6E5A69">Проверяем доступ…</p></main>"""
 page("admin", "Админка — Тетяна Тосенко", "Управление школой.", body, ADM_CSS, "", plain=True, robots='<meta name="robots" content="noindex, nofollow">\n')
 print("ok")
+
+# ---------- Meditation player
+MED_CSS = """
+.med{max-width:560px;margin:0 auto;padding:8px 20px 72px;display:flex;flex-direction:column;gap:22px}
+.mcard{position:relative;overflow:hidden;border-radius:36px;background:#2A1626;color:#FFFFFF;padding:28px 24px 26px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 80px -40px rgba(42,22,38,.7)}
+.mcard::before{content:'';position:absolute;inset:-30% -30% auto auto;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(214,47,115,.55),rgba(214,47,115,0) 65%);pointer-events:none}
+.mtop{position:relative;display:flex;align-items:center;gap:16px}
+.mphoto{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid rgba(255,255,255,.18);flex:none}
+.mtop h1{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:24px;line-height:1.15}
+.mtop p{margin:6px 0 0;color:#E9DDE6;font-size:15px}
+.mbar{position:relative;display:flex;flex-direction:column;gap:6px}
+.mrange{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;--p:0%}
+.mrange::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#F2B92A var(--p),rgba(255,255,255,.18) var(--p))}
+.mrange::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,255,255,.18)}
+.mrange::-moz-range-progress{height:6px;border-radius:6px;background:#F2B92A}
+.mrange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#FFFFFF;margin-top:-7px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.mrange::-moz-range-thumb{width:20px;height:20px;border:none;border-radius:50%;background:#FFFFFF}
+.mtimes{display:flex;justify-content:space-between;font-size:14px;color:#CDBBC8;font-variant-numeric:tabular-nums}
+.mctl{position:relative;display:flex;align-items:center;justify-content:center;gap:22px}
+.mskip{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#FFFFFF;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mskip svg{width:20px;height:20px;margin-bottom:2px}
+.mplay{width:84px;height:84px;border-radius:50%;border:none;background:#F2B92A;color:#2A1626;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px -14px rgba(242,185,42,.8);transition:transform .15s}
+.mplay:active{transform:scale(.94)}
+.mplay svg{width:34px;height:34px}
+.mspeed{position:relative;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.mspeed button{font:inherit;font-weight:700;font-size:14px;min-width:54px;min-height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E9DDE6;cursor:pointer}
+.mspeed button[aria-pressed=true]{background:#FFFFFF;color:#2A1626;border-color:#FFFFFF}
+.mcard button:focus-visible,.mrange:focus-visible{outline:3px solid #F2B92A;outline-offset:3px}
+.mtip{margin:0;color:#5A4756;font-size:16px;line-height:1.55;text-align:center}
+.mnext{background:#FFFFFF;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.mnext strong{font-family:Unbounded,sans-serif;font-weight:500;font-size:19px}
+.mnext a{text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;background:#2A1626;color:#FFFFFF;min-height:50px;box-sizing:border-box;display:inline-flex;align-items:center}
+"""
+MED_JS = """
+(function () {
+  var a = document.getElementById('maudio'), play = document.getElementById('mplay'), r = document.getElementById('mrange');
+  var cur = document.getElementById('mcur'), dur = document.getElementById('mdur'), KEY = 'tt_med_pos';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  function t(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function paint() {
+    var d = a.duration || 0, p = d ? a.currentTime / d * 100 : 0;
+    r.value = p; r.style.setProperty('--p', p + '%'); cur.textContent = t(a.currentTime); if (d) dur.textContent = t(d);
+  }
+  function state() { var on = !a.paused; play.innerHTML = on ? ICON_PAUSE : ICON_PLAY; play.setAttribute('aria-label', on ? 'Пауза' : 'Слушать'); }
+  play.addEventListener('click', function () { if (a.paused) a.play(); else a.pause(); });
+  a.addEventListener('play', state); a.addEventListener('pause', state);
+  a.addEventListener('timeupdate', function () { paint(); try { if (a.currentTime > 5 && a.currentTime < a.duration - 5) localStorage.setItem(KEY, a.currentTime); } catch (e) {} });
+  a.addEventListener('ended', function () { try { localStorage.removeItem(KEY); } catch (e) {} });
+  a.addEventListener('loadedmetadata', function () { try { var p = +localStorage.getItem(KEY); if (p > 0 && p < a.duration) a.currentTime = p; } catch (e) {} paint(); });
+  r.addEventListener('input', function () { if (a.duration) a.currentTime = r.value / 100 * a.duration; paint(); });
+  document.querySelectorAll('[data-skip]').forEach(function (b) { b.addEventListener('click', function () { a.currentTime = Math.min(Math.max(0, a.currentTime + +b.dataset.skip), a.duration || 0); paint(); }); });
+  var sp = document.querySelectorAll('[data-rate]');
+  function rate(v) { a.playbackRate = v; sp.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.rate === v ? 'true' : 'false'); }); try { localStorage.setItem('tt_med_rate', v); } catch (e) {} }
+  sp.forEach(function (b) { b.addEventListener('click', function () { rate(+b.dataset.rate); }); });
+  try { var sr = +localStorage.getItem('tt_med_rate'); if (sr) rate(sr); } catch (e) {}
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Медитация «Активация любви»', artist: 'Татьяна Тосенко', artwork: [{ src: 'img/namaste.jpg', sizes: '512x512', type: 'image/jpeg' }] });
+    navigator.mediaSession.setActionHandler('seekbackward', function () { a.currentTime = Math.max(0, a.currentTime - 15); });
+    navigator.mediaSession.setActionHandler('seekforward', function () { a.currentTime = Math.min(a.duration, a.currentTime + 15); });
+  }
+  state(); paint();
+})();
+"""
+BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'
+FWD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>'
+body = f'''<main class="med">
+<section class="mcard" aria-label="Плеер медитации">
+<div class="mtop"><img class="mphoto" src="img/namaste.jpg" alt=""><div><h1>Активация любви</h1><p>Медитация для девушек · 11 минут</p></div></div>
+<audio id="maudio" src="f/aktivatsiya-lyubvi.mp3" preload="metadata"></audio>
+<div class="mbar"><input id="mrange" class="mrange" type="range" min="0" max="100" step="0.1" value="0" aria-label="Перемотка"><div class="mtimes"><span id="mcur">0:00</span><span id="mdur">10:46</span></div></div>
+<div class="mctl"><button type="button" class="mskip" data-skip="-15" aria-label="Назад на 15 секунд">{BACK}15</button><button type="button" class="mplay" id="mplay" aria-label="Слушать"></button><button type="button" class="mskip" data-skip="15" aria-label="Вперёд на 15 секунд">{FWD}15</button></div>
+<div class="mspeed" role="group" aria-label="Скорость">{"".join(f'<button type="button" data-rate="{v}" aria-pressed="{"true" if v == 1 else "false"}">{str(v).replace(".", ",")}×</button>' for v in (0.75, 1, 1.25, 1.5, 2))}</div>
+</section>
+<p class="mtip">Слушайте в тишине, когда никто не отвлекает. Лучше в наушниках. Если остановитесь, плеер запомнит место.</p>
+<div class="mnext"><strong>Хотите идти глубже?</strong><span style="color: #5A4756">Курсы и личные тета-разборы с Татьяной</span><a href="index.html#branches">Смотреть курсы</a></div>
+</main>'''
+page("meditatsiya", "Медитация «Активация любви» — Татьяна Тосенко", "Бесплатная медитация Татьяны Тосенко для девушек.", body, MED_CSS, MED_JS, robots='<meta name="robots" content="noindex">\n')

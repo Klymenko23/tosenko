@@ -3,7 +3,6 @@ import { json, esc, db, ensureUser, loginLink, tg, notifyAdmin, siteUrl, verify,
 // Telegram bot: menu with screens, free meditation, login to the cabinet.
 
 const TANYA = 'https://t.me/Tatyanatosenko';
-const GIFT = 'https://youtu.be/FbkTEA-L3xw';
 const KUNDALINI = 'https://t.me/TatyanaTosenkoobot';
 
 function screens(env, site, name) {
@@ -78,11 +77,9 @@ async function giveGift(env, site, chat_id, from, source) {
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML',
     text: `💜 ${from.first_name ? esc(from.first_name) + ', с' : 'С'}пасибо, что вы здесь!\n\nВаш подарок: <b>медитация «Активация любви»</b> 💗\n\nСлушайте в тишине, когда никто не отвлекает. Лучше в наушниках ✨`,
-    reply_markup: { inline_keyboard: [[{ text: '🎧 Слушать медитацию', url: env.MEDITATION_URL || GIFT }]] },
+    reply_markup: { inline_keyboard: [[{ text: '🎧 Слушать на сайте', url: `${site}/meditatsiya` }]] },
   });
-  if (env.MEDITATION_FILE_ID) {
-    await tg(env, 'sendAudio', { chat_id, audio: env.MEDITATION_FILE_ID, title: 'Медитация «Активация любви»', performer: 'Татьяна Тосенко' });
-  }
+  await tg(env, 'sendAudio', { chat_id, audio: env.MEDITATION_FILE_ID || `${site}/f/aktivatsiya-lyubvi.mp3`, title: 'Медитация «Активация любви»', performer: 'Татьяна Тосенко' });
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML',
     text: '🌱 Когда захотите идти глубже, загляните в курсы Татьяны или запишитесь на личный тета-разбор.',

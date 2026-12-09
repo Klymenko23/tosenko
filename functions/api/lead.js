@@ -1,4 +1,4 @@
-import { json, bad, readJson, clean, isEmail, esc, db, notifyAdmin, sendMail, mailLayout, mailButton } from '../../lib/core.js';
+import { json, bad, readJson, clean, isEmail, esc, db, notifyAdmin, sendMail, mailLayout, mailButton, siteUrl } from '../../lib/core.js';
 
 // Free meditation by email: saves the contact, sends the letter, tells Tatiana.
 export async function onRequestPost({ request, env }) {
@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
     kind: 'gift', name, email, source: clean(b.source, 40) || 'site', utm: b.utm && typeof b.utm === 'object' ? b.utm : null,
   }]);
 
-  const listen = env.MEDITATION_URL || 'https://youtu.be/FbkTEA-L3xw';
+  const listen = env.MEDITATION_URL || `${siteUrl(env, request)}/meditatsiya`;
   await sendMail(env, {
     to: email,
     subject: 'Ваша медитация «Активация любви»',
