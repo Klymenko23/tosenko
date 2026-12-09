@@ -859,12 +859,35 @@
   function bookings(c, s, box) {
     c.from('bookings').select('*').order('created_at', { ascending: false }).limit(200).then(function (r) {
       var rows = r.data || [];
-      var opts = [['new', 'Новая'], ['confirmed', 'Подтверждена'], ['done', 'Проведена'], ['canceled', 'Отменена']];
-      box.innerHTML = table(rows, [['Когда', function (x) { return esc(x.day_label) + ', ' + esc(x.time_label); }], ['Услуга', function (x) { return esc(x.service) + '<br><small>' + esc(x.price) + '</small>'; }],
-        ['Кто', function (x) { return esc(x.name) + '<br><small>' + esc(x.contact) + '</small>' + (x.note ? '<br><small style="color:#6E5A69">' + esc(x.note) + '</small>' : ''); }],
-        ['Статус', function (x) { return '<select data-bk="' + x.id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === x.status ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }]]);
+      var opts = [['new', 'Новая', '#6A3FD0', '#F1ECFD'], ['confirmed', 'Подтверждена', '#2F7A4B', '#E8F5EC'], ['done', 'Проведена', '#5A4756', '#F1EDEF'], ['canceled', 'Отменена', '#B23A48', '#FCEBED']];
+      function st(v) { return opts.filter(function (o) { return o[0] === v; })[0] || opts[0]; }
+      function link(ct) {
+        ct = String(ct || '').trim();
+        if (/^@?[A-Za-z][A-Za-z0-9_]{3,}$/.test(ct)) return 'https://t.me/' + ct.replace('@', '');
+        if (/^\+?[\d\s()-]{7,}$/.test(ct)) return 'tel:' + ct.replace(/[^\d+]/g, '');
+        if (/@.+\./.test(ct)) return 'mailto:' + ct;
+        return '';
+      }
+      var fresh = rows.filter(function (x) { return !x.status || x.status === 'new'; }).length;
+      box.innerHTML = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px"><strong style="font-size:18px">Записи на сессии</strong><span style="color:#6E5A69;font-size:14px">' + (fresh ? 'Новых: ' + fresh : 'Новых нет') + '</span></div>' +
+        (rows.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">' + rows.map(function (x) {
+          var o = st(x.status), href = link(x.contact);
+          return '<article style="background:#FFFFFF;border:1px solid rgba(42,22,38,.08);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px' + (x.status === 'canceled' ? ';opacity:.6' : '') + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-size:18px;font-weight:800;line-height:1.2">' + esc(x.day_label) + '</div><div style="color:#6E5A69;font-size:14px;margin-top:2px">' + esc(x.time_label) + ' по Киеву</div></div>' +
+            '<select data-bk="' + x.id + '" aria-label="Статус" style="font:inherit;font-size:13px;font-weight:700;border:none;border-radius:999px;padding:7px 12px;background:' + o[3] + ';color:' + o[2] + ';cursor:pointer;-webkit-appearance:none;appearance:none">' +
+            opts.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === o[0] ? ' selected' : '') + '>' + p[1] + '</option>'; }).join('') + '</select></div>' +
+            '<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#F7F3F1;border-radius:12px;font-size:15px"><span>' + esc(x.service) + '</span><b style="white-space:nowrap">' + esc(x.price) + '</b></div>' +
+            '<div><div style="font-weight:700">' + esc(x.name) + '</div><div style="font-size:14px;color:#6E5A69;margin-top:2px">' + esc(x.contact) + '</div></div>' +
+            (x.note ? '<div style="font-size:14px;color:#5A4756;border-left:3px solid #CDBDF3;padding:2px 0 2px 10px">' + esc(x.note) + '</div>' : '') +
+            (href ? '<a href="' + href + '" target="_blank" rel="noopener" style="align-self:flex-start;font-weight:700;font-size:14px;color:#FFFFFF;background:#2A1626;border-radius:999px;padding:9px 16px;text-decoration:none">' + (href.indexOf('t.me') > 0 ? 'Написать в Telegram' : href.indexOf('tel:') === 0 ? 'Позвонить' : 'Написать на почту') + '</a>' : '') +
+            '<div style="font-size:12px;color:#9A8A96">Записались ' + when(x.created_at) + '</div></article>';
+        }).join('') + '</div>' : '<p style="color:#6E5A69">Записей пока нет.</p>');
       box.querySelectorAll('[data-bk]').forEach(function (sel) {
-        sel.addEventListener('change', function () { c.from('bookings').update({ status: sel.value }).eq('id', sel.getAttribute('data-bk')).then(function () {}); });
+        sel.addEventListener('change', function () {
+          var o = st(sel.value); sel.style.background = o[3]; sel.style.color = o[2];
+          sel.closest('article').style.opacity = sel.value === 'canceled' ? '.6' : '';
+          c.from('bookings').update({ status: sel.value }).eq('id', sel.getAttribute('data-bk')).then(function () {});
+        });
       });
     });
   }

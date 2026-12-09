@@ -328,3 +328,16 @@ for fn in os.listdir(OUT):
 os.makedirs(OUT + "assets", exist_ok=True)
 shutil.copy(BASE + "assets/tt.js", OUT + "assets/tt.js")
 print(sorted(os.listdir(OUT)))
+
+# версія скриптів, щоб браузер не тримав старі файли
+import hashlib as _h
+for _root, _d, _fs in os.walk(OUT):
+    for _f in _fs:
+        if _f.endswith(".html"):
+            _p = os.path.join(_root, _f); _t = open(_p).read()
+            def _v(m):
+                _a = os.path.join(OUT, "assets", m.group(2))
+                if not os.path.exists(_a): return m.group(0)
+                return m.group(1) + m.group(2) + "?v=" + _h.md5(open(_a, "rb").read()).hexdigest()[:8] + '"'
+            _n = _re.sub(r'((?:\.\./)?assets/)([\w.-]+\.(?:js|css))"', _v, _t)
+            if _n != _t: open(_p, "w").write(_n)
