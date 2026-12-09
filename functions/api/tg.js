@@ -98,7 +98,17 @@ async function giveLogin(env, request, chat_id, from) {
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML',
     text: '🔐 <b>Вход в личный кабинет</b>\n\nНажмите кнопку ниже, и вы сразу окажетесь в кабинете. Ссылка одноразовая и действует час.',
-    reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
+    reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🌐 Ссылка для Chrome или Safari', callback_data: 'loginlink' }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
+  });
+}
+
+// Link as copyable text: Telegram opens buttons in its own browser, this one goes into the usual browser.
+async function giveBrowserLink(env, request, chat_id, from) {
+  const userId = await ensureUser(env, { telegram: from, name: from.first_name });
+  const link = await loginLink(env, request, userId);
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML', disable_web_page_preview: true,
+    text: `🌐 <b>Вход в обычном браузере</b>\n\nНажмите на ссылку ниже, она скопируется. Вставьте её в адресную строку Chrome или Safari.\n\n<code>${link}</code>\n\nСсылка срабатывает один раз и действует час. После входа браузер запомнит вас.`,
   });
 }
 
@@ -147,6 +157,7 @@ export async function onRequestPost({ request, env }) {
       if (S[action]) await show(env, chat_id, S[action], cb.message.message_id);
       else if (action === 'gift') await giveGift(env, site, chat_id, from, 'bot');
       else if (action === 'login') await giveLogin(env, request, chat_id, from);
+      else if (action === 'loginlink') await giveBrowserLink(env, request, chat_id, from);
       return json({ ok: true });
     }
 

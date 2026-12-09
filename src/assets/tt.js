@@ -277,8 +277,30 @@
       '<div class="kitem"><span class="kt">Почта' + (mail ? ' <span class="kok">привязана</span>' : '') + '</span>' +
       (mail ? '<span class="ks">' + esc(mail) + '. На неё приходят чеки и ссылки для входа.</span>'
         : '<span class="ks">Покупали курс с почты? Привяжите её, и курсы с той почты появятся здесь.</span><form class="kform" id="kmail" novalidate><input type="email" name="email" placeholder="ваша@почта" autocomplete="email" required><button class="kbtn" type="submit">Привязать</button></form><span class="kmsg" id="kmailmsg"></span>') + '</div>' +
+      '<div class="kitem" style="grid-column:1/-1"><span class="kt">Войти в другом браузере</span>' +
+      '<span class="ks">Открыли кабинет в Telegram, а хотите и в Chrome, Safari или на компьютере? Получите ссылку и откройте её там. Она срабатывает один раз, потом браузер вас запомнит.</span>' +
+      '<span class="kform"><button type="button" class="kbtn" id="kdev">Получить ссылку</button></span><span id="kdevbox" hidden class="kform"><input id="kdevurl" readonly aria-label="Ссылка для входа"><button type="button" class="kbtn l" id="kdevcp">Скопировать</button></span><span class="kmsg" id="kdevmsg"></span></div>' +
       '</div>';
     if (linked) { history.replaceState(null, '', location.pathname + '#profile'); setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 300); }
+    var dev = document.getElementById('kdev');
+    if (dev) dev.addEventListener('click', function () {
+      var m = document.getElementById('kdevmsg');
+      dev.disabled = true; m.textContent = 'Готовим ссылку…';
+      api('/api/link/device', {}, s.access_token).then(function (r) {
+        dev.disabled = false; dev.textContent = 'Новая ссылка';
+        document.getElementById('kdevbox').hidden = false;
+        var inp = document.getElementById('kdevurl'); inp.value = r.url; inp.select();
+        m.textContent = 'Скопируйте и вставьте в адресную строку другого браузера. Действует час.';
+      }).catch(function (x) { dev.disabled = false; m.textContent = x.message; });
+    });
+    var cp = document.getElementById('kdevcp');
+    if (cp) cp.addEventListener('click', function () {
+      var inp = document.getElementById('kdevurl'), m = document.getElementById('kdevmsg');
+      var ok = function () { m.textContent = 'Скопировано. Теперь вставьте ссылку в Chrome или Safari.'; };
+      inp.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(ok, function () { try { document.execCommand('copy'); ok(); } catch (e) {} });
+      else { try { document.execCommand('copy'); ok(); } catch (e) {} }
+    });
     var tgb = document.getElementById('ktg');
     if (tgb) tgb.addEventListener('click', function () {
       var m = document.getElementById('ktgmsg'), w = window.open('', '_blank');
