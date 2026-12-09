@@ -21,6 +21,8 @@ DESC = {"index": "Курси та практики Тетяни Тосенко: 
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT + "img")
+if os.path.isdir(BASE + "files"):
+    shutil.copytree(BASE + "files", OUT + "f")
 for src, dst in [("krislo.jpg", "armchair.jpg"), ("selfie.jpg", "selfie.jpg"), ("mrii.jpg", "dreamy.jpg"), ("noutbuk.jpg", "laptop.jpg"), ("namaste.jpg", "namaste.jpg"), ("selfie-c.jpg", "selfie-c.jpg")]:
     shutil.copy(BASE + "photos/" + dst, OUT + "img/" + src)
 
