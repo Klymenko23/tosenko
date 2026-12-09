@@ -258,67 +258,346 @@
   }
 
   // Lesson page ------------------------------------------------------------
-  function embed(url) {
-    if (!url) return '';
-    var m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
-    if (m) return '<div style="position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0" title="Видео урока" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
-    var v = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if (v) return '<div style="position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#000"><iframe src="https://player.vimeo.com/video/' + v[1] + '" title="Видео урока" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>';
-    return '<video src="' + esc(url) + '" controls playsinline style="width:100%;border-radius:20px;background:#000"></video>';
+  var IC = {
+    play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
+    pause: '<rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>',
+    right: '<path d="M9 5l7 7-7 7"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+    audio: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    text: '<path d="M5 6h14M5 10h14M5 14h10M5 18h7"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    tg: '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    back15: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',
+    fwd15: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>',
+    out: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
+  };
+  function ico(k, s) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
+
+  function ytId(url) { var m = (url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m && m[1]; }
+  function vimeoId(url) { var m = (url || '').match(/vimeo\.com\/(?:video\/)?(\d+)/); return m && m[1]; }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+  // Splits the lesson text into readable blocks and pulls out links to files.
+  function parseBody(body, title) {
+    var mats = [], blocks = [];
+    var lines = String(body || '').replace(/\r/g, '').split('\n');
+    var kept = [];
+    lines.forEach(function (ln) {
+      var t = ln.trim();
+      if (/^https?:\/\/\S+$/.test(t)) { mats.push(t); return; }
+      kept.push(ln);
+    });
+    kept.join('\n').split(/\n{2,}/).forEach(function (chunk) {
+      var ls = chunk.split('\n').filter(function (x) { return x.trim(); });
+      if (!ls.length) return;
+      if (ls.every(function (x) { return /^\s*[-•*]\s+/.test(x); })) { blocks.push({ ul: ls.map(function (x) { return x.replace(/^\s*[-•*]\s+/, ''); }) }); return; }
+      if (ls.length === 1 && /^#{1,3}\s+/.test(ls[0])) { blocks.push({ h: ls[0].replace(/^#+\s+/, '') }); return; }
+      blocks.push({ p: ls.join('\n') });
+    });
+    var items = mats.map(function (u, i) {
+      var low = u.toLowerCase(), kind = 'link', name = 'Ссылка', note = 'Откроется в новой вкладке';
+      if (/\.pdf(\?|#|$)/.test(low)) { kind = 'doc'; name = mats.length === 1 ? title : 'Материал ' + (i + 1); note = 'PDF · можно открыть и сохранить себе'; }
+      else if (/\.(docx?|pptx?|xlsx?|zip)(\?|#|$)/.test(low) || /drive\.google|docs\.google|dropbox/.test(low)) { kind = 'doc'; name = mats.length === 1 ? title : 'Материал ' + (i + 1); note = 'Файл к уроку'; }
+      else if (/t\.me\//.test(low)) { kind = 'tg'; name = 'Перейти в Telegram'; note = 'Чат или канал курса'; }
+      else if (ytId(u) || vimeoId(u)) { kind = 'video'; name = 'Дополнительное видео'; }
+      return { url: u, kind: kind, name: name, note: note };
+    });
+    return { blocks: blocks, mats: items };
+  }
+
+  function inline(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function richText(blocks) {
+    return blocks.map(function (b) {
+      if (b.ul) return '<ul>' + b.ul.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>';
+      if (b.h) return '<h3>' + inline(b.h) + '</h3>';
+      return '<p>' + inline(b.p) + '</p>';
+    }).join('');
+  }
+
+  function kindOf(l) {
+    if (l.video_url) return 'video';
+    if (l.audio_url) return 'audio';
+    if (/https?:\/\/\S+\.(pdf|docx?)/i.test(l.body || '')) return 'doc';
+    return 'text';
+  }
+  var KIND = { video: 'Видео', audio: 'Аудио', doc: 'Материалы', text: 'Текст' };
+
+  function fmtTime(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+
+  function playerHtml(l, color) {
+    var id = ytId(l.video_url), vm = vimeoId(l.video_url);
+    if (id) {
+      return '<div class="uplayer" data-yt="' + id + '"><img src="https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg" alt="" loading="eager" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg\'">' +
+        '<button type="button" class="ustart" aria-label="Смотреть урок"><span class="uplay">' + ico('play', 34) + '</span><span class="uhint">Смотреть урок</span></button></div>';
+    }
+    if (vm) return '<div class="uplayer"><iframe src="https://player.vimeo.com/video/' + vm + '?dnt=1" title="Видео урока" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+    var v = safeUrl(l.video_url);
+    if (v) return '<div class="uplayer"><video src="' + esc(v) + '" controls playsinline preload="metadata"></video></div>';
+    return '';
+  }
+
+  function audioHtml(l, color, big) {
+    var a = safeUrl(l.audio_url);
+    if (!a) return '';
+    var bars = '';
+    for (var i = 0; i < 48; i++) bars += '<i style="height:' + (18 + Math.round(Math.abs(Math.sin(i * 0.7) * 30 + Math.sin(i * 1.9) * 16))) + '%"></i>';
+    return '<div class="uaudio' + (big ? ' big' : '') + '" style="--c:' + esc(color) + '">' +
+      '<audio preload="metadata" src="' + esc(a) + '"></audio>' +
+      '<div class="uatop"><span class="uaico">' + ico('audio', 22) + '</span><span><b>' + (big ? 'Аудио урока' : 'Аудио к уроку') + '</b><small>Можно слушать с выключенным экраном</small></span></div>' +
+      '<div class="uawave" aria-hidden="true">' + bars + '</div>' +
+      '<input class="uaseek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка">' +
+      '<div class="uactrl"><span class="uatime">0:00</span>' +
+      '<span class="uabtns"><button type="button" data-a="back" aria-label="Назад на 15 секунд">' + ico('back15', 22) + '</button>' +
+      '<button type="button" data-a="play" class="uapp" aria-label="Слушать">' + ico('play', 26) + '</button>' +
+      '<button type="button" data-a="fwd" aria-label="Вперёд на 15 секунд">' + ico('fwd15', 22) + '</button></span>' +
+      '<button type="button" data-a="rate" class="uarate" aria-label="Скорость">1×</button></div></div>';
+  }
+
+  function wireAudio(root) {
+    root.querySelectorAll('.uaudio').forEach(function (w) {
+      var au = w.querySelector('audio'), seek = w.querySelector('.uaseek'), tm = w.querySelector('.uatime'), pp = w.querySelector('.uapp');
+      var bars = w.querySelectorAll('.uawave i'), rates = [1, 1.25, 1.5, 0.75], ri = 0;
+      function paint() {
+        var p = au.duration ? au.currentTime / au.duration : 0;
+        seek.value = Math.round(p * 1000);
+        seek.style.setProperty('--p', (p * 100) + '%');
+        tm.textContent = fmtTime(au.currentTime) + ' / ' + (au.duration ? fmtTime(au.duration) : '…');
+        var lit = Math.round(p * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < lit); });
+      }
+      au.addEventListener('loadedmetadata', paint);
+      au.addEventListener('timeupdate', paint);
+      au.addEventListener('play', function () { w.classList.add('playing'); pp.innerHTML = ico('pause', 26); pp.setAttribute('aria-label', 'Пауза'); });
+      au.addEventListener('pause', function () { w.classList.remove('playing'); pp.innerHTML = ico('play', 26); pp.setAttribute('aria-label', 'Слушать'); });
+      au.addEventListener('ended', function () { w.dispatchEvent(new CustomEvent('uended', { bubbles: true })); });
+      seek.addEventListener('input', function () { if (au.duration) au.currentTime = au.duration * seek.value / 1000; });
+      w.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return;
+        var a = b.getAttribute('data-a');
+        if (a === 'play') { if (au.paused) au.play().catch(function () {}); else au.pause(); }
+        if (a === 'back') au.currentTime = Math.max(0, au.currentTime - 15);
+        if (a === 'fwd') au.currentTime = Math.min(au.duration || 0, au.currentTime + 15);
+        if (a === 'rate') { ri = (ri + 1) % rates.length; au.playbackRate = rates[ri]; b.textContent = String(rates[ri]).replace('.', ',') + '×'; }
+      });
+    });
+  }
+
+  function matsHtml(mats, color, hero) {
+    if (!mats.length) return '';
+    return '<div class="umats' + (hero ? ' hero' : '') + '">' + (hero ? '' : '<h2 class="uh2">Материалы</h2>') + mats.map(function (m) {
+      var u = safeUrl(m.url); if (!u) return '';
+      return '<a class="umat" href="' + esc(u) + '" target="_blank" rel="noopener" style="--c:' + esc(color) + '">' +
+        '<span class="umico">' + ico(m.kind === 'tg' ? 'tg' : m.kind === 'video' ? 'video' : m.kind === 'doc' ? 'doc' : 'link', hero ? 30 : 22) + '</span>' +
+        '<span class="umtx"><b>' + esc(m.name) + '</b><small>' + esc(m.note) + '</small></span>' +
+        '<span class="umgo">' + (hero ? 'Открыть ' : '') + ico('out', 18) + '</span></a>';
+    }).join('') + '</div>';
+  }
+
+  function ring(p, color) {
+    var r = 22, c = 2 * Math.PI * r;
+    return '<svg class="uring" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="' + r + '" fill="none" stroke="rgba(42,22,38,.1)" stroke-width="5"/>' +
+      '<circle cx="28" cy="28" r="' + r + '" fill="none" stroke="' + esc(color) + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p / 100)).toFixed(1) + '" transform="rotate(-90 28 28)" style="transition:stroke-dashoffset .6s ease"/>' +
+      '<text x="28" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#2A1626" font-family="Manrope,sans-serif">' + p + '%</text></svg>';
   }
 
   function lesson() {
     var q = new URLSearchParams(location.search);
-    var cid = q.get('c'), lid = q.get('l');
+    var cid = q.get('c');
+    var box = document.getElementById('ubox');
+    var fairy = document.getElementById('ufairy');
     sb().then(function (c) {
       return c.auth.getSession().then(function (r) {
         var s = r.data.session;
-        if (!s) { location.replace('/reyestratsiia?next=kabinet'); return; }
+        if (!s) { location.replace('/reyestratsiia?next=' + encodeURIComponent('urok' + location.search)); return; }
+        if (!cid) { location.replace('/kabinet'); return; }
         return Promise.all([
           c.from('courses').select('*').eq('id', cid).maybeSingle(),
           c.from('lessons').select('*').eq('course_id', cid).order('position'),
           c.from('progress').select('lesson_id').eq('user_id', s.user.id),
+          c.from('enrollments').select('course_id').eq('user_id', s.user.id).eq('course_id', cid),
+          c.from('profiles').select('is_admin,email,telegram_id').eq('id', s.user.id).maybeSingle(),
         ]).then(function (r2) {
           var course = r2[0].data, ls = r2[1].data || [], done = {};
           (r2[2].data || []).forEach(function (p) { done[p.lesson_id] = true; });
-          var box = document.getElementById('ubox');
-          if (!course) { box.innerHTML = '<p>Курс не найден. <a href="/kabinet">Вернуться в кабинет</a></p>'; return; }
-          if (!ls.length) { box.innerHTML = '<div class="card2" style="padding:28px"><h1 style="margin:0 0 10px;font-family:Unbounded,sans-serif;font-weight:500;font-size:24px">' + esc(course.title) + '</h1><p style="margin:0;color:#5A4756">Уроки этого курса пока закрыты для вас или ещё не добавлены. Если вы оплатили курс, напишите в поддержку в Telegram.</p></div>'; return; }
-          var cur = ls.filter(function (l) { return l.id === lid; })[0] || ls.filter(function (l) { return !done[l.id]; })[0] || ls[0];
-          var i = ls.indexOf(cur), next = ls[i + 1];
-          document.title = cur.title + ' — ' + course.title;
-          box.innerHTML = '<div class="ugrid">' +
-            '<article style="display:flex;flex-direction:column;gap:18px;min-width:0">' +
-            '<a href="/kabinet" style="font-weight:600;color:#6A3FD0;align-self:flex-start">← Кабинет</a>' +
-            '<span style="font-size:14px;font-weight:700;color:#6E5A69">' + esc(course.title) + ' · урок ' + (i + 1) + ' из ' + ls.length + '</span>' +
-            '<h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(24px,3vw,34px);line-height:1.15">' + esc(cur.title) + '</h1>' +
-            embed(cur.video_url) +
-            (cur.audio_url ? '<audio src="' + esc(cur.audio_url) + '" controls style="width:100%"></audio>' : '') +
-            (cur.body ? '<div style="font-size:17px;line-height:1.7;color:#3E2A3A;white-space:pre-wrap">' + esc(cur.body).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#6A3FD0;font-weight:700">$1</a>') + '</div>' : '') +
-            '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">' +
-            '<button id="udone" type="button" style="font:inherit;font-weight:700;min-height:52px;padding:0 24px;border-radius:999px;border:none;cursor:pointer;background:' + (done[cur.id] ? '#E6F4EA;color:#2F7A4B' : '#2A1626;color:#FFFFFF') + '">' + (done[cur.id] ? 'Урок пройден ✓' : 'Отметить пройденным') + '</button>' +
-            (next ? '<a href="/urok?c=' + encodeURIComponent(cid) + '&l=' + next.id + '" style="font-weight:700;color:#6A3FD0;padding:12px 0">Следующий урок</a>' : '') +
-            '</div></article>' +
-            '<aside class="card2" style="padding:18px;align-self:start"><div style="font-weight:700;margin-bottom:8px">Уроки курса</div><ol style="margin:0;padding:0;list-style:none">' +
-            ls.map(function (l, k) {
-              return '<li><a href="/urok?c=' + encodeURIComponent(cid) + '&l=' + l.id + '" style="display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:12px;text-decoration:none;' + (l.id === cur.id ? 'background:#F3EEFC;font-weight:700' : '') + '"><span style="width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:' + (done[l.id] ? '#E6F4EA;color:#2F7A4B' : '#FBF7F4;color:#6E5A69') + '">' + (done[l.id] ? '✓' : k + 1) + '</span>' + esc(l.title) + '</a></li>';
-            }).join('') + '</ol></aside></div>';
-          document.getElementById('udone').addEventListener('click', function () {
-            var b = this;
-            if (done[cur.id]) return;
-            b.disabled = true;
-            c.from('progress').upsert({ user_id: s.user.id, lesson_id: cur.id }).then(function (res) {
-              b.disabled = false;
-              if (res.error) return;
-              done[cur.id] = true;
-              b.textContent = 'Урок пройден ✓'; b.style.background = '#E6F4EA'; b.style.color = '#2F7A4B';
-              if (next) setTimeout(function () { location.href = '/urok?c=' + encodeURIComponent(cid) + '&l=' + next.id; }, 700);
-            });
-          });
+          var owns = (r2[3].data || []).length > 0 || Boolean(r2[4].data && r2[4].data.is_admin);
+          if (!course) { box.innerHTML = '<div class="card2 ulock"><h1 class="utitle" style="font-size:26px">Курс не найден</h1><p>Возможно, ссылка устарела.</p><a class="ubtn" href="/kabinet">Вернуться в кабинет</a></div>'; return; }
+          var color = course.color || '#6A3FD0';
+          box.style.setProperty('--c', color);
+          if (!ls.length) { renderLocked(course, r2[4].data); return; }
+          start(c, s, course, ls, done, owns, color);
         });
       });
-    }).catch(function () {});
+    }).catch(function () {
+      box.innerHTML = '<div class="card2 ulock"><h1 class="utitle" style="font-size:26px">Не удалось открыть урок</h1><p>Проверьте интернет и обновите страницу.</p><a class="ubtn" href="/kabinet">В кабинет</a></div>';
+    });
+
+    function renderLocked(course, prof) {
+      var tgOnly = prof && /users\.noreply/.test(prof.email || '');
+      document.title = course.title + ' — Татьяна Тосенко';
+      box.innerHTML = '<div class="ulock card2">' +
+        '<span class="ueyebrow"><i style="background:' + esc(course.color) + '"></i>' + esc(course.subtitle || 'Курс') + '</span>' +
+        '<h1 class="utitle">' + esc(course.title) + '</h1>' +
+        '<p>Уроки этого курса пока закрыты для вашего аккаунта.</p>' +
+        '<div class="ulockrow">' + ico('lock', 22) + '<span>' + (tgOnly ? 'Покупали курс с почты? Привяжите её в профиле, и уроки появятся здесь.' : 'Если вы уже оплатили курс, напишите нам в Telegram, откроем доступ.') + '</span></div>' +
+        '<div class="ubtns">' + (tgOnly ? '<a class="ubtn" href="/kabinet#profile">Привязать почту</a>' : '') +
+        '<a class="ubtn ' + (tgOnly ? 'ghost' : '') + '" href="' + esc(course.page || '/') + '">О курсе</a>' +
+        '<a class="ubtn ghost" href="https://t.me/Tatyanatosenko" target="_blank" rel="noopener">Написать в Telegram</a></div></div>';
+    }
+
+    function start(c, s, course, ls, done, owns, color) {
+      var cur = null;
+      var key = 'tt_last_' + cid;
+      var lid = q.get('l');
+      if (!lid) { try { lid = localStorage.getItem(key); } catch (e) {} }
+      function find(id) { return ls.filter(function (l) { return l.id === id; })[0]; }
+      function firstOpen() { return ls.filter(function (l) { return !done[l.id]; })[0] || ls[0]; }
+      function count() { return ls.filter(function (l) { return done[l.id]; }).length; }
+
+      box.innerHTML = '<div class="ugrid"><div class="umain" id="umain"></div>' +
+        '<aside class="uside" id="uside" aria-label="Уроки курса"></aside></div>' +
+        '<div class="ushade" id="ushade" hidden></div>';
+      var bar = document.getElementById('ubar');
+      if (bar) {
+        bar.innerHTML = '<a class="uback" href="/kabinet">' + ico('left', 18) + '<span>Кабинет</span></a>' +
+          '<div class="ucourse"><b>' + esc(course.title) + '</b><span class="uprog"><i id="uprog" style="background:' + esc(color) + '"></i></span></div>' +
+          '<span class="upct" id="upct"></span>' +
+          '<button type="button" class="ulistbtn" id="ulistbtn" aria-controls="uside" aria-expanded="false">' + ico('list', 20) + '<span>Уроки</span></button>';
+      }
+      document.getElementById('umain').addEventListener('uended', function () { var b = document.getElementById('udone'); if (b && !done[cur.id]) toggle(b); });
+      var side = document.getElementById('uside'), shade = document.getElementById('ushade'), lb = document.getElementById('ulistbtn');
+      function drawer(open) {
+        side.classList.toggle('open', open); shade.hidden = !open;
+        if (lb) lb.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+      }
+      if (lb) lb.addEventListener('click', function () { drawer(!side.classList.contains('open')); });
+      shade.addEventListener('click', function () { drawer(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') drawer(false);
+        if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || '')) || e.metaKey || e.ctrlKey || e.altKey) return;
+        var i = ls.indexOf(cur);
+        if (e.key === 'ArrowRight' && ls[i + 1]) show(ls[i + 1].id, true);
+        if (e.key === 'ArrowLeft' && ls[i - 1]) show(ls[i - 1].id, true);
+      });
+
+      function head() {
+        var n = count(), p = pct(n, ls.length);
+        var pr = document.getElementById('uprog'); if (pr) pr.style.width = p + '%';
+        var pc = document.getElementById('upct'); if (pc) pc.textContent = n + ' из ' + ls.length;
+        side.innerHTML = '<div class="usidehead"><div><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>' + esc(course.subtitle || 'Курс') + '</span>' +
+          '<b>' + esc(course.title) + '</b><small>' + n + ' из ' + ls.length + ' пройдено</small></div>' + ring(p, color) +
+          '<button type="button" class="uclose" aria-label="Закрыть список">' + ico('close', 20) + '</button></div>' +
+          (owns ? '' : '<div class="utrial"><b>Пробный урок</b><span>Остальные уроки откроются после покупки курса.</span><a href="' + esc(course.page || '/') + '">Открыть курс</a></div>') +
+          '<ol class="ulist">' + ls.map(function (l, k) {
+            var d = done[l.id], on = cur && l.id === cur.id;
+            return '<li><a href="/urok?c=' + encodeURIComponent(cid) + '&l=' + l.id + '" data-l="' + l.id + '" class="uitem' + (on ? ' on' : '') + (d ? ' done' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' +
+              '<span class="unum">' + (d ? ico('check', 16) : (k + 1)) + '</span>' +
+              '<span class="utx"><span>' + esc(l.title) + '</span><small>' + ico(kindOf(l), 14) + KIND[kindOf(l)] + (l.duration ? ' · ' + esc(l.duration) : '') + '</small></span></a></li>';
+          }).join('') + '</ol>';
+        side.querySelector('.uclose').addEventListener('click', function () { drawer(false); });
+        side.querySelectorAll('[data-l]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault(); drawer(false); show(a.getAttribute('data-l'), true);
+          });
+        });
+        var on = side.querySelector('.uitem.on');
+        if (on && on.scrollIntoView && window.innerWidth > 960) on.scrollIntoView({ block: 'nearest' });
+      }
+
+      function show(id, push, keep) {
+        cur = find(id) || firstOpen();
+        try { localStorage.setItem(key, cur.id); } catch (e) {}
+        var url = '/urok?c=' + encodeURIComponent(cid) + '&l=' + cur.id;
+        if (push) history.pushState({ l: cur.id }, '', url); else history.replaceState({ l: cur.id }, '', url);
+        document.title = cur.title + ' — ' + course.title;
+        var i = ls.indexOf(cur), prev = ls[i - 1], next = ls[i + 1];
+        var pb = parseBody(cur.body, cur.title);
+        var k = kindOf(cur);
+        var media = playerHtml(cur, color);
+        var audio = audioHtml(cur, color, !media);
+        var heroMats = !media && !audio && pb.mats.length;
+        var main = document.getElementById('umain');
+        main.innerHTML =
+          '<div class="uhead"><span class="ueyebrow"><i style="background:' + esc(color) + '"></i>Урок ' + (i + 1) + ' из ' + ls.length + '</span>' +
+          '<h1 class="utitle">' + esc(cur.title) + '</h1>' +
+          '<div class="uchips"><span>' + ico(k, 16) + KIND[k] + '</span>' + (cur.duration ? '<span>' + ico('clock', 16) + esc(cur.duration) + '</span>' : '') +
+          (done[cur.id] ? '<span class="ok">' + ico('check', 16) + 'Пройден</span>' : '') + '</div></div>' +
+          media + audio + (heroMats ? matsHtml(pb.mats, color, true) : '') +
+          (cur.summary ? '<p class="ulead">' + inline(cur.summary) + '</p>' : '') +
+          (pb.blocks.length ? '<div class="utext">' + richText(pb.blocks) + '</div>' : '') +
+          (heroMats ? '' : matsHtml(pb.mats, color, false)) +
+          '<div class="udone"><button type="button" id="udone" class="ubtn' + (done[cur.id] ? ' isdone' : '') + '">' +
+          (done[cur.id] ? ico('check', 20) + 'Урок пройден' : 'Отметить пройденным') + '</button>' +
+          '<span class="udnote">' + (done[cur.id] ? 'Нажмите ещё раз, чтобы снять отметку' : 'Прогресс сохранится в кабинете') + '</span></div>' +
+          '<nav class="unav" aria-label="Соседние уроки">' +
+          (prev ? '<a class="ucard prev" data-l="' + prev.id + '" href="/urok?c=' + encodeURIComponent(cid) + '&l=' + prev.id + '"><small>' + ico('left', 16) + 'Предыдущий</small><b>' + esc(prev.title) + '</b></a>' : '<span></span>') +
+          (next ? '<a class="ucard next" data-l="' + next.id + '" href="/urok?c=' + encodeURIComponent(cid) + '&l=' + next.id + '"><small>Следующий' + ico('right', 16) + '</small><b>' + esc(next.title) + '</b></a>'
+            : '<a class="ucard next" href="/kabinet"><small>Это последний урок' + ico('right', 16) + '</small><b>Вернуться в кабинет</b></a>') +
+          '</nav>';
+        wireAudio(main);
+        var yt = main.querySelector('[data-yt]');
+        if (yt) yt.querySelector('button').addEventListener('click', function () {
+          yt.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + esc(cur.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        });
+        main.querySelectorAll('.unav [data-l]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault(); show(a.getAttribute('data-l'), true);
+          });
+        });
+        var btn = document.getElementById('udone');
+        btn.addEventListener('click', function () { toggle(btn); });
+        head();
+        if (!keep) window.scrollTo({ top: 0, behavior: push ? 'smooth' : 'auto' });
+      }
+
+      function toggle(btn) {
+        var id = cur.id, was = done[id];
+        btn.disabled = true;
+        var qy = was ? c.from('progress').delete().eq('user_id', s.user.id).eq('lesson_id', id) : c.from('progress').upsert({ user_id: s.user.id, lesson_id: id });
+        qy.then(function (res) {
+          btn.disabled = false;
+          if (res.error) { btn.textContent = 'Не сохранилось, попробуйте ещё раз'; return; }
+          if (was) delete done[id]; else done[id] = true;
+          if (!was && count() === ls.length) { show(id, false, true); finished(); return; }
+          show(id, false, true);
+          if (!was) {
+            var nx = document.querySelector('.ucard.next');
+            if (nx) { nx.classList.add('pulse'); nx.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          }
+        });
+      }
+
+      function finished() {
+        var main = document.getElementById('umain');
+        var el = document.createElement('div');
+        el.className = 'ufinish';
+        el.setAttribute('role', 'status');
+        el.innerHTML = '<span class="bob">' + (fairy ? fairy.innerHTML : '') + '</span><div><b>Курс пройден!</b><p>Вы прошли все ' + ls.length + ' ' + plural(ls.length, 'урок', 'урока', 'уроков') + ' курса «' + esc(course.title) + '». Татьяна будет рада вашему отзыву.</p>' +
+          '<div class="ubtns"><a class="ubtn" href="https://t.me/Tatyanatosenko" target="_blank" rel="noopener">Поделиться отзывом</a><a class="ubtn ghost" href="/kabinet">В кабинет</a></div></div>';
+        main.insertBefore(el, main.querySelector('.udone'));
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      window.addEventListener('popstate', function () { var l = new URLSearchParams(location.search).get('l'); if (l) show(l, false); });
+      show(find(lid) ? lid : firstOpen().id, false);
+    }
   }
+  function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
   // Admin ------------------------------------------------------------------
   function when(t) {
