@@ -112,6 +112,25 @@ async function giveBrowserLink(env, request, chat_id, from) {
   });
 }
 
+// Site login: the browser waits with a secret code, the student confirms here, the browser signs in by itself.
+async function askSiteLogin(env, chat_id, nonce) {
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: '🔐 <b>Вход на сайте</b>\n\nВы нажали «Войти через Telegram» на сайте Татьяны? Подтвердите, и браузер сам откроет ваш кабинет.\n\n<i>Нажимайте, только если вход начали вы сами.</i>',
+    reply_markup: { inline_keyboard: [[{ text: '✅ Да, войти', callback_data: `lgok_${nonce}` }]] },
+  });
+}
+
+async function confirmSiteLogin(env, cb, from, nonce) {
+  const d = db(env);
+  await d.insert('leads', [{ kind: 'login', contact: nonce, telegram_id: from.id, telegram_username: from.username || null,
+    name: [from.first_name, from.last_name].filter(Boolean).join(' ') }]);
+  await tg(env, 'editMessageText', {
+    chat_id: cb.message.chat.id, message_id: cb.message.message_id, parse_mode: 'HTML',
+    text: '✅ <b>Готово!</b>\n\nВернитесь в браузер, кабинет откроется сам через пару секунд.',
+  });
+}
+
 // Joins this Telegram to an account opened by email (link from the cabinet profile).
 async function linkTelegram(env, request, chat_id, from, payload) {
   const m = payload.match(/^link_([0-9a-f]{32})([0-9a-z]{7})([0-9a-f]{16})$/);
@@ -157,6 +176,7 @@ export async function onRequestPost({ request, env }) {
       if (S[action]) await show(env, chat_id, S[action], cb.message.message_id);
       else if (action === 'gift') await giveGift(env, site, chat_id, from, 'bot');
       else if (action === 'login') await giveLogin(env, request, chat_id, from);
+      else if (/^lgok_[0-9a-f]{20}$/.test(action)) await confirmSiteLogin(env, cb, from, action.slice(5));
       else if (action === 'loginlink') await giveBrowserLink(env, request, chat_id, from);
       return json({ ok: true });
     }
@@ -165,7 +185,8 @@ export async function onRequestPost({ request, env }) {
     const [cmd, arg = ''] = text.split(/\s+/);
     const payload = cmd === '/start' ? arg : '';
 
-    if (payload.startsWith('link_')) await linkTelegram(env, request, chat_id, from, payload);
+    if (/^login_[0-9a-f]{20}$/.test(payload)) await askSiteLogin(env, chat_id, payload.slice(6));
+    else if (payload.startsWith('link_')) await linkTelegram(env, request, chat_id, from, payload);
     else if (payload.startsWith('login') || cmd === '/login') await giveLogin(env, request, chat_id, from);
     else if (payload.startsWith('gift') || cmd === '/gift') await giveGift(env, site, chat_id, from, payload.split('_')[1] || 'site');
     else if (cmd === '/courses') await show(env, chat_id, S.courses);

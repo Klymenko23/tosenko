@@ -633,7 +633,7 @@ if (window.TT && TT.on) {
 TT.session().then(function (s) { if (s) location.replace('/' + (new URLSearchParams(location.search).get('next') || 'kabinet')); }).catch(function () {});
 }
 document.querySelector('[data-quick]').addEventListener('click', function () {
-if (window.TT && TT.on) TT.tgLogin(); else done();
+if (window.TT && TT.on) TT.tgLogin(this); else done();
 });
 document.getElementById('rf').addEventListener('submit', function (e) {
 e.preventDefault();

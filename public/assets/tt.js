@@ -102,8 +102,40 @@
         return c.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + '/kabinet', data: { name: name || '' } } });
       }).then(function (r) { if (r.error) throw new Error('Не удалось отправить письмо. Проверьте адрес и попробуйте ещё раз.'); });
     },
-    tgLogin: function () {
-      if (cfg.bot) location.href = 'https://t.me/' + cfg.bot + '?start=login';
+    // Opens the bot with a secret code and waits: after «Да, войти» in Telegram this browser signs in by itself.
+    tgLogin: function (btn) {
+      if (!cfg.bot) return;
+      var a = new Uint8Array(10), n;
+      try { crypto.getRandomValues(a); n = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); } catch (e) { location.href = 'https://t.me/' + cfg.bot + '?start=login'; return; }
+      var url = 'https://t.me/' + cfg.bot + '?start=login_' + n;
+      var st = document.getElementById('tgwait');
+      if (!st) {
+        st = document.createElement('div'); st.id = 'tgwait'; st.setAttribute('role', 'status');
+        st.style.cssText = 'margin-top:12px;padding:14px 16px;border-radius:16px;background:#F3EEFC;color:#4A2F8A;font-weight:600;font-size:15px;line-height:1.45';
+        var anchor = btn || document.querySelector('[data-quick]');
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(st, anchor.nextSibling); else document.body.appendChild(st);
+      }
+      st.innerHTML = 'Откроется Telegram. Нажмите там «Старт», потом «Да, войти» и вернитесь сюда, вход произойдёт сам.<br><a href="' + url + '" style="color:#6A3FD0">Telegram не открылся? Нажмите здесь</a>';
+      var tries = 0, busy = false, stop = false;
+      function poll() {
+        if (stop || busy) return;
+        if (++tries > 300) { st.textContent = 'Время ожидания вышло. Нажмите «Войти через Telegram» ещё раз.'; stop = true; return; }
+        busy = true;
+        api('/api/login/poll', { n: n }).then(function (r) {
+          busy = false;
+          if (!r.hash) return;
+          stop = true;
+          st.textContent = 'Входим…';
+          return sb().then(function (c) { return c.auth.verifyOtp({ token_hash: r.hash, type: 'magiclink' }); }).then(function (v) {
+            if (v && v.error) throw v.error;
+            var next = new URLSearchParams(location.search).get('next') || 'kabinet';
+            location.replace('/' + next.replace(/^\/+/, '').replace(/^https?:.*/, 'kabinet'));
+          });
+        }).catch(function () { busy = false; });
+      }
+      var timer = setInterval(function () { if (stop) clearInterval(timer); else poll(); }, 2000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+      location.href = url;
     },
     signOut: function () {
       return sb().then(function (c) { return c.auth.signOut(); }).then(function () { location.href = '/'; });
@@ -719,7 +751,7 @@
     var since = days === 'all' ? '2000-01-01' : new Date(Date.now() - days * 864e5).toISOString();
     Promise.all([
       c.from('visits').select('source').gte('created_at', since).limit(20000),
-      c.from('leads').select('source').gte('created_at', since).limit(20000),
+      c.from('leads').select('source').neq('kind', 'login').gte('created_at', since).limit(20000),
       c.from('bookings').select('source').gte('created_at', since).limit(20000),
       c.from('orders').select('source,amount,currency').eq('status', 'paid').gte('created_at', since).limit(20000),
     ]).then(function (r) {
@@ -749,7 +781,7 @@
   }
 
   function leads(c, s, box) {
-    c.from('leads').select('*').order('created_at', { ascending: false }).limit(300).then(function (r) {
+    c.from('leads').select('*').neq('kind', 'login').order('created_at', { ascending: false }).limit(300).then(function (r) {
       var rows = r.data || [];
       var csv = 'data:text/csv;charset=utf-8,' + encodeURIComponent('date,name,email,telegram,source\n' + rows.map(function (x) {
         return [x.created_at, x.name, x.email, x.telegram_username, x.source].map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
