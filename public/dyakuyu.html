@@ -127,6 +127,7 @@ var P = {
 'dar': {name: 'Курс «Целитель. Раскрытие дара»', note: '13 эфиров и книга «Раскрытие дара» в подарок', price: 5500, cur: '₴', old: '20 000 ₴', color: '#6A3FD0', fg: '#FFFFFF', next: ''},
 'kvant': {name: 'Сборник авторских тета-медитаций', note: '10 медитаций и практик', price: 7, cur: '$', old: '70 $', color: '#D62F73', fg: '#FFFFFF', next: 'dar'},
 'kundalini': {name: 'Пространство Кундалини', note: '30 дней в закрытой Telegram-группе с практиками. Ссылка на группу придет сразу после оплаты', price: 2799, cur: '₴', old: '3 999 ₴', color: '#F2B92A', fg: '#2A1626', next: ''},
+'test1': {name: 'Тестовая оплата Кундалини', note: 'Проверка оплаты, 1 гривна', price: 1, cur: '₴', old: '', color: '#F2B92A', fg: '#2A1626', next: ''},
 'epoha': {name: 'Практикум «Женщина новой эпохи»', note: 'Три дня практик в записи', price: 430, cur: '₴', old: '', color: '#2A1626', fg: '#FFFFFF', next: 'dar'},
 'skarb-a': {name: 'Сокровищница: Базовый «Женщина-магнит»', note: '4 материала, доступ на 5 лет', price: 666, cur: '₴', old: '3 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'dar'},
 'skarb-b': {name: 'Сокровищница: Расширенный «Новая ветка вероятности 2027»', note: '7 материалов, доступ на 5 лет', price: 998, cur: '₴', old: '8 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'skarb-c'},
@@ -138,7 +139,7 @@ if (!P[key]) key = 'dar';
 var prod = P[key];
 
 document.getElementById('tname').textContent = prod.name;
-if (key === 'kundalini') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
+if (key === 'kundalini' || key === 'test1') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
 var nx = prod.next ? P[prod.next] : null;
 if (!nx) { document.getElementById('upsell').hidden = true; } else {
 document.getElementById('uname').textContent = nx.name;

@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const link = await loginLink(env, request, userId).catch(() => null);
-  const group = products.includes('kundalini') ? (env.KUNDALINI_GROUP || 'https://t.me/+edcHuhu3ztxkMWUy') : '';
+  const group = (products.includes('kundalini') || products.includes('test1')) ? (env.KUNDALINI_GROUP || 'https://t.me/+edcHuhu3ztxkMWUy') : '';
   if (group) {
     const [prof] = await d.select('profiles', `select=telegram_id&id=eq.${encodeURIComponent(userId)}`).catch(() => []);
     if (prof && prof.telegram_id) await tg(env, 'sendMessage', { chat_id: prof.telegram_id, text: '🧘‍♀️ Оплата прошла, добро пожаловать в Пространство Кундалини! Вход в группу по кнопке ниже.', reply_markup: { inline_keyboard: [[{ text: 'Войти в группу', url: group }]] } }).catch(() => null);

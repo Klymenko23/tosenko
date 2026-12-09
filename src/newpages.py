@@ -74,6 +74,7 @@ var P = {
 'dar': {name: 'Курс «Целитель. Раскрытие дара»', note: '13 эфиров и книга «Раскрытие дара» в подарок', price: 5500, cur: '₴', old: '20 000 ₴', color: '#6A3FD0', fg: '#FFFFFF', next: ''},
 'kvant': {name: 'Сборник авторских тета-медитаций', note: '10 медитаций и практик', price: 7, cur: '$', old: '70 $', color: '#D62F73', fg: '#FFFFFF', next: 'dar'},
 'kundalini': {name: 'Пространство Кундалини', note: '30 дней в закрытой Telegram-группе с практиками. Ссылка на группу придет сразу после оплаты', price: 2799, cur: '₴', old: '3 999 ₴', color: '#F2B92A', fg: '#2A1626', next: ''},
+'test1': {name: 'Тестовая оплата Кундалини', note: 'Проверка оплаты, 1 гривна', price: 1, cur: '₴', old: '', color: '#F2B92A', fg: '#2A1626', next: ''},
 'epoha': {name: 'Практикум «Женщина новой эпохи»', note: 'Три дня практик в записи', price: 430, cur: '₴', old: '', color: '#2A1626', fg: '#FFFFFF', next: 'dar'},
 'skarb-a': {name: 'Скарбниця: Базовий «Жінка-магніт»', note: '4 матеріали, доступ на 5 років', price: 666, cur: '₴', old: '3 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'dar'},
 'skarb-b': {name: 'Скарбниця: Розширений «Нова гілка ймовірності 2027»', note: '7 матеріалів, доступ на 5 років', price: 998, cur: '₴', old: '8 500 ₴', color: '#F2B92A', fg: '#2A1626', next: 'skarb-c'},
@@ -299,7 +300,7 @@ TY_CSS = """@keyframes fall{0%{translate:0 -40px;rotate:0deg;opacity:1}100%{tran
 conf = "".join(f'<span class="conf" aria-hidden="true" style="left: {x}%; background: {c}; animation-delay: {d}s"></span>' for x, c, d in [(5, "#F7941D", 0), (14, "#D62F73", .3), (23, "#6A3FD0", .1), (31, "#F2B92A", .5), (42, "#D62F73", .2), (50, "#F7941D", .6), (58, "#6A3FD0", .15), (66, "#F2B92A", .35), (74, "#D62F73", .05), (82, "#F7941D", .45), (90, "#6A3FD0", .25), (96, "#F2B92A", .55)])
 TY_JS = PRODUCTS_JS + """
 document.getElementById('tname').textContent = prod.name;
-if (key === 'kundalini') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
+if (key === 'kundalini' || key === 'test1') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
 var nx = prod.next ? P[prod.next] : null;
 if (!nx) { document.getElementById('upsell').hidden = true; } else {
 document.getElementById('uname').textContent = nx.name;
