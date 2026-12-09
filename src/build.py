@@ -136,6 +136,7 @@ body = body.replace("{{hh}}:{{mm}}:{{ss}}", '<span id="timer">24:00:00</span>')
 timer_js = """
 var t = document.getElementById('timer');
 function tick() {
+if (!t) return;
 var now = new Date(), end = new Date(now);
 end.setHours(24, 0, 0, 0);
 var left = Math.max(0, Math.floor((end - now) / 1000));

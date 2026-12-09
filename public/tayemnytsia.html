@@ -141,6 +141,7 @@ a{color:#2A1626}a:focus-visible{outline:2px solid #6A3FD0;outline-offset:3px}
 <script>
 var t = document.getElementById('timer');
 function tick() {
+if (!t) return;
 var now = new Date(), end = new Date(now);
 end.setHours(24, 0, 0, 0);
 var left = Math.max(0, Math.floor((end - now) / 1000));
