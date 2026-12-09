@@ -93,7 +93,7 @@ def hero(kicker, title, lead, actions, img, pos, color, blob_side="right", stick
 <span class="rise" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {color}"></span>{kicker}</span>
 <h1 class="rise d1" {H1}>{title}</h1>
 <p class="rise d2" style="margin: 0; font-size: 19px; color: #5A4756; max-width: 30em">{lead}</p>
-<div class="rise d3" style="display: flex; flex-direction: column; gap: 14px">{actions}{"" if "isobilie" in actions else '<a href="Register.dc.html" style="font-weight: 600; align-self: flex-start">Навчатися в особистому кабінеті — реєстрація</a>'}</div>
+<div class="rise d3" style="display: flex; flex-direction: column; gap: 14px">{actions}{"" if "isobilie" in actions or "#buy" in actions else '<a href="Register.dc.html" style="font-weight: 600; align-self: flex-start">Навчатися в особистому кабінеті — реєстрація</a>'}</div>
 </div>
 <div class="ord" style="position: relative">
 <span aria-hidden="true" class="bob" style="position: absolute; {side}; width: 180px; height: 180px; border-radius: 50%; background: {color}"></span>
@@ -125,7 +125,7 @@ def write(name, title, body, h, script=STATIC, top=""):
 O, OT = "#F7941D", "#B35A00"
 body = hero("Експрес-курс · 21 день".replace(" · ", ", "), "Жіноча магія достатку",
     "Як за 21 день вийти на новий рівень мислення й прийти до гармонійного життя в достатку. Легкий старт, щоб познайомитися з підходом Тетяни.",
-    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "https://isobilie.tosenkotheta.com/", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
+    f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "#buy", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
     "self", "55% 38%", O, sticker="21<br>день")
 body += facts([("Длительность", "21 день"), ("Формат", "Telegram-бот"), ("Каждое утро", "в 06:00"), ("Цена", "377 ₴")])
 body += f"""
@@ -138,9 +138,35 @@ body += f"""
 <p style="margin: 0; color: #5A4756">За 21 день вы начнёте формировать новую привычку: каждое утро слышать свои желания и выбирать один шаг к тому, что для вас важно.</p>
 </div>
 </section>
-<section class="w" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<div><div style="font-family: Unbounded, sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">377 ₴</div><div style="color: #5A4756">Доступ відкриється одразу після оплати</div></div>
-{btn("Купить курс", "https://isobilie.tosenkotheta.com/", O, "#2A1626")}
+<section class="w" style="padding-top: 72px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 24px">
+<h2 {H2}>Этот курс для вас, если</h2>
+<ul class="fcheck" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<li>Привыкли ставить себя на последнее место</li>
+<li>Сложно назвать цену своей работы</li>
+<li>В отношениях повторяются семейные сценарии</li>
+<li>Легче говорить о планах семьи, чем о своих мечтах</li>
+</ul>
+</section>
+<section id="program" style="background: #FFF1E2; margin-top: 72px; padding-top: 80px; padding-bottom: 80px; scroll-margin-top: 90px">
+<div class="w" style="display: flex; flex-direction: column; gap: 28px">
+<h2 {H2}>Три модуля курса</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15px; color: #B35A00">Модуль 1</span><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 21px; line-height: 1.2">Мой род и мои сценарии</strong><ul style="margin: 0; padding-left: 18px; color: #5A4756; line-height: 1.55"><li>Семейные установки о деньгах, труде и роли женщины</li><li>Практики благодарности роду</li><li>Какие традиции стоит сохранить</li></ul></div><div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15px; color: #B35A00">Модуль 2</span><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 21px; line-height: 1.2">Моя ценность и желания</strong><ul style="margin: 0; padding-left: 18px; color: #5A4756; line-height: 1.55"><li>Медитации и работа с чакрами</li><li>Как замечать соглашения из страха обидеть</li><li>Как говорить о важном для себя</li></ul></div><div style="background: #FFFFFF; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15px; color: #B35A00">Модуль 3</span><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 21px; line-height: 1.2">Мои отношения с деньгами</strong><ul style="margin: 0; padding-left: 18px; color: #5A4756; line-height: 1.55"><li>Убеждения о том, как просить, принимать и тратить</li><li>Представление о карме</li><li>Четыре шага работы с желанием</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="w" style="padding-top: 80px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 18px">
+<h2 {H2}>Частые вопросы</h2>
+<details class="fq"><summary>Где получить материалы?</summary><p>В закрытом Telegram-канале. Для участия достаточно телефона.</p></details>
+<details class="fq"><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Слушаете, когда удобно, записи остаются доступны.</p></details>
+<details class="fq"><summary>Можно ли задавать вопросы?</summary><p>Да, по практикам и о своём опыте во время курса.</p></details>
+</section>
+<section id="buy" class="w" style="padding-top: 80px; padding-bottom: 80px; scroll-margin-top: 90px">
+<div style="background: {O}; color: #2A1626; border-radius: 36px; padding: clamp(28px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 700">21 утренняя настройка в Telegram</span><div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: Unbounded, sans-serif; font-size: 48px; font-weight: 500; letter-spacing: -0.03em">377 ₴</span><s style="opacity: .6">150 €</s></div><span style="opacity: .8">Оплата картой через WayForPay, доступ сразу после оплаты</span></div>
+{btn("Оплатить 377 ₴", "https://secure.wayforpay.com/button/b5d8bd38e54b7", "#2A1626", "#FFFFFF")}
+</div>
 </section>"""
 body += nextband("Наступна гілка", "Таємниця щасливої жінки", "EcoExpress.dc.html", "#D62F73", "#FFFFFF", "Экспресс-курс, 550 ₴")
 write("EcoAbundance.dc.html", "Жіноча магія достатку", body, 2150)

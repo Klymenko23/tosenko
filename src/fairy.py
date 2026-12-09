@@ -43,7 +43,8 @@ STAR = '<svg viewBox="0 0 20 20" width="{s}" height="{s}" aria-hidden="true"><pa
 def star(s=14, c="#F2B92A"):
     return STAR.format(s=s, c=c)
 
-ANIM_CSS = """@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
+ANIM_CSS = """.fcheck li{background:#FFFFFF;border-radius:20px;padding:18px 20px 18px 52px;position:relative;font-weight:600;line-height:1.45}.fcheck li::before{content:'';position:absolute;left:20px;top:20px;width:20px;height:20px;border-radius:50%;background:#F7941D}.fq{background:#FFFFFF;border-radius:20px;padding:0 22px}.fq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}.fq summary::-webkit-details-marker{display:none}.fq summary::after{content:'+';font-size:22px;line-height:1;color:#B35A00}.fq[open] summary::after{content:'−'}.fq p{margin:0 0 20px;color:#5A4756;line-height:1.55}
+@keyframes flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @keyframes tw{0%,100%{opacity:.25;scale:.6}50%{opacity:1;scale:1}}
 @keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
