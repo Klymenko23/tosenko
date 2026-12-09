@@ -449,6 +449,7 @@ KCSS = """body[data-page=kabinet] footer{display:none}
 .kadm{font-weight:700;font-size:14px;color:#6A3FD0;text-decoration:none;padding:8px 4px}
 .kava{width:40px;height:40px;border-radius:50%;background:#F6D3E3;color:#A82D63;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .kout{font:inherit;font-weight:600;font-size:14px;border:1px solid rgba(42,22,38,.14);background:#FFFFFF;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;color:#2A1626}
+@media (max-width:640px){body[data-page=kabinet],body[data-page=urok]{zoom:.88}}
 main.kmain{padding-top:40px;padding-bottom:80px;display:flex;flex-direction:column;gap:30px}
 .khi h1{margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;line-height:1.1}
 .kstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -658,6 +659,7 @@ page("zapys", "Запис на тета-сесію — Тетяна Тосенк
 UROK_CSS = CAB_CSS + """body[data-page=urok] footer{display:none}
 #ubox{--c:#6A3FD0}
 .lessontop{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;min-height:64px;box-sizing:border-box}
+@media (max-width:640px){body[data-page=urok]{zoom:.88}}
 .uback{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;color:#5A4756;white-space:nowrap;min-height:44px;padding-right:6px}
 .uback:hover{color:#2A1626}
 .ucourse{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
