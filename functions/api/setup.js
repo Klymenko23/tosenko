@@ -10,6 +10,7 @@ export async function onRequestGet({ request, env }) {
     secret_token: env.TG_WEBHOOK_SECRET || undefined,
     allowed_updates: ['message', 'callback_query'],
   });
+  await tg(env, 'setMyName', { name: 'Тосенко 🌸 курсы и медитации' });
   await tg(env, 'setMyCommands', {
     commands: [
       { command: 'start', description: '🏠 Главное меню' },
