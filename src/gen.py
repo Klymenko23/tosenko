@@ -127,43 +127,32 @@ body = hero("Експрес-курс · 21 день".replace(" · ", ", "), "Ж�
     "Як за 21 день вийти на новий рівень мислення й прийти до гармонійного життя в достатку. Легкий старт, щоб познайомитися з підходом Тетяни.",
     f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "checkout.html?p=dostatok", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
     "self", "55% 38%", O, sticker="21<br>день")
-body += facts([("Тривалість", "21 день"), ("Старт", "[дата]"), ("Доступ", "одразу після оплати"), ("Оплата", "повністю або частинами")])
+body += facts([("Тривалість", "21 день"), ("Формат", "Telegram-бот"), ("Доступ", "одразу після оплати"), ("Оплата", "повністю або частинами")])
 body += f"""
-<section style="background: #FFF1E2; padding-top: 88px; padding-bottom: 88px">
-<div class="w" style="display: flex; flex-direction: column; gap: 36px">
-<h2 {H2}>Три тижні курсу</h2>
-<ol class="three" style="margin: 0; padding: 0; list-style: none">
-<li style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Unbounded, sans-serif; font-size: 15px; color: {OT}">Тиждень 1</span><strong style="font-size: 19px">[Тема тижня]</strong><span style="color: #5A4756">[Що відбувається, однією фразою]</span></li>
-<li style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Unbounded, sans-serif; font-size: 15px; color: {OT}">Тиждень 2</span><strong style="font-size: 19px">[Тема тижня]</strong><span style="color: #5A4756">[Що відбувається, однією фразою]</span></li>
-<li style="background: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: Unbounded, sans-serif; font-size: 15px; color: {OT}">Тиждень 3</span><strong style="font-size: 19px">[Тема тижня]</strong><span style="color: #5A4756">[Що відбувається, однією фразою]</span></li>
-</ol>
-</div>
-</section>
+
 <section class="w" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <div><div style="font-family: Unbounded, sans-serif; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">377 ₴</div><div style="color: #5A4756">Доступ відкриється одразу після оплати</div></div>
 {btn("Купити курс", "#", O, "#2A1626")}
 </section>"""
-body += nextband("Наступна гілка", "Таємниця щасливої жінки", "EcoExpress.dc.html", "#D62F73", "#FFFFFF", "Експрес-курс, знижка 90% до кінця доби")
+body += nextband("Наступна гілка", "Таємниця щасливої жінки", "EcoExpress.dc.html", "#D62F73", "#FFFFFF", "Экспресс-курс, 550 ₴")
 write("EcoAbundance.dc.html", "Жіноча магія достатку", body, 2150)
 
 # ---------- Express (rose)
 R = "#D62F73"
 timer = f"""<div style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 560px">
-<div><div style="font-size: 15px; color: #5A4756">Знижка 90% і бонуси ще</div><div style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em">{{{{hh}}}}:{{{{mm}}}}:{{{{ss}}}}</div></div>
-{btn("Записатися", "#join", R, "#FFFFFF")}
+<div><div style="font-size: 15px; color: #5A4756">Экспресс-курс в записи</div><div style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 500; letter-spacing: -0.01em">550 ₴</div></div>
+{btn("Купить курс", "checkout.html?p=tayemnytsia", R, "#FFFFFF")}
 </div>"""
 body = hero("Експрес-курс", "Таємниця щасливої жінки",
     "Як розпакувати свою жіночу суперсилу, отримати мислення багатства й жити в достатку — розуміючи свої кармічні задачі та не зраджуючи собі.",
-    timer, "dream", "50% 45%", R, "left", sticker="−90%", sfg="#FFFFFF")
-body += facts([("Формат", "експрес-курс у записі"), ("Старт", "[дата]"), ("Знижка", "90% до кінця доби"), ("Бонуси", "при записі сьогодні")])
+    timer, "dream", "50% 45%", R, "left", sticker="550 ₴", sfg="#FFFFFF")
+body += facts([("Формат", "експрес-курс у записі"), ("Старт", "сразу после оплаты"), ("Цена", "550 ₴"), ("Доступ", "в личном кабинете")])
 body += f"""
 <section id="join" style="background: {R}; color: #FFFFFF; padding-top: 88px; padding-bottom: 88px">
 <div class="w" style="display: flex; flex-direction: column; gap: 36px">
-<h2 {H2}>Бонуси для тих, хто записався до кінця доби</h2>
+<h2 {H2}>Бонус к курсу</h2>
 <ul class="three" style="margin: 0; padding: 0; list-style: none">
 <li style="background: rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">Квантова медитація</strong><span style="color: #FFE3EE">Авторська практика для активації жіночності та суперсили.</span></li>
-<li style="background: rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">[Бонус]</strong><span style="color: #FFE3EE">[Опис однією фразою]</span></li>
-<li style="background: rgba(255,255,255,0.12); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><strong style="font-size: 19px">[Бонус]</strong><span style="color: #FFE3EE">[Опис однією фразою]</span></li>
 </ul>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #FFFFFF; color: #2A1626; border-radius: 24px; padding: 24px 28px">
 <div><span style="font-family: Unbounded, sans-serif; font-size: 40px; font-weight: 500">550 ₴</span></div>

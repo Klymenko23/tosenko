@@ -125,7 +125,7 @@ body = f'''<section style="position: relative; background: #6A3FD0; color: #FFFF
 <h1 class="rise d1" {H1}>Квантова медитація на активацію жіночності</h1>
 <p class="rise d2" style="margin: 0; font-size: 19px; color: #E7DEFF; max-width: 30em">Авторська практика Тетяни Тосенко, з якої починають її учениці. Залиште контакт — і медитація прийде вам за кілька хвилин.</p>
 <ul class="rise d3" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-<li style="display: flex; gap: 10px; align-items: center">{star(14, "#F2B92A")}[Тривалість] — можна слухати будь-коли</li>
+<li style="display: flex; gap: 10px; align-items: center">{star(14, "#F2B92A")}Можна слухати будь-коли</li>
 <li style="display: flex; gap: 10px; align-items: center">{star(14, "#F2B92A")}Аудіо, яке зберігається у вас</li>
 <li style="display: flex; gap: 10px; align-items: center">{star(14, "#F2B92A")}Безкоштовно, без підписок</li>
 </ul>
@@ -157,7 +157,7 @@ var QS = [
 ];
 var R = {
 money: ['Жіноча магія достатку', 'Почніть з експрес-курсу на 21 день: новий рівень мислення й життя в достатку. 11 $, доступ одразу.', 'dostatok.html', '#F7941D', '#2A1626'],
-energy: ['Таємниця щасливої жінки', 'Експрес-курс про жіночу силу та кармічні задачі. Сьогодні зі знижкою 90% і бонусами.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
+energy: ['Таємниця щасливої жінки', 'Экспресс-курс о женской силе и кармических задачах. 550 ₴.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
 purpose: ['Розкриття дару', '13 эфиров с практиками духовного целительства и книга в подарок. 5 500 ₴ вместо 20 000 ₴.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF'],
 all: ['Скарбниця жіночої сили', 'Усі практики в закритому Telegram-каналі на 5 років. Знижки до 88%.', 'skarbnytsia.html', '#F2B92A', '#2A1626']
 };
@@ -261,7 +261,7 @@ body = f'''<section class="w" style="padding-top: 24px; padding-bottom: 96px; di
 <label {LBL}>Ім’я<input id="cnm" type="text" autocomplete="name" placeholder="Як до вас звертатися" {FIELD}></label>
 <label {LBL}>Email<input id="cemail" type="email" autocomplete="email" placeholder="name@mail.com" {FIELD}><span style="font-weight: 400; font-size: 14px; color: #6E5A69">Сюди прийде чек і вхід до кабінету</span></label>
 <label {LBL}>Телефон або Telegram<input id="cph" type="text" autocomplete="tel" placeholder="+380… або @нік" {FIELD}><span style="font-weight: 400; font-size: 14px; color: #6E5A69">Необов’язково — для швидкої допомоги з доступом</span></label>
-<label style="display: flex; gap: 14px; align-items: flex-start; background: #FFF6DC; border: 1.5px dashed #F2B92A; border-radius: 18px; padding: 18px; cursor: pointer">
+<label hidden style="display: none; gap: 14px; align-items: flex-start; background: #FFF6DC; border: 1.5px dashed #F2B92A; border-radius: 18px; padding: 18px; cursor: pointer">
 <input id="bump" type="checkbox" style="width: 22px; height: 22px; margin-top: 3px; accent-color: #D62F73">
 <span style="display: flex; flex-direction: column; gap: 4px"><strong>Додати медитацію «Активація жіночності» за [ціна]</strong><span style="color: #5A4756; font-size: 15px">Авторська квантова практика Тетяни — пропозиція лише на цій сторінці.</span></span>
 </label>
@@ -396,7 +396,7 @@ document.querySelectorAll('.rcard').forEach(function (r) { r.hidden = f !== 'all
 """
 body = f'''<section class="w" style="padding-top: 32px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 28px">
 <h1 class="rise" {H1}>Відгуки учениць</h1>
-<p class="rise d1" style="margin: 0; font-size: 19px; color: #5A4756; max-width: 32em">Слова жінок, які пройшли тета-сесії, медитації та курси Тетяни.</p>
+<p class="rise d1" style="margin: 0; font-size: 19px; color: #5A4756; max-width: 32em">Слова женщин, которые прошли тета-сессии, медитации и курсы Татьяны.</p>
 <div class="rev">{cards}</div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; background: #F3EEFC; border-radius: 28px; padding: 28px 32px">
 <div style="display: flex; align-items: center; gap: 16px"><span class="bob">{fairy(70)}</span><span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px">Готові почати свою історію?</span></div>
@@ -436,9 +436,9 @@ def ccard(color, tint, title, meta, pct, href, cta):
 </a>"""
 tabs = "".join(f'<a class="tab2" href="{h}"{" aria-current=\"page\"" if i == 0 else ""}>{ic(k, 18)}{t}</a>' for i, (k, t, h) in enumerate([("courses", "Мої курси", "kabinet.html"), ("med", "Медитації", "#"), ("cal", "Розклад", "#"), ("shop", "Магазин курсів", "skarbnytsia.html"), ("user", "Профіль", "#")]))
 lessons = "".join(f"""<li class="lrow"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {bg}; color: {fg}">{ic(k, 18)}</span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">{t}</strong><span style="font-size: 14px; color: #6E5A69">{m}</span></span><span style="font-size: 14px; font-weight: 600; color: {fg}">{r}</span></li>""" for k, bg, fg, t, m, r in [
- ("check", "#E6F4EA", "#2F7A4B", "День 7 · [назва уроку]", "Жіноча магія достатку", "Пройдено"),
- ("play", "#FFF1E2", "#B35A00", "День 8 · [назва уроку]", "Жіноча магія достатку", "Зараз"),
- ("lock", "#F3EEFC", "#6A3FD0", "День 9 · [назва уроку]", "Відкриється завтра", "Завтра")])
+ ("check", "#E6F4EA", "#2F7A4B", "День 7", "Жіноча магія достатку", "Пройдено"),
+ ("play", "#FFF1E2", "#B35A00", "День 8", "Жіноча магія достатку", "Зараз"),
+ ("lock", "#F3EEFC", "#6A3FD0", "День 9", "Відкриється завтра", "Завтра")])
 body = f"""<div class="apphead">
 <div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 10px">
 <a href="index.html" style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 17px; text-decoration: none; white-space: nowrap">Тетяна Тосенко</a>
@@ -461,7 +461,7 @@ body = f"""<div class="apphead">
 <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; width: 100%">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #B35A00"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F7941D"></span>Продовжити навчання</span>
 <span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.2">Жіноча магія достатку</span>
-<span style="color: #5A4756">День 8 · [назва уроку]</span>
+<span style="color: #5A4756">День 8</span>
 <span class="pb"><i style="width: 38%; background: #F7941D"></i></span>
 <span style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 14px; color: #6E5A69">8 з 21 днів</span>{btn("Продовжити урок", "#", "#2A1626")}</span>
 </div>
@@ -482,7 +482,7 @@ body = f"""<div class="apphead">
 <a href="skarbnytsia.html" class="card2" style="text-decoration: none; padding: 22px; display: flex; flex-direction: column; gap: 14px; background: #F3EEFC; border-style: dashed; border-color: rgba(106,63,208,.35)">
 <span style="display: flex; align-items: center; gap: 10px; color: #6A3FD0">{ic("lock", 18)}<span style="font-size: 14px; font-weight: 600">Доступно у VIP</span></span>
 <span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 18px; line-height: 1.25">Розкриття дару</span>
-<span style="color: #5A4756; font-size: 15px">13 занять про призначення, ≈26 годин</span>
+<span style="color: #5A4756; font-size: 15px">13 эфиров и книга в подарок</span>
 <span style="margin-top: auto; font-weight: 700; color: #6A3FD0">Відкрити у VIP</span>
 </a>
 </div>
@@ -501,7 +501,7 @@ body = f"""<div class="apphead">
 <section class="card2 c5" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 14px; font-weight: 700; color: #6A3FD0">Медитація дня</span>
 <span style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.2">Квантова медитація на жіночність</span>
-<span style="color: #6E5A69; font-size: 15px">[Тривалість] · з курсу «Таємниця щасливої жінки»</span>
+<span style="color: #6E5A69; font-size: 15px">З курсу «Таємниця щасливої жінки»</span>
 <div style="display: flex; align-items: center; gap: 14px; margin-top: 4px">
 <button id="play" type="button" aria-pressed="false" aria-label="Слухати" style="width: 56px; height: 56px; border-radius: 50%; border: none; background: #6A3FD0; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{ic("play", 22)}</button>
 <span class="pb" style="flex: 1"><i id="pbar" style="width: 0%; background: #6A3FD0; transition: width .5s linear"></i></span>
@@ -636,7 +636,7 @@ TT.emailLogin(em, document.getElementById('rname').value.trim()).then(done).catc
 } else done();
 });
 """
-page("reyestratsiia", "Реєстрація — Тетяна Тосенко", "Створіть акаунт, щоб навчатися в особистому кабінеті.", body, REG_CSS, REG_JS, plain=True, robots='<meta name="robots" content="noindex">\n')
+page("reyestratsiia", "Вход в кабинет — Татьяна Тосенко", "Вход в личный кабинет ученицы.", body, REG_CSS, REG_JS, plain=True, robots='<meta name="robots" content="noindex">\n')
 print("ok")
 
 # ---------------- zapys
