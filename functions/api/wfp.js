@@ -1,4 +1,4 @@
-import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin, tg } from '../../lib/core.js';
+import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin, tg, isEmail, isTechEmail, setEmail } from '../../lib/core.js';
 import { hmacMd5 } from '../../lib/md5.js';
 
 async function readBody(request) {
@@ -38,6 +38,17 @@ export async function onRequestPost({ request, env }) {
   const email = (b.email || order.email || '').toLowerCase();
   const userId = order.user_id || await ensureUser(env, { email, name: order.name });
   await d.update('orders', `id=eq.${encodeURIComponent(order.id)}`, { status: 'paid', paid_at: new Date().toISOString(), user_id: userId, raw: { ...(order.raw || {}), wfp: b } });
+
+  // Paid from a Telegram-only cabinet: the email from the order becomes its login,
+  // so signing in by email later opens the same cabinet instead of an empty new one.
+  if (isEmail(email)) {
+    const [acc] = await d.select('profiles', `select=email&id=eq.${encodeURIComponent(userId)}`).catch(() => []);
+    if (acc && isTechEmail(acc.email)) {
+      const taken = await d.select('profiles', `select=id&email=eq.${encodeURIComponent(email)}&limit=1`).catch(() => [{}]);
+      if (!taken.length) await setEmail(env, userId, email).catch(() => null);
+      else if (taken[0].id && taken[0].id !== userId) await notifyAdmin(env, `ℹ️ ${esc(email)} оплатила из кабинета через Telegram, а эта почта уже есть в другом кабинете. Пусть привяжет Telegram в «Настройках входа», кабинеты объединятся.`);
+    }
+  }
 
   const products = (order.raw && order.raw.products) || [order.product_id];
   const links = await d.select('product_courses', `select=course_id&product_id=in.(${products.map(encodeURIComponent).join(',')})`);
