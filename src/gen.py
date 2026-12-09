@@ -85,7 +85,7 @@ H2 = 'style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; fo
 def btn(text, href, bg, fg):
     return f'<a class="btn" href="{href}" style="background: {bg}; color: {fg}; text-decoration: none; border-radius: 999px; padding: 18px 30px; font-weight: 700; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center">{text}</a>'
 
-def hero(kicker, title, lead, actions, img, pos, color, blob_side="right", sticker="", sfg="#2A1626"):
+def hero(kicker, title, lead, actions, img, pos, color, blob_side="right", sticker="", sfg="#2A1626", spos="right: 18px; bottom: 24px"):
     side = "right: -36px; top: -36px" if blob_side == "right" else "left: -36px; bottom: -36px"
     return f"""
 <section class="w hero" style="padding-top: 24px; padding-bottom: 88px">
@@ -101,7 +101,7 @@ def hero(kicker, title, lead, actions, img, pos, color, blob_side="right", stick
 <span aria-hidden="true" style="position: absolute; right: 12%; bottom: -14px; z-index: 2; animation: tw 2.4s ease-in-out .7s infinite">{star(16, color)}</span>
 <img class="ph" src="{IMG[img]}" alt="Тетяна Тосенко" style="position: relative; display: block; width: 100%; object-fit: cover; object-position: {pos}; border-radius: 32px">
 <span class="bob" style="position: absolute; left: 14px; top: 14px; z-index: 3; animation-duration: 3.2s">{fairy(84)}</span>
-{('<span aria-hidden="true" style="position: absolute; right: 18px; bottom: 24px; z-index: 3; width: 104px; height: 104px; border-radius: 50%; background: ' + color + '; color: ' + sfg + '; display: flex; align-items: center; justify-content: center; text-align: center; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.1; box-shadow: 0 12px 26px rgba(42,22,38,.2)"><span class="spin" style="position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed ' + sfg + '"></span>' + sticker + '</span>') if sticker else ''}
+{('<span aria-hidden="true" style="position: absolute; ' + spos + '; z-index: 3; width: 104px; height: 104px; border-radius: 50%; background: ' + color + '; color: ' + sfg + '; display: flex; align-items: center; justify-content: center; text-align: center; font-family: Unbounded, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.1; box-shadow: 0 12px 26px rgba(42,22,38,.2)"><span class="spin" style="position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed ' + sfg + '"></span>' + sticker + '</span>') if sticker else ''}
 </div>
 </section>"""
 
@@ -126,7 +126,7 @@ O, OT = "#F7941D", "#B35A00"
 body = hero("Експрес-курс · 21 день".replace(" · ", ", "), "Жіноча магія достатку",
     "Як за 21 день вийти на новий рівень мислення й прийти до гармонійного життя в достатку. Легкий старт, щоб познайомитися з підходом Тетяни.",
     f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">{btn("Купить за 377 ₴", "#buy", O, "#2A1626")}<span style="color: #5A4756">21 день практик в Telegram-боте</span></div>',
-    "self", "55% 38%", O, sticker="21<br>день")
+    "self", "55% 38%", O, sticker="21<br>день", spos="right: 18px; top: 18px")
 body += facts([("Длительность", "21 день"), ("Формат", "Telegram-бот"), ("Каждое утро", "в 06:00"), ("Цена", "377 ₴")])
 body += f"""
 
