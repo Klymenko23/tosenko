@@ -98,7 +98,7 @@ async function giveLogin(env, request, chat_id, from) {
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML',
     text: '🔐 <b>Вход в личный кабинет</b>\n\nНажмите кнопку ниже, и вы сразу окажетесь в кабинете. Ссылка одноразовая и действует час.',
-    reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🌐 Ссылка для Chrome или Safari', callback_data: 'loginlink' }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
+    reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
   });
 }
 
