@@ -3,7 +3,6 @@ import { json, esc, db, ensureUser, loginLink, tg, notifyAdmin, siteUrl, verify,
 // Telegram bot: menu with screens, free meditation, login to the cabinet.
 
 const TANYA = 'https://t.me/Tatyanatosenko';
-const KUNDALINI = 'https://t.me/TatyanaTosenkoobot';
 
 function screens(env, site, name) {
   const back = [{ text: '⬅️ Назад', callback_data: 'menu' }];
@@ -40,7 +39,7 @@ function screens(env, site, name) {
     kundalini: {
       text: `🧘‍♀️ <b>Пространство Кундалини</b>\n\nПространство для женщин, где через кундалини-йогу вы возвращаете себе энергию, опору и внутреннюю гармонию. Практики, которые меняют состояние и жизнь.\n\n📅 Подписка на 30 дней: полный доступ к каналу с практиками и материалами.\n\n🔥 <s>3 999 ₴</s> → <b>2 799 ₴</b>`,
       kb: [
-        [{ text: '✨ Оформить подписку', url: KUNDALINI }],
+        [{ text: '✨ Оформить подписку', callback_data: 'buy_kundalini' }],
         back,
       ],
     },
@@ -87,6 +86,17 @@ async function giveGift(env, site, chat_id, from, source) {
       [{ text: '📚 Курсы', callback_data: 'courses' }, { text: '🔮 Личная работа', callback_data: 'sessions' }],
       [{ text: '🏠 Главное меню', callback_data: 'menu' }],
     ] },
+  });
+}
+
+// Payment for Kundalini on the site, already signed in: after payment the bot sends the group link here.
+async function buyKundalini(env, request, site, chat_id, from) {
+  const userId = await ensureUser(env, { telegram: from, name: from.first_name });
+  const link = await loginLink(env, request, userId, '/checkout?p=kundalini').catch(() => `${site}/checkout?p=kundalini`);
+  await tg(env, 'sendMessage', {
+    chat_id, parse_mode: 'HTML',
+    text: '🧘‍♀️ <b>Пространство Кундалини, 30 дней</b>\n\n<s>3 999 ₴</s> → <b>2 799 ₴</b>\n\nНажмите кнопку и оплатите картой, Apple Pay или Google Pay. Сразу после оплаты я пришлю сюда ссылку на закрытую группу.',
+    reply_markup: { inline_keyboard: [[{ text: '💳 Оплатить 2 799 ₴', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
   });
 }
 
@@ -176,6 +186,7 @@ export async function onRequestPost({ request, env }) {
       else if (action === 'login') await giveLogin(env, request, chat_id, from);
       else if (/^lgok_[0-9a-f]{20}$/.test(action)) await confirmSiteLogin(env, cb, from, action.slice(5));
       else if (action === 'loginlink') await giveBrowserLink(env, request, chat_id, from);
+      else if (action === 'buy_kundalini') await buyKundalini(env, request, site, chat_id, from);
       return json({ ok: true });
     }
 

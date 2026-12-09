@@ -165,7 +165,7 @@
     }
     var t = new URLSearchParams(location.search).get('t');
     var ready = t ? sb().then(function (c) {
-      history.replaceState(null, '', location.pathname);
+      var q = new URLSearchParams(location.search); q.delete('t'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
       return c.auth.verifyOtp({ token_hash: t, type: 'magiclink' });
     }).catch(function () {}) : Promise.resolve();
     ready.then(go);

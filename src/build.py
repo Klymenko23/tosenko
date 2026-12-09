@@ -85,7 +85,7 @@ var Q = {
 a: ['Жіноча магія достатку', '21 день практик у Telegram-боті. 377 ₴, доступ одразу.', 'dostatok.html', '#F7941D', '#2A1626'],
 b: ['Таємниця щасливої жінки', 'Экспресс-курс о женской силе и кармических задачах. 550 ₴.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
 c: ['Целитель. Раскрытие дара', '13 эфиров с практиками духовного целительства. 5 500 ₴ вместо 20 000 ₴, книга в подарок.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF', ['Для лёгкого старта: «Магия женского достатка», 21 утренняя настройка за 377 ₴', 'dostatok.html']],
-d: ['Пространство Кундалини', 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', 'https://t.me/TatyanaTosenkoobot', '#F2B92A', '#2A1626']
+d: ['Пространство Кундалини', 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', 'checkout.html?p=kundalini', '#F2B92A', '#2A1626']
 };
 var btns = document.querySelectorAll('.qopt');
 btns.forEach(function (b) {
@@ -308,6 +308,7 @@ def to_uk(h):
     h = _re.sub(r'(src|href|content)="(img/|assets/|f/)', r'\1="../\2', h)
     h = _re.sub(r'href="((?:' + "|".join(_re.escape(x) for x in APP_PAGES) + r')[^"]*)"', r'href="../\1"', h)
     h = h.replace('href="../oferta.html"', 'href="../oferta.html#uk"')
+    h = _re.sub(r"'((?:" + "|".join(_re.escape(x) for x in APP_PAGES) + r")[^']*)'", r"'../\1'", h)
     return h
 ZOOM_CSS = "<style>@media (max-width:640px){body{zoom:.9}}</style>"
 for fn in os.listdir(OUT):

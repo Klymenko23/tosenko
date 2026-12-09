@@ -1,4 +1,4 @@
-import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin } from '../../lib/core.js';
+import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin, tg } from '../../lib/core.js';
 import { hmacMd5 } from '../../lib/md5.js';
 
 async function readBody(request) {
@@ -46,11 +46,18 @@ export async function onRequestPost({ request, env }) {
   }
 
   const link = await loginLink(env, request, userId).catch(() => null);
+  const group = products.includes('kundalini') ? (env.KUNDALINI_GROUP || 'https://t.me/+edcHuhu3ztxkMWUy') : '';
+  if (group) {
+    const [prof] = await d.select('profiles', `select=telegram_id&id=eq.${encodeURIComponent(userId)}`).catch(() => []);
+    if (prof && prof.telegram_id) await tg(env, 'sendMessage', { chat_id: prof.telegram_id, text: '🧘‍♀️ Оплата прошла, добро пожаловать в Пространство Кундалини! Вход в группу по кнопке ниже.', reply_markup: { inline_keyboard: [[{ text: 'Войти в группу', url: group }]] } }).catch(() => null);
+  }
   await sendMail(env, {
     to: email,
     subject: 'Доступ к курсу открыт',
     html: mailLayout('Спасибо, оплата прошла',
-      `<p style="margin:0 0 10px;line-height:1.6">Курс уже ждёт вас в личном кабинете. Нажмите кнопку, чтобы войти без пароля.</p>
+      (group ? `<p style="margin:0 0 10px;line-height:1.6">Добро пожаловать в Пространство Кундалини! Нажмите кнопку, чтобы войти в закрытую группу в Telegram.</p>
+      ${mailButton(group, 'Войти в группу')}
+      <p style="margin:14px 0 10px;line-height:1.6">Ссылка также лежит в личном кабинете.</p>` : `<p style="margin:0 0 10px;line-height:1.6">Курс уже ждёт вас в личном кабинете. Нажмите кнопку, чтобы войти без пароля.</p>`) + `
       ${link ? mailButton(link, 'Войти в кабинет') : ''}
       <p style="margin:18px 0 0;line-height:1.6;color:#5A4756">Номер заказа: ${esc(order.id)}</p>`),
   });
