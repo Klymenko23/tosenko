@@ -82,10 +82,10 @@ body = body[:m.start()] + res + body[m.end():]
 body = body.replace('<span style="font-size: 17px; max-width: 26em" id="qtext"><', '<span id="qtext" style="font-size: 17px; max-width: 26em"><')
 hub_js = """
 var Q = {
-a: ['Жіноча магія достатку', '21 день, щоб вийти на новий рівень мислення. 11 $, доступ одразу, можна частинами.', 'dostatok.html', '#F7941D', '#2A1626'],
+a: ['Жіноча магія достатку', '21 день практик у Telegram-боті. 377 ₴, доступ одразу.', 'dostatok.html', '#F7941D', '#2A1626'],
 b: ['Таємниця щасливої жінки', 'Экспресс-курс о женской силе и кармических задачах. 550 ₴.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
 c: ['Целитель. Раскрытие дара', '13 эфиров с практиками духовного целительства. 5 500 ₴ вместо 20 000 ₴, книга в подарок.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF'],
-d: ['Скарбниця жіночої сили', 'Три пакети практик у Telegram на 5 років, знижки до 88%.', 'skarbnytsia.html', '#F2B92A', '#2A1626']
+d: ['Пространство Кундалини', 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', 'https://t.me/TatyanaTosenkoobot', '#F2B92A', '#2A1626']
 };
 var btns = document.querySelectorAll('.qopt');
 btns.forEach(function (b) {

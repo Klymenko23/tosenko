@@ -24,7 +24,7 @@ function screens(env, site, name) {
       kb: [
         [{ text: '🔮 Раскрытие дара', url: `${site}/rozkryttia-daru` }],
         [{ text: '🌸 Тайна', url: `${site}/tayemnytsia` }, { text: '🟠 Достаток', url: `${site}/dostatok` }],
-        [{ text: '🎧 Медитации', url: `${site}/checkout?p=kvant` }, { text: '👑 Сокровищница', url: `${site}/skarbnytsia` }],
+        [{ text: '🎧 Медитации', url: `${site}/checkout?p=kvant` }, { text: '🧘‍♀️ Кундалини', callback_data: 'kundalini' }],
         back,
       ],
     },

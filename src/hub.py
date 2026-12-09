@@ -7,7 +7,7 @@ IMG = {"selfc": "/_blob/5e1fc0a7d3b94c2e8f6a1b2c3d4e5f60", "nam": "/_blob/7a3b1c
        "dream": "/_blob/f8f3fc00579fa5a01ba6aef0ed5436d9", "lap": "/_blob/e72e26598a09e66c1da7f272bc821811"}
 H2 = 'style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.03em"'
 
-ticker_items = ["21 день до мислення достатку", "кундалини-йога в Telegram", "13 эфиров «Раскрытия дара»", "доступ на 5 років", "оплата частинами", "навчайтеся в особистому кабінеті"]
+ticker_items = ["21 день до мислення достатку", "кундалини-йога в Telegram", "13 эфиров «Раскрытия дара»", "тета-разбор онлайн", "оплата частинами", "навчайтеся в особистому кабінеті"]
 tick = "".join(f'<span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">{t}{star(12, "#D62F73")}</span>' for t in ticker_items)
 
 sparks = "".join(f'<span class="trail" style="animation-delay: {0.18*i:.2f}s">{star(10 - i, ["#F2B92A", "#D62F73", "#6A3FD0", "#F7941D"][i % 4])}</span>' for i in range(1, 5))
@@ -133,7 +133,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 </div>
 </div>
 <span class="bob" aria-hidden="true" style="position: absolute; left: -48px; top: 30%; z-index: 2">{fairy(92)}</span>
-<a href="#branches" style="position: absolute; right: -22px; bottom: 36px; z-index: 2; background: #FFFFFF; border-radius: 18px; padding: 12px 16px; text-decoration: none; color: #2A1626; box-shadow: 0 18px 40px -16px rgba(42,22,38,.35); display: flex; flex-direction: column; gap: 2px"><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15px">4 авторські курси</strong><span style="font-size: 13px; color: #5A4756">від 11 $, доступ одразу</span></a>
+<a href="#branches" style="position: absolute; right: -22px; bottom: 36px; z-index: 2; background: #FFFFFF; border-radius: 18px; padding: 12px 16px; text-decoration: none; color: #2A1626; box-shadow: 0 18px 40px -16px rgba(42,22,38,.35); display: flex; flex-direction: column; gap: 2px"><strong style="font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15px">Курсы и практики</strong><span style="font-size: 13px; color: #5A4756">від 11 $, доступ одразу</span></a>
 </div>
 </section>
 
@@ -153,7 +153,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 <div class="oring" style="inset: 20%; animation-duration: 80s; animation-delay: -0s"><a href="EcoAbundance.dc.html" class="oplan pAb" style="width: 96px; height: 96px; margin-left: -48px; margin-top: -48px; background: #F7941D; color: #2A1626; box-shadow: 0 16px 36px rgba(247,148,29,.45); animation-duration: 80s; animation-delay: -0s"><strong>Достаток</strong><span>21 день</span></a></div>
 <div class="oring" style="inset: 6%; animation-duration: 80s; animation-delay: -20s"><a href="EcoExpress.dc.html" class="oplan pTa" style="width: 88px; height: 88px; margin-left: -44px; margin-top: -44px; background: #D62F73; color: #FFFFFF; box-shadow: 0 16px 36px rgba(214,47,115,.45); animation-duration: 80s; animation-delay: -20s"><strong>Таємниця</strong><span>550 ₴</span></a></div>
 <div class="oring" style="inset: 20%; border-color: transparent; animation-duration: 80s; animation-delay: -40s"><a href="EcoGift.dc.html" class="oplan pGi" style="width: 104px; height: 104px; margin-left: -52px; margin-top: -52px; background: #6A3FD0; color: #FFFFFF; box-shadow: 0 16px 36px rgba(106,63,208,.45); animation-duration: 80s; animation-delay: -40s"><strong>Розкриття дару</strong><span>5 500 ₴</span></a></div>
-<div class="oring" style="inset: 6%; border-color: transparent; animation-duration: 80s; animation-delay: -60s"><a href="EcoTreasury.dc.html" class="oplan pTr" style="width: 100px; height: 100px; margin-left: -50px; margin-top: -50px; background: #F2B92A; color: #2A1626; box-shadow: 0 16px 36px rgba(242,185,42,.5); animation-duration: 80s; animation-delay: -60s"><strong>Скарбниця</strong><span>від 666 ₴</span></a></div>
+<div class="oring" style="inset: 6%; border-color: transparent; animation-duration: 80s; animation-delay: -60s"><a href="#kundalini" class="oplan pTr" style="width: 100px; height: 100px; margin-left: -50px; margin-top: -50px; background: #F2B92A; color: #2A1626; box-shadow: 0 16px 36px rgba(242,185,42,.5); animation-duration: 80s; animation-delay: -60s"><strong>Кундалини</strong><span>30 дней</span></a></div>
 </div>
 </div>
 <div class="bento">
@@ -161,8 +161,8 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 <a href="EcoAbundance.dc.html" class="card cc s7" style="--c: #F7941D; background-color: #F7941D; color: #2A1626">
 <div class="cbody">
 <span class="ctl">Жіноча магія достатку</span>
-<span class="cds">Новий рівень мислення та гармонійне життя в достатку. Доступ одразу, оплата частинами.</span>
-<span class="crow"><span class="cpr">11 $ <s>99 $</s></span></span>
+<span class="cds">21 день практик в Telegram-боте. Новый уровень мышления и жизнь в достатке.</span>
+<span class="crow"><span class="cpr">377 ₴</span></span>
 </div>
 <div class="cph"><img class="zself" src="{IMG["selfc"]}" alt="" style="object-position: 50% 40%"><span class="glchip"><i style="background: #F7941D"></i>Експрес-курс · 21 день</span></div>
 </a>
@@ -171,7 +171,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 <div class="cph"><img src="{IMG["dream"]}" alt="" style="object-position: 50% 42%"><span class="glchip"><i style="background: #FFFFFF"></i>Експрес-курс</span><span class="glbadge">550 ₴</span></div>
 <div class="cbody">
 <span class="ctl">Таємниця щасливої жінки</span>
-<span class="cds" style="color: rgba(255,255,255,.85)">Бонуси діють до кінця доби.</span>
+<span class="cds" style="color: rgba(255,255,255,.85)">О женской силе и кармических задачах.</span>
 <span class="crow"><span></span></span>
 </div>
 </a>
@@ -181,16 +181,16 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 <div class="cbody">
 <span class="ctl">Розкриття дару</span>
 <span class="cds" style="color: #E7DEFF">Маятник, глубинные убеждения, тета-состояние. 13 эфиров, 5 500 ₴ и книга в подарок.</span>
-<span class="crow"><span style="font-weight: 600; font-size: 15px">Входить у пакет VIP</span></span>
+<span class="crow"><span style="font-weight: 600; font-size: 15px">5 500 ₴ <s style="opacity:.6;font-weight:500">20 000 ₴</s></span></span>
 </div>
 </a>
 
-<a href="EcoTreasury.dc.html" class="card cc s7" style="--c: #F2B92A; background-color: #F2B92A; color: #2A1626">
-<div class="cph"><img src="{IMG["lap"]}" alt="" style="object-position: 62% 45%"><span class="glchip"><i style="background: #2A1626"></i>Усі практики на 5 років</span></div>
+<a href="#kundalini" class="card cc s7" style="--c: #F2B92A; background-color: #F2B92A; color: #2A1626">
+<div class="cph"><img src="{IMG["self"]}" alt="" style="object-position: 50% 30%"><span class="glchip"><i style="background: #2A1626"></i>Подписка · 30 дней</span></div>
 <div class="cbody">
-<span class="ctl">Скарбниця жіночої сили</span>
-<span class="cpk"><span>Базовий<b>666 ₴</b></span><span>Розширений<b>998 ₴</b></span><span>VIP<b>3 740 ₴</b></span></span>
-<span class="crow"><span style="font-weight: 600; font-size: 15px">Знижки до 88%</span></span>
+<span class="ctl">Пространство Кундалини</span>
+<span class="cpk"><span>30 дней<b>2 799 ₴</b></span></span>
+<span class="crow"><span style="font-weight: 600; font-size: 15px">Практики кундалини-йоги в Telegram</span></span>
 </div>
 </a>
 </div>
@@ -336,10 +336,10 @@ this.state = {{ picked: null }};
 }}
 renderVals() {{
 const opts = [
-{{ id: 'a', label: 'Спробувати без великих вкладень', title: 'Жіноча магія достатку', text: '21 день, щоб вийти на новий рівень мислення. 11 $, доступ одразу, можна частинами.', href: 'EcoAbundance.dc.html', bg: '#F7941D', fg: '#2A1626' }},
+{{ id: 'a', label: 'Спробувати без великих вкладень', title: 'Жіноча магія достатку', text: '21 день практик в Telegram-боте. 377 ₴, доступ сразу.', href: 'EcoAbundance.dc.html', bg: '#F7941D', fg: '#2A1626' }},
 {{ id: 'b', label: 'Повернути собі енергію та радість', title: 'Таємниця щасливої жінки', text: 'Експрес-курс про жіночу силу та кармічні задачі. 550 ₴.', href: 'EcoExpress.dc.html', bg: '#D62F73', fg: '#FFFFFF' }},
 {{ id: 'c', label: 'Зрозуміти своє призначення', title: 'Розкриття дару', text: '13 эфиров с практиками духовного целительства. 5 500 ₴, книга в подарок.', href: 'EcoGift.dc.html', bg: '#6A3FD0', fg: '#FFFFFF' }},
-{{ id: 'd', label: 'Отримати все й надовго', title: 'Скарбниця жіночої сили', text: 'Три пакети практик у Telegram на 5 років, знижки до 88%.', href: 'EcoTreasury.dc.html', bg: '#F2B92A', fg: '#2A1626' }}
+{{ id: 'd', label: 'Вернуть энергию через тело', title: 'Пространство Кундалини', text: 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', href: '#kundalini', bg: '#F2B92A', fg: '#2A1626' }}
 ];
 const picked = this.state.picked;
 const res = opts.find((o) => o.id === picked) || opts[0];

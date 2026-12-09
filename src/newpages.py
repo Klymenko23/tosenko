@@ -159,7 +159,7 @@ var R = {
 money: ['Жіноча магія достатку', 'Почніть з експрес-курсу на 21 день: новий рівень мислення й життя в достатку. 11 $, доступ одразу.', 'dostatok.html', '#F7941D', '#2A1626'],
 energy: ['Таємниця щасливої жінки', 'Экспресс-курс о женской силе и кармических задачах. 550 ₴.', 'tayemnytsia.html', '#D62F73', '#FFFFFF'],
 purpose: ['Розкриття дару', '13 эфиров с практиками духовного целительства и книга в подарок. 5 500 ₴ вместо 20 000 ₴.', 'rozkryttia-daru.html', '#6A3FD0', '#FFFFFF'],
-all: ['Скарбниця жіночої сили', 'Усі практики в закритому Telegram-каналі на 5 років. Знижки до 88%.', 'skarbnytsia.html', '#F2B92A', '#2A1626']
+all: ['Пространство Кундалини', 'Практики кундалини-йоги в Telegram. 30 дней за 2 799 ₴.', 'https://t.me/TatyanaTosenkoobot', '#F2B92A', '#2A1626']
 };
 var step = 0, ans = [];
 var qt = document.getElementById('qtitle'), qo = document.getElementById('qopts'), qn = document.getElementById('qnum'), bar = document.getElementById('qbar');
