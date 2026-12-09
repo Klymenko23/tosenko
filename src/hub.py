@@ -177,7 +177,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 </a>
 
 <a href="EcoGift.dc.html" class="card cc s5 col" style="--c: #6A3FD0; background-color: #6A3FD0; color: #FFFFFF">
-<div class="cph"><img src="{IMG["nam"]}" alt="" style="object-position: 50% 22%"><span class="glchip"><i style="background: #F2B92A"></i>Флагманський курс</span></div>
+<div class="cph"><img src="{IMG["lap"]}" alt="" style="object-position: 62% 45%"><span class="glchip"><i style="background: #F2B92A"></i>Флагманський курс</span></div>
 <div class="cbody">
 <span class="ctl">Розкриття дару</span>
 <span class="cds" style="color: #E7DEFF">Маятник, глубинные убеждения, тета-состояние. 13 эфиров, 5 500 ₴ и книга в подарок.</span>
@@ -186,7 +186,7 @@ a,button{{color:#2A1626}}a:focus-visible,button:focus-visible{{outline:2px solid
 </a>
 
 <a href="#kundalini" class="card cc s7" style="--c: #F2B92A; background-color: #F2B92A; color: #2A1626">
-<div class="cph"><img src="{IMG["self"]}" alt="" style="object-position: 50% 30%"><span class="glchip"><i style="background: #2A1626"></i>Подписка · 30 дней</span></div>
+<div class="cph"><img src="{IMG["nam"]}" alt="" style="object-position: 50% 22%"><span class="glchip"><i style="background: #2A1626"></i>Подписка · 30 дней</span></div>
 <div class="cbody">
 <span class="ctl">Пространство Кундалини</span>
 <span class="cpk"><span>30 дней<b>2 799 ₴</b></span></span>
