@@ -520,6 +520,15 @@ KCSS = """body[data-page=kabinet] footer{display:none}
 .kchip span{display:none}
 .kout{display:none}
 }
+.kmini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpill{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;text-decoration:none;transition:transform .2s}
+.kpill:hover{transform:translateY(-2px)}
+.kpill .ki{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:rgba(255,255,255,.18)}
+.kpill b{display:block;font-size:15px}.kpill small{font-size:13px;opacity:.8}
+.kpill.kmed{background:linear-gradient(135deg,#6A3FD0,#3B1F7A);color:#FFFFFF}
+.kpill.ksess{background:#FFFFFF;border:1px solid rgba(42,22,38,.08);color:#2A1626}.kpill.ksess .ki{background:#F3EEFC}
+.kprofw{padding:0;overflow:hidden}.kprofw>summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:700;color:#6E5A69;display:flex;justify-content:space-between}.kprofw>summary::after{content:"+";font-size:20px;line-height:1}.kprofw[open]>summary::after{content:"−"}.kprofw>summary::-webkit-details-marker{display:none}
+@media (max-width:960px){.kmini{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.kskel{animation:none}}"""
 body = f"""<div class="apphead">
 <div class="w khead">
@@ -537,24 +546,15 @@ body = f"""<div class="apphead">
 <section id="kcont" class="kskel" aria-busy="true"></section>
 <section class="ksec" id="kmine" hidden><div class="ksh"><h2>Мои курсы</h2></div><div id="kcourses" class="kgrid"></div></section>
 <section class="ksec" id="kmore" hidden><div class="ksh"><h2>Открыть ещё</h2><a href="index.html#branches">Все курсы</a></div><div id="kshop" class="kscroll"></div></section>
-<div class="ktri">
-<div class="ktile kmoon"><span class="kt1">Сегодня на небе</span><div style="display: flex; align-items: center; gap: 14px"><span id="moon" aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #F6D3E3; flex-shrink: 0"></span><span id="phase" class="kt2"></span></div><span id="tip" class="kt3" style="color: #E7DEFF"></span><span class="bob" style="position: absolute; right: 6px; bottom: -4px">{fairy(70)}</span></div>
-<a class="ktile kmed" href="podarunok.html" data-tg-gift><span class="kt1">Подарок от Татьяны</span><span class="kt2">Квантовая медитация на женственность</span><span class="kact"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Слушать</span></a>
-<div class="ktile ksess"><span class="kt1" style="color: #6A3FD0">Лично с Татьяной</span><span class="kt2">Тета-разбор</span><div id="bklist"></div><a class="kact" href="zapys.html" style="text-decoration: none">Записаться</a></div>
+<div class="kmini">
+<a class="kpill kmed" href="podarunok.html" data-tg-gift><span class="ki">🎧</span><span><b>Медитация в подарок</b><small>Слушать в Telegram</small></span></a>
+<a class="kpill ksess" href="zapys.html"><span class="ki">🔮</span><span><b>Тета-разбор с Татьяной</b><small id="bklist">Записаться на удобное время</small></span></a>
 </div>
-<section id="profile" class="card2 kprof" hidden><div id="kprof"></div></section>
+<details class="card2 kprofw"><summary>Настройки входа</summary><section id="profile" class="kprof" hidden><div id="kprof"></div></section></details>
 </main>"""
 CAB_JS = """
 var now = new Date(), h = now.getHours();
 document.getElementById('greet').textContent = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
-var syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
-var f = ((((now.getTime() - ref) / 86400000) % syn + syn) % syn) / syn;
-var P = [[0.03, 'Новолуние', 'Время загадывать желания.'], [0.22, 'Растущий серп', 'Хорошо начинать новое.'], [0.28, 'Первая четверть', 'Время действовать.'], [0.47, 'Растущая луна', 'Энергия прибывает.'], [0.53, 'Полнолуние', 'Пик энергии и благодарности.'], [0.72, 'Убывающая луна', 'Отпускайте лишнее.'], [0.78, 'Последняя четверть', 'Подведите итоги.'], [0.97, 'Старый серп', 'Время тишины и отдыха.'], [1.01, 'Новолуние', 'Время загадывать желания.']];
-var p = P.find(function (x) { return f < x[0]; });
-document.getElementById('phase').textContent = p[1];
-document.getElementById('tip').textContent = p[2];
-var lit = f <= 0.5 ? f * 2 : (1 - f) * 2, sh = Math.round((1 - lit) * 52) * (f <= 0.5 ? 1 : -1);
-document.getElementById('moon').style.boxShadow = 'inset ' + sh + 'px 0 0 0 #2A1626, 0 0 26px rgba(246,211,227,0.35)';
 document.getElementById('kout').addEventListener('click', function () { if (window.TT && TT.on) TT.signOut(); else location.href = '/'; });
 """
 page("kabinet", "Личный кабинет — Татьяна Тосенко", "Личный кабинет ученицы.", body, CAB_CSS + KCSS, CAB_JS, plain=True, robots='<meta name="robots" content="noindex">\n')

@@ -194,14 +194,15 @@
       c.from('profiles').select('*').eq('id', uid).maybeSingle(),
       c.from('courses').select('*').order('position'),
       c.from('enrollments').select('course_id').eq('user_id', uid),
-      c.from('lessons').select('id,course_id,position,title,is_free').order('position'),
+      c.from('lessons').select('id,course_id,position,title,is_free,video_url,audio_url,body').order('position'),
       c.from('progress').select('lesson_id,done_at').eq('user_id', uid),
       c.from('bookings').select('*').eq('user_id', uid).order('created_at', { ascending: false }).limit(5),
     ]).then(function (r) {
       var mine = (r[2].data || []).map(function (e) { return e.course_id; });
       var done = {};
       (r[4].data || []).forEach(function (p) { done[p.lesson_id] = true; });
-      var lessons = r[3].data || [];
+      // The starter lesson from the database setup is a placeholder, not real content.
+      var lessons = (r[3].data || []).filter(function (l) { return !/^Вводный урок курса\. Замените/.test(l.body || ''); });
       var courses = (r[1].data || []).map(function (co) {
         var ls = lessons.filter(function (l) { return l.course_id === co.id; });
         var d = ls.filter(function (l) { return done[l.id]; }).length;
@@ -262,31 +263,37 @@
         '<span class="kbar"><i style="width:' + p + '%"></i></span>' +
         '<span><a class="kgo" href="/urok?c=' + encodeURIComponent(cont.c.id) + (cont.next && !fin ? '&l=' + cont.next.id : '') + '"><i>' + SVG('play', 16) + '</i>' + (fin ? 'Пересмотреть' : cont.done ? 'Продолжить' : 'Начать курс') + '</a></span></div>' +
         '<div class="kring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="' + r + '" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle cx="75" cy="75" r="' + r + '" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - p / 100)).toFixed(1) + '"/></svg><b>' + p + '%<small>' + cont.done + ' из ' + total + '</small></b></div>';
+    } else if (own.length) {
+      hero.style.setProperty('--c', own[0].c.color || '#6A3FD0');
+      hero.innerHTML = '<div class="kh1"><span class="keb">Доступ открыт ✓</span><h2 class="kht">' + esc(own[0].c.title) + '</h2>' +
+        '<span class="khl">Уроки скоро появятся здесь, мы сообщим в Telegram</span></div>';
     } else {
       hero.innerHTML = '<div class="kh1"><span class="keb">Ваш путь начинается здесь</span><h2 class="kht">Выберите первый курс</h2>' +
         '<span class="khl">Купленные курсы появятся здесь сами</span>' +
         '<span><a class="kgo" href="/#branches"><i>' + SVG('right', 16) + '</i>Смотреть курсы</a><a class="kgo2" href="/podarunok" data-tg-gift>Медитация в подарок</a></span></div>';
     }
 
-    if (own.length) {
+    var rest = own.filter(function (x) { return x !== cont; });
+    if (rest.length) {
       el('kmine').hidden = false;
-      el('kcourses').innerHTML = own.map(function (x) {
+      el('kmine').querySelector('h2').textContent = cont ? 'Ещё мои курсы' : 'Мои курсы';
+      el('kcourses').innerHTML = rest.map(function (x) {
         var p = pct(x.done, x.lessons.length);
         return '<a class="kcard" style="--c:' + esc(x.c.color) + '" href="/urok?c=' + encodeURIComponent(x.c.id) + '">' +
-          '<span class="kcov"><b>' + p + '%</b><small>' + (x.lessons.length && x.done >= x.lessons.length ? '✓ пройден' : esc(x.c.subtitle || 'Курс')) + '</small></span>' +
+          '<span class="kcov"><b>' + (x.lessons.length ? p + '%' : 'Скоро') + '</b><small>' + (x.lessons.length && x.done >= x.lessons.length ? '✓ пройден' : esc(x.c.subtitle || 'Курс')) + '</small></span>' +
           '<span class="kbody"><strong>' + esc(x.c.title) + '</strong><span>' + (x.lessons.length ? x.done + ' из ' + x.lessons.length + ' уроков' : 'Уроки скоро появятся') + '</span></span></a>';
       }).join('');
     }
     var more = data.courses.filter(function (x) { return !x.own; });
     if (more.length) {
       el('kmore').hidden = false;
-      el('kshop').innerHTML = more.map(function (x) {
+      el('kshop').innerHTML = more.slice(0, 6).map(function (x) {
         return '<a class="kshop" style="--c:' + esc(x.c.color) + '" href="' + esc(x.c.page || '/') + '"><i>' + SVG('lock', 18) + '</i><b>' + esc(x.c.title) + '</b><span>' + esc(x.c.subtitle || '') + '</span></a>';
       }).join('');
     }
 
     var bk = el('bklist'), nb = data.bookings.filter(function (b) { return b.status !== 'canceled' && b.status !== 'done'; })[0];
-    if (bk) bk.innerHTML = nb ? '<span class="kbk">📅 ' + esc(nb.day_label) + ', ' + esc(nb.time_label) + ' · ' + ({ new: 'ждёт подтверждения', confirmed: 'подтверждено' }[nb.status] || esc(nb.status)) + '</span>' : '<span class="kt3">Находим и меняем убеждения, которые мешают</span>';
+    if (bk && nb) bk.textContent = '📅 ' + nb.day_label + ', ' + nb.time_label + ' · ' + ({ new: 'ждёт подтверждения', confirmed: 'подтверждено' }[nb.status] || nb.status);
 
     var gift = TT.giftUrl();
     if (gift) document.querySelectorAll('[data-tg-gift]').forEach(function (a) { a.href = gift; a.target = '_blank'; a.rel = 'noopener'; });
@@ -308,7 +315,7 @@
       (mail ? '<span class="kok">✓</span>' : '<button type="button" class="kbtn" id="kmailbtn">Привязать</button><form class="kform" id="kmail" novalidate hidden><input type="email" name="email" placeholder="ваша@почта" autocomplete="email" required><button class="kbtn" type="submit">Отправить</button></form><span class="kmsg" id="kmailmsg"></span>') + '</div>' +
       '<div class="krow"><i>' + SVG('out') + '</i><span class="kname"><b>Другой браузер</b><small>открыть кабинет на компьютере</small></span><button type="button" class="kbtn l" id="kdev">Ссылка</button>' +
       '<span id="kdevbox" hidden class="kform"><input id="kdevurl" readonly aria-label="Ссылка для входа"><button type="button" class="kbtn" id="kdevcp">Скопировать</button></span><span class="kmsg" id="kdevmsg"></span></div>';
-    if (linked) { history.replaceState(null, '', location.pathname + '#profile'); setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 300); }
+    if (linked) { var dw = sec.closest('details'); if (dw) dw.open = true; history.replaceState(null, '', location.pathname + '#profile'); setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth' }); }, 300); }
     var mb = document.getElementById('kmailbtn');
     if (mb) mb.addEventListener('click', function () { mb.hidden = true; var f = document.getElementById('kmail'); f.hidden = false; f.email.focus(); });
     var dev = document.getElementById('kdev');
@@ -526,7 +533,7 @@
           c.from('enrollments').select('course_id').eq('user_id', s.user.id).eq('course_id', cid),
           c.from('profiles').select('is_admin,email,telegram_id').eq('id', s.user.id).maybeSingle(),
         ]).then(function (r2) {
-          var course = r2[0].data, ls = r2[1].data || [], done = {};
+          var course = r2[0].data, ls = (r2[1].data || []).filter(function (l) { return !/^Вводный урок курса\. Замените/.test(l.body || ''); }), done = {};
           (r2[2].data || []).forEach(function (p) { done[p.lesson_id] = true; });
           var owns = (r2[3].data || []).length > 0 || Boolean(r2[4].data && r2[4].data.is_admin);
           if (!course) { box.innerHTML = '<div class="card2 ulock"><h1 class="utitle" style="font-size:26px">Курс не найден</h1><p>Возможно, ссылка устарела.</p><a class="ubtn" href="/kabinet">Вернуться в кабинет</a></div>'; return; }

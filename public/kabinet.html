@@ -125,6 +125,15 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 .kchip span{display:none}
 .kout{display:none}
 }
+.kmini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpill{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;text-decoration:none;transition:transform .2s}
+.kpill:hover{transform:translateY(-2px)}
+.kpill .ki{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:rgba(255,255,255,.18)}
+.kpill b{display:block;font-size:15px}.kpill small{font-size:13px;opacity:.8}
+.kpill.kmed{background:linear-gradient(135deg,#6A3FD0,#3B1F7A);color:#FFFFFF}
+.kpill.ksess{background:#FFFFFF;border:1px solid rgba(42,22,38,.08);color:#2A1626}.kpill.ksess .ki{background:#F3EEFC}
+.kprofw{padding:0;overflow:hidden}.kprofw>summary{cursor:pointer;list-style:none;padding:16px 22px;font-weight:700;color:#6E5A69;display:flex;justify-content:space-between}.kprofw>summary::after{content:"+";font-size:20px;line-height:1}.kprofw[open]>summary::after{content:"−"}.kprofw>summary::-webkit-details-marker{display:none}
+@media (max-width:960px){.kmini{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.kskel{animation:none}}
 @media (max-width:960px){.nav,.login,.spk{display:none}.two{grid-template-columns:1fr;gap:32px}.w{padding:0 20px}.ord{order:-1}}
 </style>
@@ -149,49 +158,11 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 <section id="kcont" class="kskel" aria-busy="true"></section>
 <section class="ksec" id="kmine" hidden><div class="ksh"><h2>Мои курсы</h2></div><div id="kcourses" class="kgrid"></div></section>
 <section class="ksec" id="kmore" hidden><div class="ksh"><h2>Открыть ещё</h2><a href="index.html#branches">Все курсы</a></div><div id="kshop" class="kscroll"></div></section>
-<div class="ktri">
-<div class="ktile kmoon"><span class="kt1">Сегодня на небе</span><div style="display: flex; align-items: center; gap: 14px"><span id="moon" aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #F6D3E3; flex-shrink: 0"></span><span id="phase" class="kt2"></span></div><span id="tip" class="kt3" style="color: #E7DEFF"></span><span class="bob" style="position: absolute; right: 6px; bottom: -4px"><svg class="" viewBox="0 0 120 120" width="70" height="70" aria-hidden="true" style="overflow: visible">
-<defs>
-<radialGradient id="fyg" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".7"></stop><stop offset=".55" stop-color="#FAD3E6" stop-opacity=".28"></stop><stop offset="1" stop-color="#FAD3E6" stop-opacity="0"></stop></radialGradient>
-<linearGradient id="fyw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"></stop><stop offset=".5" stop-color="#E3D8FF" stop-opacity=".75"></stop><stop offset="1" stop-color="#FFC9E0" stop-opacity=".55"></stop></linearGradient>
-<linearGradient id="fyb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1626"></stop><stop offset="1" stop-color="#4B2259"></stop></linearGradient>
-<linearGradient id="fyd" x1=".7" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#6A3FD0"></stop><stop offset=".55" stop-color="#D62F73" stop-opacity=".85"></stop><stop offset="1" stop-color="#F7941D" stop-opacity=".15"></stop></linearGradient>
-</defs>
-<circle cx="60" cy="56" r="48" fill="url(#fyg)"></circle>
-<g class="wing" opacity=".8">
-<path d="M58 46 C58 26, 70 10, 80 14 C88 18, 78 36, 60 47 Z" fill="url(#fyw)" stroke="#E7C27A" stroke-width=".5"></path>
-<path d="M59 51 C70 50, 84 54, 84 62 C83 68, 70 62, 60 53 Z" fill="url(#fyw)" stroke="#E7C27A" stroke-width=".5"></path>
-</g>
-<g class="wing">
-<path d="M55 47 C42 20, 16 12, 11 27 C7 41, 32 50, 55 50 Z" fill="url(#fyw)" stroke="#E7C27A" stroke-width=".6"></path>
-<path d="M54 48 C42 38, 28 30, 17 27 M50 49 C38 46, 26 42, 14 39" fill="none" stroke="#C9B3FF" stroke-width=".5"></path>
-<path d="M55 53 C38 56, 22 70, 27 80 C32 88, 47 72, 56 55 Z" fill="url(#fyw)" stroke="#E7C27A" stroke-width=".6"></path>
-<path d="M54 55 C44 62, 36 70, 30 78" fill="none" stroke="#F4A6C8" stroke-width=".5"></path>
-</g>
-<path d="M57 55 L64 55 C71 66, 78 80, 76 93 C66 98, 52 101, 36 106 C44 93, 51 72, 57 55 Z" fill="url(#fyd)"></path>
-<path d="M60 57 C64 70, 66 84, 62 98" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".8"></path>
-<path d="M66 62 C71 74, 73 84, 72 92" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width=".7"></path>
-<path d="M58.5 37 L64.5 37 C66.5 44, 66.5 50, 64 56 L57 56 C55.5 50, 56 43, 58.5 37 Z" fill="url(#fyb)"></path>
-<path d="M64 41 C70 37, 76 31, 83 25" fill="none" stroke="#2A1626" stroke-width="2.3" stroke-linecap="round"></path>
-<path d="M58 42 C54 47, 50 52, 46 57" fill="none" stroke="#2A1626" stroke-width="2.1" stroke-linecap="round"></path>
-<path d="M61 22 C55 22, 54.5 27, 55 31 C54 38, 50 47, 43 58 C51 54, 56 46, 59 40 L62 37 Z" fill="#2A1626"></path>
-<ellipse cx="62.5" cy="29.5" rx="6" ry="7.2" fill="url(#fyb)"></ellipse>
-<path d="M68 29 L70.3 30.6 L68.3 31.4" fill="#2A1626"></path>
-<circle cx="58.5" cy="23.5" r="1.4" fill="#F2B92A"></circle>
-<line x1="83" y1="25" x2="91" y2="15" stroke="#E0B04A" stroke-width="1.3" stroke-linecap="round"></line>
-<circle cx="92.5" cy="13" r="8" fill="#F2B92A" fill-opacity=".22"></circle>
-<path class="tw" d="M92.5 5 L94.3 11.2 L100.5 13 L94.3 14.8 L92.5 21 L90.7 14.8 L84.5 13 L90.7 11.2 Z" fill="#F2B92A"></path>
-<circle class="tw" cx="101" cy="24" r="1.3" fill="#F2B92A" style="animation-delay:-.4s"></circle>
-<circle class="tw" cx="96" cy="32" r="1" fill="#F49AC1" style="animation-delay:-.8s"></circle>
-<circle class="tw" cx="104" cy="5" r="1.1" fill="#B9A2FF" style="animation-delay:-1.1s"></circle>
-<circle class="tw" cx="30" cy="104" r="1.4" fill="#F2B92A" style="animation-delay:-.3s"></circle>
-<circle class="tw" cx="24" cy="98" r="1" fill="#F49AC1" style="animation-delay:-.9s"></circle>
-<circle class="tw" cx="20" cy="108" r=".9" fill="#B9A2FF" style="animation-delay:-1.3s"></circle>
-</svg></span></div>
-<a class="ktile kmed" href="podarunok.html" data-tg-gift><span class="kt1">Подарок от Татьяны</span><span class="kt2">Квантовая медитация на женственность</span><span class="kact"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Слушать</span></a>
-<div class="ktile ksess"><span class="kt1" style="color: #6A3FD0">Лично с Татьяной</span><span class="kt2">Тета-разбор</span><div id="bklist"></div><a class="kact" href="zapys.html" style="text-decoration: none">Записаться</a></div>
+<div class="kmini">
+<a class="kpill kmed" href="podarunok.html" data-tg-gift><span class="ki">🎧</span><span><b>Медитация в подарок</b><small>Слушать в Telegram</small></span></a>
+<a class="kpill ksess" href="zapys.html"><span class="ki">🔮</span><span><b>Тета-разбор с Татьяной</b><small id="bklist">Записаться на удобное время</small></span></a>
 </div>
-<section id="profile" class="card2 kprof" hidden><div id="kprof"></div></section>
+<details class="card2 kprofw"><summary>Настройки входа</summary><section id="profile" class="kprof" hidden><div id="kprof"></div></section></details>
 </main>
 <footer style="border-top: 1px solid rgba(42,22,38,0.1)">
 <div class="w" style="padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6E5A69">
@@ -204,14 +175,6 @@ a,button{color:#2A1626}a:focus-visible,button:focus-visible,input:focus-visible,
 <script>
 var now = new Date(), h = now.getHours();
 document.getElementById('greet').textContent = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
-var syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
-var f = ((((now.getTime() - ref) / 86400000) % syn + syn) % syn) / syn;
-var P = [[0.03, 'Новолуние', 'Время загадывать желания.'], [0.22, 'Растущий серп', 'Хорошо начинать новое.'], [0.28, 'Первая четверть', 'Время действовать.'], [0.47, 'Растущая луна', 'Энергия прибывает.'], [0.53, 'Полнолуние', 'Пик энергии и благодарности.'], [0.72, 'Убывающая луна', 'Отпускайте лишнее.'], [0.78, 'Последняя четверть', 'Подведите итоги.'], [0.97, 'Старый серп', 'Время тишины и отдыха.'], [1.01, 'Новолуние', 'Время загадывать желания.']];
-var p = P.find(function (x) { return f < x[0]; });
-document.getElementById('phase').textContent = p[1];
-document.getElementById('tip').textContent = p[2];
-var lit = f <= 0.5 ? f * 2 : (1 - f) * 2, sh = Math.round((1 - lit) * 52) * (f <= 0.5 ? 1 : -1);
-document.getElementById('moon').style.boxShadow = 'inset ' + sh + 'px 0 0 0 #2A1626, 0 0 26px rgba(246,211,227,0.35)';
 document.getElementById('kout').addEventListener('click', function () { if (window.TT && TT.on) TT.signOut(); else location.href = '/'; });
 </script>
 <button type="button" class="totop" aria-label="Наверх"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
