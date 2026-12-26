@@ -910,7 +910,7 @@
   function orders(c, s, box) {
     c.from('orders').select('*').order('created_at', { ascending: false }).limit(200).then(function (r) {
       var rows = r.data || [];
-      var NAMES = { dar: 'Раскрытие дара', kvant: 'Сборник медитаций', epoha: 'Женщина новой эпохи', dostatok: 'Магия достатка', tayemnytsia: 'Тайна счастливой женщины' };
+      var NAMES = { dar: 'Раскрытие дара', kvant: 'Сборник медитаций', epoha: 'Женщина новой эпохи', dostatok: 'Магия достатка', tayemnytsia: 'Тайна счастливой женщины', kundalini: 'Пространство Кундалини', test1: 'Тестовая оплата' };
       var ST = { paid: ['Оплачено', '#2F7A4B', '#E8F5EC'], pending: ['Ждет оплаты', '#9A6A00', '#FFF4D6'], created: ['Ждет оплаты', '#9A6A00', '#FFF4D6'], expired: ['Не оплатили', '#6E5A69', '#F1EDEF'], declined: ['Отклонено', '#B23A48', '#FCEBED'], refunded: ['Возврат', '#B23A48', '#FCEBED'] };
       function st(v) { return ST[v] || [v || 'Без статуса', '#6E5A69', '#F1EDEF']; }
       var paid = rows.filter(function (x) { return x.status === 'paid'; }), sum = {};
@@ -927,8 +927,19 @@
             '<div style="font-size:14px;color:#5A4756;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name || '') + (x.email ? ', ' + esc(x.email) : '') + '</div>' +
             '<div style="font-size:12px;color:#9A8A96;margin-top:4px">' + when(x.created_at) + '</div></div>' +
             '<div style="text-align:right;flex-shrink:0"><div style="font-weight:800;white-space:nowrap">' + Math.round(Number(x.amount)).toLocaleString('ru-RU') + ' ' + cur(x.currency) + '</div>' +
-            '<span style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + o[2] + ';color:' + o[1] + '">' + o[0] + '</span></div></div>';
+            '<span style="display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:' + o[2] + ';color:' + o[1] + '">' + o[0] + '</span>' +
+            (x.status === 'paid' ? '<br><button type="button" data-ll="' + esc(x.id) + '" style="margin-top:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid rgba(42,22,38,.16);border-radius:999px;padding:6px 10px;background:#FFFFFF;color:#2A1626;cursor:pointer">Ссылка для входа</button>' : '') +
+            '</div></div>';
         }).join('') + '</div>' : '<p style="color:#6E5A69">Оплат пока нет.</p>');
+      box.querySelectorAll('[data-ll]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true; btn.textContent = 'Создаем…';
+          api('/api/admin/loginlink', { order: btn.getAttribute('data-ll') }, s.access_token).then(function (r) {
+            var done = function () { btn.textContent = 'Скопировано, действует 1 час'; };
+            (navigator.clipboard ? navigator.clipboard.writeText(r.link) : Promise.reject()).then(done).catch(function () { prompt('Ссылка для входа (одноразовая, 1 час)', r.link); done(); });
+          }).catch(function (e) { btn.disabled = false; btn.textContent = e.message || 'Ошибка'; });
+        });
+      });
     });
   }
 
