@@ -251,7 +251,9 @@
 
     var hero = el('kcont');
     hero.className = 'khero'; hero.removeAttribute('aria-busy');
-    var cont = own.filter(function (x) { return x.lessons.length && x.done < x.lessons.length; })[0] || own.filter(function (x) { return x.lessons.length; })[0];
+    // A course that is only an invite to a closed Telegram group: shown as a card with a join button, not as progress.
+    var groupLink = function (x) { if (x.lessons.length !== 1) return ''; var m = String(x.lessons[0].body || '').match(/https:\/\/t\.me\/\+[\w-]+/); return m ? m[0] : ''; };
+    var cont = own.filter(function (x) { return !groupLink(x) && x.lessons.length && x.done < x.lessons.length; })[0] || own.filter(function (x) { return !groupLink(x) && x.lessons.length; })[0];
     var fairy = '';
     if (cont) {
       var total = cont.lessons.length, p = pct(cont.done, total), fin = cont.done >= total;
@@ -279,7 +281,10 @@
       el('kmine').hidden = false;
       el('kmine').querySelector('h2').textContent = cont ? 'Ещё мои курсы' : 'Мои курсы';
       el('kcourses').innerHTML = rest.map(function (x) {
-        var p = pct(x.done, x.lessons.length);
+        var p = pct(x.done, x.lessons.length), g = groupLink(x);
+        if (g) return '<a class="kcard" style="--c:' + esc(x.c.color) + '" href="' + esc(g) + '" target="_blank" rel="noopener">' +
+          '<span class="kcov"><b>Telegram</b><small>' + esc(x.c.subtitle || 'Закрытая группа') + '</small></span>' +
+          '<span class="kbody"><strong>' + esc(x.c.title) + '</strong><span style="color:#229ED9;font-weight:700">Войти в группу</span></span></a>';
         return '<a class="kcard" style="--c:' + esc(x.c.color) + '" href="/urok?c=' + encodeURIComponent(x.c.id) + '">' +
           '<span class="kcov"><b>' + (x.lessons.length ? p + '%' : 'Скоро') + '</b><small>' + (x.lessons.length && x.done >= x.lessons.length ? '✓ пройден' : esc(x.c.subtitle || 'Курс')) + '</small></span>' +
           '<span class="kbody"><strong>' + esc(x.c.title) + '</strong><span>' + (x.lessons.length ? x.done + ' из ' + x.lessons.length + ' уроков' : 'Уроки скоро появятся') + '</span></span></a>';
