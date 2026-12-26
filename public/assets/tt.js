@@ -301,6 +301,37 @@
     renderProfile(data, s);
   }
 
+  // Gentle offer to link Telegram: one card at the bottom, at most once in three days.
+  function tgOffer(s) {
+    var key = 'tt_tg_offer', last = 0;
+    try { last = Number(localStorage.getItem(key)) || 0; } catch (e) {}
+    if (Date.now() - last < 3 * 864e5 || document.getElementById('tgoffer')) return;
+    var el = document.createElement('div');
+    el.id = 'tgoffer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Привязать Telegram');
+    el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:60;max-width:440px;margin:0 auto;background:#FFFFFF;border-radius:22px;box-shadow:0 12px 40px rgba(42,22,38,.18);padding:16px;display:flex;gap:12px;align-items:flex-start;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)';
+    el.innerHTML = '<span style="flex-shrink:0;width:44px;height:44px;border-radius:14px;background:#EEF6FC;color:#229ED9;display:grid;place-items:center">' + SVG('tg') + '</span>' +
+      '<span style="flex:1;min-width:0"><b style="display:block;font-size:15px">Входите в кабинет в один клик</b>' +
+      '<span style="display:block;font-size:14px;color:#5A4756;margin-top:2px">Привяжите Telegram и заходите без писем на почту.</span>' +
+      '<span style="display:flex;gap:8px;margin-top:12px"><button type="button" id="tgoyes" style="font:inherit;font-size:14px;font-weight:700;border:none;border-radius:999px;padding:10px 16px;background:#229ED9;color:#FFFFFF;cursor:pointer;min-height:40px">Привязать Telegram</button>' +
+      '<button type="button" id="tgono" style="font:inherit;font-size:14px;font-weight:600;border:none;border-radius:999px;padding:10px 14px;background:transparent;color:#6E5A69;cursor:pointer;min-height:40px">Позже</button></span>' +
+      '<span id="tgomsg" style="display:block;font-size:13px;color:#5A4756;margin-top:6px"></span></span>';
+    var hide = function () { try { localStorage.setItem(key, String(Date.now())); } catch (e) {} el.style.transform = 'translateY(140%)'; setTimeout(function () { el.remove(); }, 500); };
+    setTimeout(function () {
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.transform = 'translateY(0)'; }); });
+      el.querySelector('#tgono').addEventListener('click', hide);
+      var yes = el.querySelector('#tgoyes');
+      yes.addEventListener('click', function () {
+        var w = window.open('', '_blank'); yes.disabled = true;
+        api('/api/link/tg', {}, s.access_token).then(function (r) {
+          if (w) w.location.href = r.url; else location.href = r.url;
+          el.querySelector('#tgomsg').textContent = 'Нажмите «Старт» в боте и вернитесь сюда.';
+          try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+        }).catch(function (x) { if (w) w.close(); yes.disabled = false; el.querySelector('#tgomsg').textContent = x.message; });
+      });
+    }, 2500);
+  }
+
   function renderProfile(data, s) {
     var sec = document.getElementById('profile'), box = document.getElementById('kprof');
     if (!sec || !box) return;
@@ -348,6 +379,7 @@
         m.textContent = 'Нажмите «Старт» в боте и обновите страницу';
       }).catch(function (x) { if (w) w.close(); tgb.disabled = false; m.textContent = x.message; });
     });
+    if (!p.telegram_id) tgOffer(s);
     var mf = document.getElementById('kmail');
     if (mf) mf.addEventListener('submit', function (e) {
       e.preventDefault();
