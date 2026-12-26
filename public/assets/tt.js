@@ -818,7 +818,7 @@
       all(function (a, b) { return c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').gte('created_at', since).order('created_at').range(a, b); }),
     ]).then(function (r) {
       var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} }, old = { v: 0, l: 0, b: 0, o: 0 }, daysV = {}, daysL = {};
-      function row(k) { k = k || 'direct'; if (k === 'site') k = 'direct'; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
+      function row(k) { k = String(k || 'direct').toLowerCase(); k = { site: 'direct', ig: 'instagram', fb: 'facebook', tt: 'tiktok', tg: 'telegram' }[k] || k; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
       function dk(t) { var x = new Date(t); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
       function take(list, key, fn) {
         (list || []).forEach(function (x) {
