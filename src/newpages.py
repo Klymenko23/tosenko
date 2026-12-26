@@ -260,15 +260,15 @@ body = f'''<section class="w" style="padding-top: 24px; padding-bottom: 96px; di
 <div class="chk">
 <form id="chkform" novalidate style="display: flex; flex-direction: column; gap: 16px">
 <h1 {H2}>Оформлення замовлення</h1>
-<p style="margin: 0; color: #5A4756">Доступ прийде на email і в Telegram протягом приблизно 10 хвилин після оплати.</p>
+<p style="margin: 0; color: #5A4756">Після оплати одразу відкриється ваш кабінет з курсом.</p>
 <label {LBL}>Ім’я<input id="cnm" type="text" autocomplete="name" placeholder="Як до вас звертатися" {FIELD}></label>
-<label {LBL}>Email<input id="cemail" type="email" autocomplete="email" placeholder="name@mail.com" {FIELD}><span style="font-weight: 400; font-size: 14px; color: #6E5A69">Сюди прийде чек і вхід до кабінету</span></label>
-<label {LBL}>Телефон або Telegram<input id="cph" type="text" autocomplete="tel" placeholder="+380… або @нік" {FIELD}><span style="font-weight: 400; font-size: 14px; color: #6E5A69">Необов’язково — для швидкої допомоги з доступом</span></label>
+<label {LBL}>Email<input id="cemail" type="email" autocomplete="email" placeholder="name@mail.com" {FIELD}><span style="font-weight: 400; font-size: 14px; color: #6E5A69">На цю пошту відкриється курс і прийде чек</span></label>
+<input id="cph" type="hidden" value="">
 <label hidden style="display: none; gap: 14px; align-items: flex-start; background: #FFF6DC; border: 1.5px dashed #F2B92A; border-radius: 18px; padding: 18px; cursor: pointer">
 <input id="bump" type="checkbox" style="width: 22px; height: 22px; margin-top: 3px; accent-color: #D62F73">
 <span style="display: flex; flex-direction: column; gap: 4px"><strong>Додати медитацію «Активація жіночності» за [ціна]</strong><span style="color: #5A4756; font-size: 15px">Авторська квантова практика Тетяни — пропозиція лише на цій сторінці.</span></span>
 </label>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #5A4756"><input id="cok" type="checkbox" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #6A3FD0"><span>Я приймаю <a href="oferta.html" target="_blank" style="color: #6A3FD0">оферту</a>, <a href="oferta.html#oplata" target="_blank" style="color: #6A3FD0">умови повернення</a> та <a href="oferta.html#dani" target="_blank" style="color: #6A3FD0">політику конфіденційності</a></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #5A4756"><input id="cok" type="checkbox" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #6A3FD0"><span>Я приймаю <a href="oferta.html" target="_blank" style="color: #6A3FD0">умови оферти</a></span></label>
 <span id="cerr" role="alert" style="font-weight: 600; color: #B3261E"></span>
 <button id="paybtn" type="submit" style="font: inherit; font-weight: 700; font-size: 18px; min-height: 60px; border-radius: 999px; border: none; background: #D62F73; color: #FFFFFF; cursor: pointer">Оплатити</button>
 <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; color: #6E5A69"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Безпечна оплата через WayForPay. Дані картки ми не бачимо й не зберігаємо.</p>
