@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env }) {
     clientEmail: email,
     clientPhone: phone,
     language: 'RU',
-    returnUrl: `${site}/api/return?p=${encodeURIComponent(ids[0])}`,
+    returnUrl: `${site}/api/return?p=${encodeURIComponent(ids[0])}&o=${encodeURIComponent(orderReference)}&k=${hmacMd5(env.WFP_SECRET, 'return;' + orderReference)}`,
     serviceUrl: `${site}/api/wfp`,
   };
   const signString = [fields.merchantAccount, fields.merchantDomainName, orderReference, orderDate, fields.amount, currency,
