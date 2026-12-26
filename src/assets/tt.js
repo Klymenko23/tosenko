@@ -788,6 +788,19 @@
   var SRC = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', telegram: 'Telegram', youtube: 'YouTube', google: 'Google', bot: 'Бот', site: 'Сайт', direct: 'Напрямую', other: 'Другие сайты' };
   function srcName(x) { return SRC[x] || x || 'Напрямую'; }
 
+  // The database returns at most 1000 rows per request: read page after page.
+  function all(q) {
+    var rows = [];
+    function next(from) {
+      return q(from, from + 999).then(function (r) {
+        if (r.error) throw r.error;
+        rows = rows.concat(r.data || []);
+        return (r.data || []).length === 1000 && rows.length < 200000 ? next(from + 1000) : { data: rows };
+      });
+    }
+    return next(0);
+  }
+
   function stats(c, s, box, per) {
     per = per || 'week';
     var now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -799,10 +812,10 @@
     var prevEnd = prev ? new Date(prev.getTime() + (now - start)) : null;
     var since = (prev || start).toISOString();
     Promise.all([
-      c.from('visits').select('source,created_at').gte('created_at', since).limit(50000),
-      c.from('leads').select('source,created_at').neq('kind', 'login').gte('created_at', since).limit(20000),
-      c.from('bookings').select('source,created_at').gte('created_at', since).limit(20000),
-      c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').gte('created_at', since).limit(20000),
+      all(function (a, b) { return c.from('visits').select('source,created_at').gte('created_at', since).order('created_at').range(a, b); }),
+      all(function (a, b) { return c.from('leads').select('source,created_at').neq('kind', 'login').gte('created_at', since).order('created_at').range(a, b); }),
+      all(function (a, b) { return c.from('bookings').select('source,created_at').gte('created_at', since).order('created_at').range(a, b); }),
+      all(function (a, b) { return c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').gte('created_at', since).order('created_at').range(a, b); }),
     ]).then(function (r) {
       var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} }, old = { v: 0, l: 0, b: 0, o: 0 }, daysV = {}, daysL = {};
       function row(k) { k = k || 'direct'; if (k === 'site') k = 'direct'; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
