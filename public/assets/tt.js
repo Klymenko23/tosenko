@@ -815,7 +815,7 @@
       all(function (a, b) { return c.from('visits').select('source,created_at').gte('created_at', since).order('created_at').range(a, b); }),
       all(function (a, b) { return c.from('leads').select('source,created_at').neq('kind', 'login').gte('created_at', since).order('created_at').range(a, b); }),
       all(function (a, b) { return c.from('bookings').select('source,created_at').gte('created_at', since).order('created_at').range(a, b); }),
-      all(function (a, b) { return c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').gte('created_at', since).order('created_at').range(a, b); }),
+      all(function (a, b) { return c.from('orders').select('source,amount,currency,created_at').eq('status', 'paid').neq('product_id', 'test1').gte('created_at', since).order('created_at').range(a, b); }),
     ]).then(function (r) {
       var rows = {}, tot = { v: 0, l: 0, b: 0, o: 0, m: {} }, old = { v: 0, l: 0, b: 0, o: 0 }, daysV = {}, daysL = {};
       function row(k) { k = String(k || 'direct').toLowerCase(); k = { site: 'direct', ig: 'instagram', fb: 'facebook', tt: 'tiktok', tg: 'telegram' }[k] || k; return rows[k] = rows[k] || { v: 0, l: 0, b: 0, o: 0, m: {} }; }
