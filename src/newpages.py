@@ -300,6 +300,7 @@ TY_CSS = """@keyframes fall{0%{translate:0 -40px;rotate:0deg;opacity:1}100%{tran
 conf = "".join(f'<span class="conf" aria-hidden="true" style="left: {x}%; background: {c}; animation-delay: {d}s"></span>' for x, c, d in [(5, "#F7941D", 0), (14, "#D62F73", .3), (23, "#6A3FD0", .1), (31, "#F2B92A", .5), (42, "#D62F73", .2), (50, "#F7941D", .6), (58, "#6A3FD0", .15), (66, "#F2B92A", .35), (74, "#D62F73", .05), (82, "#F7941D", .45), (90, "#6A3FD0", .25), (96, "#F2B92A", .55)])
 TY_JS = PRODUCTS_JS + """
 document.getElementById('tname').textContent = prod.name;
+document.querySelectorAll('a[href="kabinet.html"]').forEach(function (l) { var t = l.previousElementSibling; if (t && t.tagName === 'SPAN') t.textContent = 'Входите по той почте, которую указали при оплате: курс открыт именно на ней.'; });
 if (key === 'kundalini' || key === 'test1') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
 var nx = prod.next ? P[prod.next] : null;
 if (!nx) { document.getElementById('upsell').hidden = true; } else {

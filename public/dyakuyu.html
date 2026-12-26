@@ -139,6 +139,7 @@ if (!P[key]) key = 'dar';
 var prod = P[key];
 
 document.getElementById('tname').textContent = prod.name;
+document.querySelectorAll('a[href="kabinet.html"]').forEach(function (l) { var t = l.previousElementSibling; if (t && t.tagName === 'SPAN') t.textContent = 'Входите по той почте, которую указали при оплате: курс открыт именно на ней.'; });
 if (key === 'kundalini' || key === 'test1') document.getElementById('tname').parentNode.textContent = 'Добро пожаловать в Пространство Кундалини! Ссылка на закрытую группу уже ждет вас в письме на почте и в личном кабинете. Если вы оплачивали из нашего бота, она придет и туда.';
 var nx = prod.next ? P[prod.next] : null;
 if (!nx) { document.getElementById('upsell').hidden = true; } else {
