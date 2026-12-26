@@ -358,7 +358,7 @@
         dev.disabled = false; dev.hidden = true;
         document.getElementById('kdevbox').hidden = false;
         var inp = document.getElementById('kdevurl'); inp.value = r.url; inp.select();
-        m.textContent = 'Срабатывает один раз, действует час';
+        m.textContent = 'Срабатывает один раз, действует сутки';
       }).catch(function (x) { dev.disabled = false; m.textContent = x.message; });
     });
     var cp = document.getElementById('kdevcp');
@@ -967,8 +967,8 @@
         btn.addEventListener('click', function () {
           btn.disabled = true; btn.textContent = 'Создаем…';
           api('/api/admin/loginlink', { order: btn.getAttribute('data-ll') }, s.access_token).then(function (r) {
-            var done = function () { btn.textContent = 'Скопировано, действует 1 час'; };
-            (navigator.clipboard ? navigator.clipboard.writeText(r.link) : Promise.reject()).then(done).catch(function () { prompt('Ссылка для входа (одноразовая, 1 час)', r.link); done(); });
+            var done = function () { btn.textContent = 'Скопировано, действует сутки'; };
+            (navigator.clipboard ? navigator.clipboard.writeText(r.link) : Promise.reject()).then(done).catch(function () { prompt('Ссылка для входа (одноразовая, на сутки)', r.link); done(); });
           }).catch(function (e) { btn.disabled = false; btn.textContent = e.message || 'Ошибка'; });
         });
       });

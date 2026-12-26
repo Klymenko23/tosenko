@@ -105,7 +105,7 @@ async function giveLogin(env, request, chat_id, from) {
   const link = await loginLink(env, request, userId);
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML',
-    text: '🔐 <b>Вход в личный кабинет</b>\n\nНажмите кнопку ниже, и вы сразу окажетесь в кабинете. Ссылка одноразовая и действует час.',
+    text: '🔐 <b>Вход в личный кабинет</b>\n\nНажмите кнопку ниже, и вы сразу окажетесь в кабинете. Ссылка одноразовая и действует сутки.',
     reply_markup: { inline_keyboard: [[{ text: '👤 Войти в кабинет', url: link }], [{ text: '🏠 Главное меню', callback_data: 'menu' }]] },
   });
 }
@@ -116,7 +116,7 @@ async function giveBrowserLink(env, request, chat_id, from) {
   const link = await loginLink(env, request, userId);
   await tg(env, 'sendMessage', {
     chat_id, parse_mode: 'HTML', disable_web_page_preview: true,
-    text: `🌐 <b>Вход в обычном браузере</b>\n\nНажмите на ссылку ниже, она скопируется. Вставьте её в адресную строку Chrome или Safari.\n\n<code>${link}</code>\n\nСсылка срабатывает один раз и действует час. После входа браузер запомнит вас.`,
+    text: `🌐 <b>Вход в обычном браузере</b>\n\nНажмите на ссылку ниже, она скопируется. Вставьте её в адресную строку Chrome или Safari.\n\n<code>${link}</code>\n\nСсылка срабатывает один раз и действует сутки. После входа браузер запомнит вас.`,
   });
 }
 
