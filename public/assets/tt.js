@@ -985,8 +985,8 @@
         btn.addEventListener('click', function () {
           btn.disabled = true; btn.textContent = 'Создаем…';
           api('/api/admin/loginlink', { order: btn.getAttribute('data-ll') }, s.access_token).then(function (r) {
-            var done = function () { btn.textContent = 'Скопировано, действует сутки'; };
-            (navigator.clipboard ? navigator.clipboard.writeText(r.link) : Promise.reject()).then(done).catch(function () { prompt('Ссылка для входа (одноразовая, на сутки)', r.link); done(); });
+            var done = function () { btn.textContent = 'Скопировано, ссылка постоянная'; };
+            (navigator.clipboard ? navigator.clipboard.writeText(r.link) : Promise.reject()).then(done).catch(function () { prompt('Ссылка для входа (постоянная, только для этой ученицы)', r.link); done(); });
           }).catch(function (e) { btn.disabled = false; btn.textContent = e.message || 'Ошибка'; });
         });
       });
