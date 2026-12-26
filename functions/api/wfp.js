@@ -1,7 +1,7 @@
 import { json, esc, db, ensureUser, loginLink, sendMail, mailLayout, mailButton, notifyAdmin, tg, isEmail, isTechEmail, setEmail } from '../../lib/core.js';
 import { hmacMd5 } from '../../lib/md5.js';
 
-async function readBody(request) {
+export async function readBody(request) {
   const text = await request.text();
   try {
     return JSON.parse(text);
@@ -19,21 +19,30 @@ function answer(env, orderReference) {
   return json({ orderReference, status, time, signature: hmacMd5(env.WFP_SECRET, [orderReference, status, time].join(';')) });
 }
 
+export function signedByWfp(env, b) {
+  const expected = hmacMd5(env.WFP_SECRET, [b.merchantAccount, b.orderReference, b.amount, b.currency, b.authCode,
+    b.cardPan, b.transactionStatus, b.reasonCode].join(';'));
+  return Boolean(b.orderReference) && b.merchantSignature === expected;
+}
+
 // Payment result from WayForPay: opens access and sends the login link.
 export async function onRequestPost({ request, env }) {
   const b = await readBody(request);
-  const expected = hmacMd5(env.WFP_SECRET, [b.merchantAccount, b.orderReference, b.amount, b.currency, b.authCode,
-    b.cardPan, b.transactionStatus, b.reasonCode].join(';'));
-  if (!b.orderReference || b.merchantSignature !== expected) return json({ ok: false }, 403);
+  if (!signedByWfp(env, b)) return json({ ok: false }, 403);
+  await processPayment(env, request, b);
+  return answer(env, b.orderReference);
+}
 
+// Opens access once per order; safe to call again (from the buyer's return too). Returns the buyer's user id when paid.
+export async function processPayment(env, request, b) {
   const d = db(env);
   const [order] = await d.select('orders', `select=*&id=eq.${encodeURIComponent(b.orderReference)}`);
-  if (!order) return answer(env, b.orderReference);
+  if (!order) return null;
   if (b.transactionStatus !== 'Approved') {
     if (order.status !== 'paid') await d.update('orders', `id=eq.${encodeURIComponent(order.id)}`, { status: String(b.transactionStatus || 'failed').toLowerCase() });
-    return answer(env, b.orderReference);
+    return order.status === 'paid' ? order.user_id : null;
   }
-  if (order.status === 'paid') return answer(env, b.orderReference);
+  if (order.status === 'paid') return order.user_id;
 
   const email = (b.email || order.email || '').toLowerCase();
   const userId = order.user_id || await ensureUser(env, { email, name: order.name });
@@ -73,5 +82,5 @@ export async function onRequestPost({ request, env }) {
       <p style="margin:18px 0 0;line-height:1.6;color:#5A4756">Номер заказа: ${esc(order.id)}</p>`),
   });
   await notifyAdmin(env, `💳 <b>Оплата</b>\n${esc(order.name)} · ${esc(email)}\n${esc(products.join(', '))}\n${esc(b.amount)} ${esc(b.currency)}`);
-  return answer(env, b.orderReference);
+  return userId;
 }
